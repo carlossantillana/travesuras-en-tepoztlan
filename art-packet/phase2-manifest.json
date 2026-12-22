@@ -1,0 +1,429 @@
+[
+ {
+  "key": "tile_cobble",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 682042,
+  "note": ""
+ },
+ {
+  "key": "tile_terracotta",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 305478,
+  "note": ""
+ },
+ {
+  "key": "bakery_backwall",
+  "width": 800,
+  "height": 760,
+  "bytes": 285962,
+  "note": ""
+ },
+ {
+  "key": "bakery_front_post",
+  "width": 240,
+  "height": 760,
+  "bytes": 88107,
+  "note": ""
+ },
+ {
+  "key": "sign_panaticos",
+  "width": 520,
+  "height": 180,
+  "bytes": 58032,
+  "note": ""
+ },
+ {
+  "key": "awning_bakery",
+  "width": 800,
+  "height": 220,
+  "bytes": 46411,
+  "note": ""
+ },
+ {
+  "key": "facade_blue",
+  "width": 800,
+  "height": 840,
+  "bytes": 639673,
+  "note": ""
+ },
+ {
+  "key": "facade_pink",
+  "width": 800,
+  "height": 840,
+  "bytes": 676825,
+  "note": ""
+ },
+ {
+  "key": "facade_green",
+  "width": 800,
+  "height": 840,
+  "bytes": 670329,
+  "note": ""
+ },
+ {
+  "key": "barbacoa_arches",
+  "width": 800,
+  "height": 760,
+  "bytes": 697903,
+  "note": ""
+ },
+ {
+  "key": "oven",
+  "width": 440,
+  "height": 340,
+  "bytes": 118943,
+  "note": ""
+ },
+ {
+  "key": "bread_shelves",
+  "width": 440,
+  "height": 340,
+  "bytes": 162092,
+  "note": ""
+ },
+ {
+  "key": "table",
+  "width": 400,
+  "height": 200,
+  "bytes": 61539,
+  "note": ""
+ },
+ {
+  "key": "flourshelf",
+  "width": 320,
+  "height": 140,
+  "bytes": 27370,
+  "note": ""
+ },
+ {
+  "key": "flour",
+  "width": 80,
+  "height": 96,
+  "bytes": 11807,
+  "note": ""
+ },
+ {
+  "key": "shelf",
+  "width": 400,
+  "height": 180,
+  "bytes": 32470,
+  "note": ""
+ },
+ {
+  "key": "canasta",
+  "width": 140,
+  "height": 92,
+  "bytes": 17454,
+  "note": ""
+ },
+ {
+  "key": "bolsa",
+  "width": 72,
+  "height": 88,
+  "bytes": 9130,
+  "note": ""
+ },
+ {
+  "key": "tray",
+  "width": 120,
+  "height": 72,
+  "bytes": 13861,
+  "note": ""
+ },
+ {
+  "key": "barbastand",
+  "width": 840,
+  "height": 440,
+  "bytes": 145909,
+  "note": ""
+ },
+ {
+  "key": "olla",
+  "width": 400,
+  "height": 300,
+  "bytes": 129071,
+  "note": "byte-identical re-export plaza framing base y290"
+ },
+ {
+  "key": "menu_board",
+  "width": 400,
+  "height": 320,
+  "bytes": 40563,
+  "note": ""
+ },
+ {
+  "key": "mesa2",
+  "width": 380,
+  "height": 200,
+  "bytes": 55605,
+  "note": ""
+ },
+ {
+  "key": "barbacoyero",
+  "width": 140,
+  "height": 240,
+  "bytes": 30283,
+  "note": ""
+ },
+ {
+  "key": "coati_garden",
+  "width": 840,
+  "height": 480,
+  "bytes": 242882,
+  "note": ""
+ },
+ {
+  "key": "agave_pot",
+  "width": 140,
+  "height": 180,
+  "bytes": 30203,
+  "note": ""
+ },
+ {
+  "key": "bowl",
+  "width": 220,
+  "height": 112,
+  "bytes": 23067,
+  "note": ""
+ },
+ {
+  "key": "coati",
+  "width": 172,
+  "height": 112,
+  "bytes": 16043,
+  "note": ""
+ },
+ {
+  "key": "tile_grass",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 727517,
+  "note": ""
+ },
+ {
+  "key": "tile_deck",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 301033,
+  "note": ""
+ },
+ {
+  "key": "tile_pebble",
+  "width": 512,
+  "height": 512,
+  "bytes": 197172,
+  "note": ""
+ },
+ {
+  "key": "tile_pool_water",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 389672,
+  "note": ""
+ },
+ {
+  "key": "tile_pool_mosaic",
+  "width": 512,
+  "height": 64,
+  "bytes": 15846,
+  "note": ""
+ },
+ {
+  "key": "tile_pool_coping",
+  "width": 512,
+  "height": 56,
+  "bytes": 14795,
+  "note": ""
+ },
+ {
+  "key": "house_brick",
+  "width": 800,
+  "height": 760,
+  "bytes": 723834,
+  "note": ""
+ },
+ {
+  "key": "house_door",
+  "width": 800,
+  "height": 760,
+  "bytes": 718061,
+  "note": ""
+ },
+ {
+  "key": "house_yellow_wall",
+  "width": 800,
+  "height": 760,
+  "bytes": 536981,
+  "note": ""
+ },
+ {
+  "key": "tower_red_dome",
+  "width": 400,
+  "height": 1120,
+  "bytes": 236570,
+  "note": ""
+ },
+ {
+  "key": "tower_pale_dome",
+  "width": 440,
+  "height": 1200,
+  "bytes": 323444,
+  "note": ""
+ },
+ {
+  "key": "garden_wall",
+  "width": 800,
+  "height": 320,
+  "bytes": 400789,
+  "note": ""
+ },
+ {
+  "key": "side_garden_left",
+  "width": 400,
+  "height": 800,
+  "bytes": 453859,
+  "note": ""
+ },
+ {
+  "key": "side_garden_right",
+  "width": 400,
+  "height": 800,
+  "bytes": 450784,
+  "note": ""
+ },
+ {
+  "key": "pergola",
+  "width": 840,
+  "height": 680,
+  "bytes": 395282,
+  "note": ""
+ },
+ {
+  "key": "courtyard_fountain",
+  "width": 400,
+  "height": 440,
+  "bytes": 109953,
+  "note": ""
+ },
+ {
+  "key": "grill",
+  "width": 320,
+  "height": 200,
+  "bytes": 38084,
+  "note": ""
+ },
+ {
+  "key": "spigot",
+  "width": 60,
+  "height": 68,
+  "bytes": 6271,
+  "note": ""
+ },
+ {
+  "key": "nozzle",
+  "width": 80,
+  "height": 40,
+  "bytes": 2181,
+  "note": ""
+ },
+ {
+  "key": "lounger",
+  "width": 300,
+  "height": 120,
+  "bytes": 29476,
+  "note": ""
+ },
+ {
+  "key": "umbrella",
+  "width": 300,
+  "height": 300,
+  "bytes": 34586,
+  "note": ""
+ },
+ {
+  "key": "hamaca",
+  "width": 520,
+  "height": 280,
+  "bytes": 87921,
+  "note": ""
+ },
+ {
+  "key": "car",
+  "width": 420,
+  "height": 220,
+  "bytes": 78620,
+  "note": ""
+ },
+ {
+  "key": "towel",
+  "width": 120,
+  "height": 60,
+  "bytes": 9585,
+  "note": ""
+ },
+ {
+  "key": "wicker_chair",
+  "width": 140,
+  "height": 180,
+  "bytes": 34273,
+  "note": ""
+ },
+ {
+  "key": "prima",
+  "width": 140,
+  "height": 240,
+  "bytes": 30022,
+  "note": "Vicky same man as paletero poolside"
+ },
+ {
+  "key": "beto",
+  "width": 140,
+  "height": 240,
+  "bytes": 27266,
+  "note": ""
+ },
+ {
+  "key": "abuelo",
+  "width": 140,
+  "height": 240,
+  "bytes": 30241,
+  "note": ""
+ },
+ {
+  "key": "mari0",
+  "width": 140,
+  "height": 240,
+  "bytes": 30593,
+  "note": ""
+ },
+ {
+  "key": "mari1",
+  "width": 140,
+  "height": 240,
+  "bytes": 32624,
+  "note": ""
+ },
+ {
+  "key": "host",
+  "width": 140,
+  "height": 240,
+  "bytes": 28233,
+  "note": "Carlos drawn as man replacing woman art"
+ },
+ {
+  "key": "swimmer_1",
+  "width": 140,
+  "height": 160,
+  "bytes": 26440,
+  "note": "Mimi XS girl"
+ },
+ {
+  "key": "swimmer_2",
+  "width": 140,
+  "height": 160,
+  "bytes": 23155,
+  "note": "Mimi XL girl"
+ }
+]
