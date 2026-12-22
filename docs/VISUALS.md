@@ -23,7 +23,7 @@ Screenshots of the game in play are in `screenshots/`, three per map. The two pl
 | House | Map 2, La Casita | `03_la_casita_house_*.png` |
 | (also) | Map 3, La Estación de Tortugas | `04_estacion_de_tortugas_*.png` |
 
-`all_scenes_24s.mp4` is a short clip of all four maps running, about 6 seconds each.
+`all_scenes.mp4` is a short clip of all four maps running, about 6 seconds each.
 
 ## 2. Project file tree and Phaser config
 ```
@@ -95,3 +95,11 @@ Add a PNG at the texture's exact size to `ART_TEXTURES` under the same key (draw
 - **Frame:** sky and `mountain_tepozteco` at the top, a row of arcade pieces (baseline y 392), `side_building_*` down both edges (street gap on the right at y 600–760 for the exit), `front_eaves` along the bottom drawn over everything. Walls block movement at the arcade, side buildings, eaves and fountain.
 - **Camera:** up to 2.2× when Dory and Felix are together, aimed 40 units above them so the backdrop shows. Separation limits are 640 × 380 so both stay in frame.
 - **Comparisons:** `docs/progress/plaza-phase1/`.
+
+
+## Phase 2: La Plaza de Comida and La Casita
+- **Art:** Muse's 61 Phase 2 pieces join `PLAZA_TEXTURES` (WebP, 2x, handled by `hiRes()`). The old painted grounds (`GROUND_TEXTURES`) are gone; every map is built from tiles now.
+- **La Plaza de Comida:** cobblestone street (`tile_cobble`), bakery floor and barbacoa terrace (`tile_terracotta`). Top edge: cut-away bakery back wall with awning, oven and bread shelves, `facade_blue`, two `barbacoa_arches`, `facade_green`. The bakery is a rectangle (`inBakery()`: x 20-945, y 400-880) entered from the street; its right wall and the top/bottom edges block movement. Coatís live in front of the `coati_garden`; the peso coin is under the bench at (620,1140).
+- **La Casita:** lawn (`tile_grass`); house row along the top (both domed towers, brick, front door, yellow wall); hedges down the sides (gap on the left to La Plaza de Comida) and `garden_wall` along the bottom. The pool is drawn by `poolArt()` from `tile_pool_water`, with `tile_pool_mosaic` and `tile_pool_coping` bent along the kidney outline (`POOL`) and a `tile_deck` surround; swimming and the splash use the same outline.
+- **La Estación de Tortugas removed** (Mirella, Dec 22). The game ends when La Casita is done.
+- **Comparisons:** `docs/progress/phase2/`.

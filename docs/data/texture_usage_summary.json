@@ -1,20 +1,5 @@
 {
- "g0": {
-  "uses": 1,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "2000x1400"
-  ],
-  "origins": [
-   "0,0"
-  ],
-  "scales": [
-   1
-  ]
- },
- "081f9565-ce9b-4199-a87c-646fb40feac6": {
+ "b38bfe0c-1128-43c4-99eb-b2255a26a433": {
   "uses": 1,
   "maps": [
    0
@@ -75,9 +60,11 @@
   ]
  },
  "mountain_tepozteco": {
-  "uses": 1,
+  "uses": 3,
   "maps": [
-   0
+   0,
+   1,
+   2
   ],
   "display_sizes": [
    "2000x360"
@@ -210,9 +197,11 @@
   ]
  },
  "pot_bougainvillea_2": {
-  "uses": 4,
+  "uses": 7,
   "maps": [
-   0
+   0,
+   1,
+   2
   ],
   "display_sizes": [
    "72x96"
@@ -240,9 +229,11 @@
   ]
  },
  "pot_bougainvillea_1": {
-  "uses": 4,
+  "uses": 7,
   "maps": [
-   0
+   0,
+   1,
+   2
   ],
   "display_sizes": [
    "72x96",
@@ -257,9 +248,11 @@
   ]
  },
  "pot_bougainvillea_3": {
-  "uses": 4,
+  "uses": 6,
   "maps": [
-   0
+   0,
+   1,
+   2
   ],
   "display_sizes": [
    "72x96"
@@ -272,10 +265,9 @@
   ]
  },
  "alien": {
-  "uses": 3,
+  "uses": 2,
   "maps": [
-   0,
-   3
+   0
   ],
   "display_sizes": [
    "48x77"
@@ -288,14 +280,17 @@
   ]
  },
  "crates": {
-  "uses": 4,
+  "uses": 7,
   "maps": [
-   0
+   0,
+   1
   ],
   "display_sizes": [
    "86x77",
    "122x109",
-   "108x96"
+   "108x96",
+   "94x83",
+   "115x102"
   ],
   "origins": [
    "0.5,0.9"
@@ -303,37 +298,28 @@
   "scales": [
    0.96,
    1.36,
-   1.2
-  ]
- },
- "spark": {
-  "uses": 5,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "undefinedxundefined"
-  ],
-  "origins": [
-   "undefined,undefined"
-  ],
-  "scales": [
-   1
+   1.2,
+   1.04,
+   1.28
   ]
  },
  "tree": {
-  "uses": 2,
+  "uses": 5,
   "maps": [
-   0
+   0,
+   1,
+   2
   ],
   "display_sizes": [
-   "192x230"
+   "192x230",
+   "208x250"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.96
+   0.96,
+   1.04
   ]
  },
  "cook": {
@@ -366,23 +352,6 @@
    0.8
   ]
  },
- "quesadilla": {
-  "uses": 2,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "42x28",
-   "40x26"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   0.92,
-   0.88
-  ]
- },
  "comal": {
   "uses": 1,
   "maps": [
@@ -398,10 +367,41 @@
    0.8
   ]
  },
- "stool": {
-  "uses": 2,
+ "quesadilla": {
+  "uses": 1,
   "maps": [
    0
+  ],
+  "display_sizes": [
+   "40x26"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   0.88
+  ]
+ },
+ "spark": {
+  "uses": 5,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "undefinedxundefined"
+  ],
+  "origins": [
+   "undefined,undefined"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "stool": {
+  "uses": 3,
+  "maps": [
+   0,
+   1
   ],
   "display_sizes": [
    "41x54"
@@ -414,7 +414,7 @@
   ]
  },
  "banca": {
-  "uses": 6,
+  "uses": 7,
   "maps": [
    0,
    1
@@ -445,47 +445,27 @@
   ]
  },
  "kid": {
-  "uses": 7,
+  "uses": 5,
   "maps": [
    0,
-   1,
-   2
+   1
   ],
   "display_sizes": [
    "34x58",
-   "36x62",
-   "53x91"
+   "36x62"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
    0.48,
-   0.52,
-   0.76
+   0.52
   ]
  },
  "globero": {
   "uses": 1,
   "maps": [
    0
-  ],
-  "display_sizes": [
-   "56x96"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "town": {
-  "uses": 11,
-  "maps": [
-   0,
-   1,
-   2
   ],
   "display_sizes": [
    "56x96"
@@ -543,15 +523,31 @@
   ]
  },
  "bush": {
-  "uses": 12,
+  "uses": 9,
   "maps": [
    0,
    1,
-   2,
-   3
+   2
   ],
   "display_sizes": [
    "120x88"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "town": {
+  "uses": 10,
+  "maps": [
+   0,
+   1,
+   2
+  ],
+  "display_sizes": [
+   "56x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -576,9 +572,10 @@
   ]
  },
  "lamp_post": {
-  "uses": 2,
+  "uses": 4,
   "maps": [
-   0
+   0,
+   1
   ],
   "display_sizes": [
    "32x160"
@@ -666,27 +663,29 @@
   ]
  },
  "planter_box": {
-  "uses": 2,
+  "uses": 4,
   "maps": [
-   0
+   0,
+   2
   ],
   "display_sizes": [
-   "134x67"
+   "134x67",
+   "123x62"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.96
+   0.96,
+   0.88
   ]
  },
  "dog0": {
-  "uses": 4,
+  "uses": 3,
   "maps": [
    0,
    1,
-   2,
-   3
+   2
   ],
   "display_sizes": [
    "104x60"
@@ -699,12 +698,11 @@
   ]
  },
  "dog1": {
-  "uses": 4,
+  "uses": 3,
   "maps": [
    0,
    1,
-   2,
-   3
+   2
   ],
   "display_sizes": [
    "112x84"
@@ -717,9 +715,10 @@
   ]
  },
  "trash_can": {
-  "uses": 1,
+  "uses": 2,
   "maps": [
-   0
+   0,
+   1
   ],
   "display_sizes": [
    "64x96"
@@ -761,7 +760,7 @@
    0.8
   ]
  },
- "632ef46a-e14b-4d29-9410-1c2fd0ec2a4c": {
+ "5822d446-a4f4-4407-a6b9-75de90f34731": {
   "uses": 1,
   "maps": [
    0
@@ -776,7 +775,7 @@
    1
   ]
  },
- "a219c69c-9a12-462a-8e04-82a667202d74": {
+ "96a10f97-d18f-4ddd-9e69-449eef3245b6": {
   "uses": 1,
   "maps": [
    0
@@ -791,7 +790,7 @@
    1
   ]
  },
- "da776cfd-cf17-4651-bcfb-e6df14ee59ec": {
+ "a30fa670-afa6-409c-84bb-af71643f298a": {
   "uses": 1,
   "maps": [
    0
@@ -806,7 +805,7 @@
    1
   ]
  },
- "73675349-5a80-48f8-b05c-ce623a2ae503": {
+ "58f28d0b-4f05-4993-8f87-9c0012710a27": {
   "uses": 1,
   "maps": [
    0
@@ -822,9 +821,10 @@
   ]
  },
  "front_eaves": {
-  "uses": 6,
+  "uses": 13,
   "maps": [
-   0
+   0,
+   1
   ],
   "display_sizes": [
    "320x128"
@@ -836,7 +836,7 @@
    0.8
   ]
  },
- "g1": {
+ "7f1038f8-b2e5-4337-bddd-5e62fab20c74": {
   "uses": 1,
   "maps": [
    1
@@ -851,64 +851,139 @@
    1
   ]
  },
- "26f6acff-1731-416c-b5a1-b57ec10f9db9": {
+ "88481ac5-9c9a-489a-90a6-9944a1a2e0e6": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "170x38"
+   "960x492"
   ],
   "origins": [
-   "0.5,0.5"
+   "0,0"
   ],
   "scales": [
    1
   ]
  },
- "4700bab7-63e5-43ed-8ba7-1aab73dcda27": {
+ "a431070c-3bd0-45a2-963d-19e5de7846b3": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "169x39"
+   "560x270"
   ],
   "origins": [
-   "0.5,0.5"
+   "0,0"
   ],
   "scales": [
    1
   ]
  },
- "coati": {
+ "bakery_backwall": {
   "uses": 3,
   "maps": [
    1
   ],
   "display_sizes": [
-   "69x45"
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "facade_blue": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "320x336"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "barbacoa_arches": {
+  "uses": 2,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "facade_green": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "320x336"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "awning_bakery": {
+  "uses": 3,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "320x88"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "353226e5-3454-4e41-860e-5689f12fcf2e": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "178x39"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "bread_shelves": {
+  "uses": 2,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "176x136"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
    0.8
-  ]
- },
- "dcb584fc-15b6-4d11-8d9b-a613ac56355a": {
-  "uses": 1,
-  "maps": [
-   1
-  ],
-  "display_sizes": [
-   "163x84"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
   ]
  },
  "oven": {
@@ -956,6 +1031,36 @@
    0.8
   ]
  },
+ "barbacoyero": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "barbastand": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "336x176"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
  "table": {
   "uses": 1,
   "maps": [
@@ -971,13 +1076,28 @@
    0.8
   ]
  },
- "baker": {
+ "canasta": {
+  "uses": 2,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "56x37"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "tray": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "56x96"
+   "48x29"
   ],
   "origins": [
    "0.5,0.9"
@@ -1001,13 +1121,43 @@
    0.8
   ]
  },
- "barbastand": {
+ "menu_board": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "336x96"
+   "160x128"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "0a63400c-5f83-4224-b3d5-17c8b3501439": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "109x51"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "baker": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "56x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -1046,13 +1196,88 @@
    0.8
   ]
  },
- "mesa2": {
-  "uses": 3,
+ "bolsa": {
+  "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "152x72"
+   "29x35"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "mesa2": {
+  "uses": 2,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "152x80"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "bakery_front_post": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "96x304"
+  ],
+  "origins": [
+   "0.5,0.96"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "sign_panaticos": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "208x72"
+  ],
+  "origins": [
+   "0.5,0"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "coati_garden": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "370x211"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.88
+  ]
+ },
+ "agave_pot": {
+  "uses": 2,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "56x72"
   ],
   "origins": [
    "0.5,0.9"
@@ -1076,6 +1301,21 @@
    0.8
   ]
  },
+ "coati": {
+  "uses": 3,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "69x45"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
  "moneda": {
   "uses": 1,
   "maps": [
@@ -1091,13 +1331,13 @@
    0.8
   ]
  },
- "2c33c3f0-1df2-4b6e-8b29-7d2e1342d506": {
+ "6c5eb8a9-0192-447f-ba03-ae098f2ae7af": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "146x23"
+   "87x23"
   ],
   "origins": [
    "0.5,0.5"
@@ -1106,7 +1346,7 @@
    1
   ]
  },
- "2e7db808-3d01-4a0b-b6a9-70da05cf1605": {
+ "7846dc27-6e75-456e-bfd3-54ca5c4e100e": {
   "uses": 1,
   "maps": [
    1
@@ -1121,7 +1361,7 @@
    1
   ]
  },
- "34c2d6f0-cf7d-4b13-ba15-c2922a38c61f": {
+ "efd4861c-0374-4400-93bc-17a99a075a07": {
   "uses": 1,
   "maps": [
    1
@@ -1136,7 +1376,7 @@
    1
   ]
  },
- "c2369c51-a57a-4db7-89d3-00af50a60c41": {
+ "1578a4db-b378-4c2c-a8af-f310d97ba07b": {
   "uses": 1,
   "maps": [
    1
@@ -1151,7 +1391,7 @@
    1
   ]
  },
- "0d909fe2-c174-4b48-a2d9-24352c7540cd": {
+ "cd91d314-9e64-4e80-a136-a248abfa4629": {
   "uses": 1,
   "maps": [
    1
@@ -1166,7 +1406,7 @@
    1
   ]
  },
- "50bfd0b6-6ced-48f9-91d8-f72d9743acb0": {
+ "6d8c4739-c809-4e57-a5ee-b16557f0d61d": {
   "uses": 1,
   "maps": [
    1
@@ -1181,7 +1421,7 @@
    1
   ]
  },
- "g2": {
+ "a29abda6-de77-416e-bb32-440ba96cf816": {
   "uses": 1,
   "maps": [
    2
@@ -1194,6 +1434,171 @@
   ],
   "scales": [
    1
+  ]
+ },
+ "08b2237f-58d9-46e3-b5cb-50a243cd2644": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "80x110"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "cedc7549-37c5-433d-a94c-dca168a7895a": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "860x60"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "bd58bf5e-9a16-45c4-8638-23cb3ebd0a61": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "300x60"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "cc7183f8-ed25-47b9-96a6-4682c634dddf": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "400x340"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "court2": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "470x300"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.5
+  ]
+ },
+ "pool2": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "932x612"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.5
+  ]
+ },
+ "house_brick": {
+  "uses": 3,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "house_door": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "house_yellow_wall": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "tower_red_dome": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "136x381"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.68
+  ]
+ },
+ "tower_pale_dome": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "150x408"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.68
   ]
  },
  "spigot": {
@@ -1256,6 +1661,21 @@
    0.8
   ]
  },
+ "car": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "168x88"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
  "grill": {
   "uses": 1,
   "maps": [
@@ -1286,13 +1706,103 @@
    0.8
   ]
  },
- "umbrella": {
+ "swimmer_1": {
   "uses": 1,
   "maps": [
    2
   ],
   "display_sizes": [
+   "56x64"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "umbrella": {
+  "uses": 2,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
    "120x120"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "prima": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "swimmer_2": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x64"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "lounger": {
+  "uses": 2,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "120x48"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "towel": {
+  "uses": 2,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "48x24"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "host": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -1322,7 +1832,7 @@
    2
   ],
   "display_sizes": [
-   "160x64"
+   "208x112"
   ],
   "origins": [
    "0.5,0.9"
@@ -1331,28 +1841,28 @@
    0.8
   ]
  },
- "prima": {
+ "courtyard_fountain": {
   "uses": 1,
   "maps": [
    2
   ],
   "display_sizes": [
-   "56x96"
+   "176x194"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.8
+   0.88
   ]
  },
- "lounger": {
+ "pergola": {
   "uses": 1,
   "maps": [
    2
   ],
   "display_sizes": [
-   "120x40"
+   "336x272"
   ],
   "origins": [
    "0.5,0.9"
@@ -1361,13 +1871,13 @@
    0.8
   ]
  },
- "host": {
-  "uses": 1,
+ "wicker_chair": {
+  "uses": 2,
   "maps": [
    2
   ],
   "display_sizes": [
-   "56x96"
+   "56x72"
   ],
   "origins": [
    "0.5,0.9"
@@ -1376,22 +1886,37 @@
    0.8
   ]
  },
- "car": {
-  "uses": 1,
+ "side_garden_left": {
+  "uses": 2,
   "maps": [
    2
   ],
   "display_sizes": [
-   "168x88"
+   "160x320"
   ],
   "origins": [
-   "0.5,0.9"
+   "0,0"
   ],
   "scales": [
    0.8
   ]
  },
- "0bc0ee74-d1f8-4feb-a537-c084f1fa178c": {
+ "side_garden_right": {
+  "uses": 3,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "160x320"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "ead38f05-db40-4301-8030-7ac706b92025": {
   "uses": 1,
   "maps": [
    2
@@ -1406,7 +1931,7 @@
    1
   ]
  },
- "82a25fd2-b232-464c-8aa5-c4c983fc2f81": {
+ "a7da8cac-2069-4f8d-ab47-fddb062870f1": {
   "uses": 1,
   "maps": [
    2
@@ -1421,7 +1946,7 @@
    1
   ]
  },
- "edbe854a-9103-42b7-8631-34710cdd0443": {
+ "71883467-27e0-4ffb-8a8d-b784b22a4f1c": {
   "uses": 1,
   "maps": [
    2
@@ -1436,7 +1961,7 @@
    1
   ]
  },
- "aa2934de-41a1-46c7-865d-25986b0aaf45": {
+ "aad4b02c-8651-456d-8b90-b672f914266e": {
   "uses": 1,
   "maps": [
    2
@@ -1451,7 +1976,7 @@
    1
   ]
  },
- "d9fa6be4-532f-409f-ae16-d61dfd4cf6bb": {
+ "04a76ac5-072a-4d8a-8126-3f20f848a19f": {
   "uses": 1,
   "maps": [
    2
@@ -1466,7 +1991,7 @@
    1
   ]
  },
- "b41ffecc-d66f-4a72-88ed-4a6dbed4937a": {
+ "ee3252fc-2429-43a9-a251-c0b7de3d9935": {
   "uses": 1,
   "maps": [
    2
@@ -1481,7 +2006,7 @@
    1
   ]
  },
- "c829456c-7fa4-4342-9690-0328df5796a4": {
+ "aa7674b8-6d37-492f-b8de-1eaa7cc2318e": {
   "uses": 1,
   "maps": [
    2
@@ -1496,181 +2021,16 @@
    1
   ]
  },
- "g3": {
-  "uses": 1,
+ "garden_wall": {
+  "uses": 7,
   "maps": [
-   3
+   2
   ],
   "display_sizes": [
-   "2000x1400"
+   "320x128"
   ],
   "origins": [
-   "0,0"
-  ],
-  "scales": [
-   1
-  ]
- },
- "c8a0ef44-1508-40a8-a45c-abc5f5f94f4d": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "284x31"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
-  ]
- },
- "antenas": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "35x32"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "verdu": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "112x88"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "turista": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "56x96"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "54e05cdf-c374-4fea-a86b-5f37df5d1080": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "152x23"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
-  ]
- },
- "tortuga": {
-  "uses": 3,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "51x35"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "painter": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "56x96"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "lechuga": {
-  "uses": 4,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "32x29"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "a1923cc9-8dc8-4613-a72e-8f2057829be4": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "64x23"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
-  ]
- },
- "cb054255-30bd-4d77-95c3-726b7f85b6bb": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "139x36"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
-  ]
- },
- "ufo": {
-  "uses": 1,
-  "maps": [
-   3
-  ],
-  "display_sizes": [
-   "176x88"
-  ],
-  "origins": [
-   "0.5,0.5"
+   "0,1"
   ],
   "scales": [
    0.8

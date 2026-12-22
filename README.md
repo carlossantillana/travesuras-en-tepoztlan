@@ -17,7 +17,7 @@ Play online at https://carlossantillana.github.io/travesuras-en-tepoztlan/, or o
 ```
 index.html               built game (single file); do not edit by hand
 build.sh                 rebuilds index.html from src/
-src/game.js              art data (ART_TEXTURES, GROUND_TEXTURES) + all game code (one Phaser scene, 4 maps)
+src/game.js              art data (ART_TEXTURES, GROUND_TEXTURES) + all game code (one Phaser scene, 3 maps)
 src/head.html            <head> and CSS for the HUD and menus
 src/body.html            HTML overlays: task card, player slots, menus, ending
 tools/export_visuals.js  Playwright script that regenerates docs/ (screenshots, textures, data)
@@ -27,7 +27,7 @@ docs/VISUALS.md          how the visuals work: config, sizes, anchors, collision
 docs/screenshots/        current screenshots of every map and the title menu
 docs/textures/           exported copy of every texture (the art itself is embedded in src/game.js)
 docs/data/               texture list, per-map object layout, props/NPCs/obstacles
-docs/all_scenes_24s.mp4  short clip of all four maps
+docs/all_scenes.mp4  short clip of all four maps
 ```
 
 ## Editing
