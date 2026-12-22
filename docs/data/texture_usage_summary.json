@@ -1,0 +1,1266 @@
+{
+ "g0": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "2000x1400"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "cook": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "frutas": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "136x80"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "alien": {
+  "uses": 3,
+  "maps": [
+   0,
+   3
+  ],
+  "display_sizes": [
+   "48x77"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "__MISSING": {
+  "uses": 5,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "undefinedxundefined"
+  ],
+  "origins": [
+   "undefined,undefined"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "puesto": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "304x112"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "quesadilla": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "40x26"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   0.88
+  ]
+ },
+ "kiosco": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "208x168"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "kid": {
+  "uses": 7,
+  "maps": [
+   0,
+   1,
+   2
+  ],
+  "display_sizes": [
+   "34x58",
+   "36x62",
+   "53x91"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.48,
+   0.52,
+   0.76
+  ]
+ },
+ "banca": {
+  "uses": 7,
+  "maps": [
+   0,
+   1
+  ],
+  "display_sizes": [
+   "144x48"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "bush": {
+  "uses": 12,
+  "maps": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "display_sizes": [
+   "120x88"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "calcetin": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "32x35"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "chinelo": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "88x112"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "globocart": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "120x152"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "globero": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "paleta": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "24x45"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "vendor": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "paletero": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "184x152"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "caja": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "50x50"
+  ],
+  "origins": [
+   "0.5,1"
+  ],
+  "scales": [
+   0.72
+  ]
+ },
+ "town": {
+  "uses": 11,
+  "maps": [
+   0,
+   1,
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "dog0": {
+  "uses": 4,
+  "maps": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "display_sizes": [
+   "83x48"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "dog1": {
+  "uses": 4,
+  "maps": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "display_sizes": [
+   "90x67"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.4
+  ]
+ },
+ "fa71a921-6b07-44b2-b8a3-bce41c2e40ed": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "1ace5dff-5187-4e1b-bb54-cc190a91c81b": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "ff1c3d5e-1a9e-4739-8a9e-ea26c2911b90": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "b01fb434-c5f9-4cdf-913a-0ba9d58a5d57": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "100eda94-d558-47d8-b707-5fcbb7a943ad": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "129x35"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "g1": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "2000x1400"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "110fb8f4-abd0-4522-9d91-a2f2fcfb6bfc": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "169x39"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "fa1bda1e-a7ff-47af-a82c-df3dbbcface6": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "170x38"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "coati": {
+  "uses": 3,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "69x45"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "cc6cd53e-b71b-4c20-b4c9-17ecf43488da": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "163x84"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "oven": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "176x136"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "flour": {
+  "uses": 3,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "32x38"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "flourshelf": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "128x56"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "olla": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "160x120"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "table": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "160x80"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "barbastand": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "336x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "baker": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "concha": {
+  "uses": 5,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "35x29"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "shelf": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "160x72"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "bowl": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "88x45"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "mesa2": {
+  "uses": 3,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "152x72"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "moneda": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "21x21"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "fa2e8afc-d4e5-4108-9979-feef247dec14": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "146x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "6f9c1999-c0b5-41cc-b930-fbbfff44ddf9": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "141x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "01e93a5a-fdd1-44ce-8362-471453a02474": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "afa31288-864b-4d07-86a3-d8f355184e38": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "c0f860b1-41fa-46c7-9a7e-480d07f3c6fd": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "24faa7d2-9129-4b36-a08d-d3861b6a040f": {
+  "uses": 1,
+  "maps": [
+   1
+  ],
+  "display_sizes": [
+   "130x36"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "g2": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "2000x1400"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "spigot": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "24x27"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "nozzle": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "32x16"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "mari0": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "mari1": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "grill": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "128x80"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "umbrella": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "120x120"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "beto": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "abuelo": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "hamaca": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "160x64"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "prima": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "lounger": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "120x40"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "host": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "car": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "168x88"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "c4d7fd2b-a1c0-4083-bf4e-dc372eb80311": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "82692333-3f03-4adb-9fbe-7a4c8a9b2f7d": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "1bf84bae-bbbb-4a88-a394-4631a04a6e05": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "05469fc3-57ad-4ceb-a22c-ab3d84ad708e": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "fc5af104-5995-481f-a04b-26cba91fd7c6": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "db2dbd67-c738-498e-a049-681e93b273d5": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "26x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "20bf9f30-ab85-4a89-a68c-15ef40ad22ee": {
+  "uses": 1,
+  "maps": [
+   2
+  ],
+  "display_sizes": [
+   "238x36"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "g3": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "2000x1400"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "20dee6f7-cfd7-40b5-b8e2-7b5b936e2a69": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "284x31"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "antenas": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "35x32"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "verdu": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "112x88"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "turista": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "9003b71a-c05c-4d80-8feb-f2d0b71e7316": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "152x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "tortuga": {
+  "uses": 3,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "51x35"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "painter": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "lechuga": {
+  "uses": 4,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "32x29"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "be29f01c-d60a-4046-89f1-16c2c0822592": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "6x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "14718371-d79a-41d9-859a-e0fdd326d4ec": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "139x36"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "ufo": {
+  "uses": 1,
+  "maps": [
+   3
+  ],
+  "display_sizes": [
+   "176x88"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   0.8
+  ]
+ }
+}

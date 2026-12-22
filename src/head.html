@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travesuras en Tepoztlán</title>
+<meta name="claude:search" content="Travesuras en Tepoztlán is a two-player co-op mischief game built with Phaser, starring Dory the dachshund and Felix the cat. A dachshund and a cat cause trouble around a Mexican mountain town, solving puzzles that need both dogs, then escape up to the pyramid. Plays with a keyboard or gamepads.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3c2a21;color:#3c2a21;font-family:'Comic Sans MS','Chalkboard SE',cursive}
+#game{position:fixed;inset:0}
+#list{position:fixed;left:10px;top:10px;max-width:250px;background:#fff6dd;border-radius:6px;padding:8px 14px;box-shadow:3px 4px 0 #0004;font-size:14px;transform:rotate(-1deg);display:none;pointer-events:none}
+#list b{display:block;font-size:16px}#list s{opacity:.5}
+#say{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff6dd;border-radius:14px;padding:8px 18px;opacity:0;transition:opacity .3s;text-align:center;max-width:80vw;pointer-events:none}
+#menu{position:fixed;inset:0;background:#f7e3b5f2;text-align:center;padding:20px;overflow:auto;box-sizing:border-box}
+h1{font-size:40px;margin:8px}p{max-width:560px;margin:10px auto}td,th{padding:3px 12px;text-align:left}table{margin:10px auto}
+button{font:700 20px inherit;padding:12px 34px;border:0;border-radius:99px;background:#a4481f;color:#fff6dd;cursor:pointer}
+#slots{position:fixed;right:10px;top:10px;display:flex;gap:8px;z-index:5;pointer-events:none}
+.slot{width:118px;padding:6px 8px;border-radius:10px;border:3px dashed #3c2a2188;background:#fff6dd66;color:#3c2a2188;font-size:13px;text-align:center;transition:.2s}
+.slot b{display:block;font-size:20px}.slot i{display:block;font-size:11px}
+#slot0.on{border:3px solid #d8433b;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #d8433b}#slot1.on{border:3px solid #4a8fd0;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #4a8fd0}
+.tip{font-size:13px;opacity:.75}
+#diff{margin:10px auto}#diff button{font-size:16px;padding:8px 22px;margin:0 4px;background:#fff6dd;color:#3c2a21;border:3px solid #a4481f}#diff button.on{background:#a4481f;color:#fff6dd}#diff small{display:block;font-size:12px;margin-top:6px;opacity:.75}
+button.focus{outline:4px solid #f2c14e;outline-offset:3px;transform:scale(1.07)}
+#end{position:fixed;inset:0;z-index:20;overflow:auto;text-align:center;padding:30px 16px;box-sizing:border-box;color:#fff6dd;background:linear-gradient(#2a1d4a,#c2456b 45%,#f29a2e 75%,#8d5a3c 76%,#5f8a45)}
+#end h1{font-size:64px;margin:10px 0 0;color:#ffe08a;text-shadow:0 4px 0 #3c2a21}#end h2{margin:0 0 10px;font-size:24px;letter-spacing:4px}
+#end .pair img{height:110px;margin:0 10px;image-rendering:auto}#end .pair{margin:6px 0 4px;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+#end p{max-width:620px;margin:10px auto;line-height:1.5;text-shadow:0 1px 2px #0008}#end .cred{margin:16px auto;max-width:620px;font-size:14px;background:#0003;border-radius:12px;padding:12px}
+#end button{margin-top:6px}
+#levels{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:#1d1a2bf2;color:#fff6dd;border:3px solid #7dff8a;border-radius:16px;padding:16px 26px;text-align:center;min-width:300px}
+#levels h2{margin:4px 0 12px;color:#7dff8a}#lvlist button{display:block;width:100%;margin:8px 0;font-size:18px}
+</style>
+</head>
+<body>

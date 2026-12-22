@@ -1,0 +1,623 @@
+{
+ "props": [
+  {
+   "kind": "calcetin",
+   "map": 0,
+   "x": 1755,
+   "y": 600,
+   "texture": "calcetin",
+   "flags": {
+    "pri": 1,
+    "weird": "calcetín"
+   }
+  },
+  {
+   "kind": "concha",
+   "map": 1,
+   "x": 470,
+   "y": 735,
+   "texture": "concha",
+   "flags": {
+    "team": "pan",
+    "pri": 3,
+    "food": true,
+    "caged": true
+   }
+  },
+  {
+   "kind": "concha",
+   "map": 1,
+   "x": 500,
+   "y": 732,
+   "texture": "concha",
+   "flags": {
+    "team": "pan",
+    "pri": 3,
+    "food": true,
+    "caged": true
+   }
+  },
+  {
+   "kind": "concha",
+   "map": 1,
+   "x": 530,
+   "y": 735,
+   "texture": "concha",
+   "flags": {
+    "team": "pan",
+    "pri": 3,
+    "food": true,
+    "caged": true
+   }
+  },
+  {
+   "kind": "concha",
+   "map": 1,
+   "x": 560,
+   "y": 732,
+   "texture": "concha",
+   "flags": {
+    "team": "pan",
+    "pri": 3,
+    "food": true,
+    "caged": true
+   }
+  },
+  {
+   "kind": "concha",
+   "map": 1,
+   "x": 590,
+   "y": 735,
+   "texture": "concha",
+   "flags": {
+    "team": "pan",
+    "pri": 3,
+    "food": true,
+    "caged": true
+   }
+  },
+  {
+   "kind": "flour",
+   "map": 1,
+   "x": 560,
+   "y": 395,
+   "texture": "flour",
+   "flags": {
+    "team": "pan",
+    "pri": 1,
+    "onShelf": true
+   }
+  },
+  {
+   "kind": "flour",
+   "map": 1,
+   "x": 590,
+   "y": 395,
+   "texture": "flour",
+   "flags": {
+    "team": "pan",
+    "pri": 1,
+    "onShelf": true
+   }
+  },
+  {
+   "kind": "flour",
+   "map": 1,
+   "x": 620,
+   "y": 395,
+   "texture": "flour",
+   "flags": {
+    "team": "pan",
+    "pri": 1,
+    "onShelf": true
+   }
+  },
+  {
+   "kind": "moneda",
+   "map": 1,
+   "x": 1085,
+   "y": 1238,
+   "texture": "moneda",
+   "flags": {
+    "pri": 1,
+    "coin": true
+   }
+  },
+  {
+   "kind": "nozzle",
+   "map": 2,
+   "x": 660,
+   "y": 360,
+   "texture": "nozzle",
+   "flags": {
+    "pri": 1
+   }
+  },
+  {
+   "kind": "tortuga",
+   "map": 3,
+   "x": 400,
+   "y": 560,
+   "texture": "tortuga",
+   "flags": {
+    "team": "bio",
+    "pri": 3
+   }
+  },
+  {
+   "kind": "tortuga",
+   "map": 3,
+   "x": 480,
+   "y": 640,
+   "texture": "tortuga",
+   "flags": {
+    "team": "bio",
+    "pri": 3
+   }
+  },
+  {
+   "kind": "tortuga",
+   "map": 3,
+   "x": 570,
+   "y": 560,
+   "texture": "tortuga",
+   "flags": {
+    "team": "bio",
+    "pri": 3
+   }
+  },
+  {
+   "kind": "lechuga",
+   "map": 3,
+   "x": 250,
+   "y": 1050,
+   "texture": "lechuga",
+   "flags": {
+    "team": "bio",
+    "pri": 1,
+    "food": true
+   }
+  },
+  {
+   "kind": "lechuga",
+   "map": 3,
+   "x": 330,
+   "y": 1060,
+   "texture": "lechuga",
+   "flags": {
+    "team": "bio",
+    "pri": 1,
+    "food": true
+   }
+  },
+  {
+   "kind": "lechuga",
+   "map": 3,
+   "x": 420,
+   "y": 1050,
+   "texture": "lechuga",
+   "flags": {
+    "team": "bio",
+    "pri": 1,
+    "food": true
+   }
+  },
+  {
+   "kind": "lechuga",
+   "map": 3,
+   "x": 290,
+   "y": 1150,
+   "texture": "lechuga",
+   "flags": {
+    "team": "bio",
+    "pri": 1,
+    "food": true
+   }
+  },
+  {
+   "kind": "antenas",
+   "map": 3,
+   "x": 1745,
+   "y": 345,
+   "texture": "antenas",
+   "flags": {
+    "pri": 1
+   }
+  },
+  {
+   "kind": "paleta",
+   "map": 0,
+   "x": 1430,
+   "y": 930,
+   "texture": "paleta",
+   "flags": {
+    "team": "paleta",
+    "pri": 2,
+    "food": true
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Susana",
+   "texture": "cook",
+   "map": 0,
+   "home": {
+    "x": 1515,
+    "y": 400
+   },
+   "speed": 195,
+   "sight": 260,
+   "personality": "annoyed"
+  },
+  {
+   "name": "Vicky",
+   "texture": "vendor",
+   "map": 0,
+   "home": {
+    "x": 1610,
+    "y": 960
+   },
+   "speed": 195,
+   "sight": 240,
+   "personality": "curious"
+  },
+  {
+   "name": "El globero",
+   "texture": "globero",
+   "map": 0,
+   "home": {
+    "x": 900,
+    "y": 850
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "patient"
+  },
+  {
+   "name": "Mimi XS",
+   "texture": "chinelo",
+   "map": 0,
+   "home": {
+    "x": 1120,
+    "y": 720
+   },
+   "speed": 200,
+   "sight": 0
+  },
+  {
+   "name": "Don Francisco",
+   "texture": "baker",
+   "map": 1,
+   "home": {
+    "x": 380,
+    "y": 540
+   },
+   "speed": 205,
+   "sight": 250,
+   "personality": "grumpy"
+  },
+  {
+   "name": "El barbacoyero",
+   "texture": "town",
+   "map": 1,
+   "home": {
+    "x": 1560,
+    "y": 545
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "annoyed",
+   "tint": "#d9a066"
+  },
+  {
+   "name": "Los coatís",
+   "texture": "coati",
+   "map": 1,
+   "home": {
+    "x": 1650,
+    "y": 120
+   },
+   "speed": 225,
+   "sight": 0
+  },
+  {
+   "name": "Los coatís",
+   "texture": "coati",
+   "map": 1,
+   "home": {
+    "x": 1720,
+    "y": 160
+   },
+   "speed": 225,
+   "sight": 0
+  },
+  {
+   "name": "Los coatís",
+   "texture": "coati",
+   "map": 1,
+   "home": {
+    "x": 1790,
+    "y": 120
+   },
+   "speed": 225,
+   "sight": 0
+  },
+  {
+   "name": "Syd",
+   "texture": "beto",
+   "map": 2,
+   "home": {
+    "x": 400,
+    "y": 470
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "patient"
+  },
+  {
+   "name": "Carlos",
+   "texture": "host",
+   "map": 2,
+   "home": {
+    "x": 1550,
+    "y": 800
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "patient"
+  },
+  {
+   "name": "Mimi XS",
+   "texture": "kid",
+   "map": 2,
+   "home": {
+    "x": 620,
+    "y": 760
+   },
+   "speed": 200,
+   "sight": 0
+  },
+  {
+   "name": "Mimi XL",
+   "texture": "kid",
+   "map": 2,
+   "home": {
+    "x": 740,
+    "y": 820
+   },
+   "speed": 200,
+   "sight": 0
+  },
+  {
+   "name": "Vicky",
+   "texture": "prima",
+   "map": 2,
+   "home": {
+    "x": 470,
+    "y": 615
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "annoyed"
+  },
+  {
+   "name": "El abuelo",
+   "texture": "abuelo",
+   "map": 2,
+   "home": {
+    "x": 1520,
+    "y": 575
+   },
+   "speed": 200,
+   "sight": 0,
+   "personality": "grumpy"
+  },
+  {
+   "name": "Mimi XL",
+   "texture": "painter",
+   "map": 3,
+   "home": {
+    "x": 700,
+    "y": 700
+   },
+   "speed": 200,
+   "sight": 230,
+   "personality": "curious",
+   "tint": "#9ad2ff"
+  }
+ ],
+ "players": [
+  {
+   "id": "P1 Dory (dachshund)",
+   "texture": "dog0",
+   "display_w": 83,
+   "display_h": 48,
+   "originX": 0.5,
+   "originY": 0.9
+  },
+  {
+   "id": "P2 Felix (cat)",
+   "texture": "dog1",
+   "display_w": 90,
+   "display_h": 67,
+   "originX": 0.5,
+   "originY": 0.9
+  }
+ ],
+ "obstacles": {
+  "0": [
+   {
+    "x": 350,
+    "y": 546,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 620,
+    "y": 606,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 920,
+    "y": 726,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 1170,
+    "y": 606,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 680,
+    "y": 966,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 1100,
+    "y": 906,
+    "w": 160,
+    "h": 30,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 805,
+    "y": 360,
+    "w": 150,
+    "h": 58,
+    "blocks_players": false,
+    "detours_npcs": true
+   },
+   {
+    "x": 1045,
+    "y": 360,
+    "w": 150,
+    "h": 58,
+    "blocks_players": false,
+    "detours_npcs": true
+   }
+  ],
+  "1": [
+   {
+    "x": 120,
+    "y": 225,
+    "w": 860,
+    "h": 22,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 120,
+    "y": 225,
+    "w": 22,
+    "h": 575,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 958,
+    "y": 225,
+    "w": 22,
+    "h": 575,
+    "blocks_players": true,
+    "detours_npcs": true
+   }
+  ]
+ },
+ "hiding_bushes": [
+  {
+   "map": 0,
+   "x": 520,
+   "y": 1060,
+   "hide_radius": 70
+  },
+  {
+   "map": 0,
+   "x": 1830,
+   "y": 880,
+   "hide_radius": 70
+  },
+  {
+   "map": 0,
+   "x": 140,
+   "y": 560,
+   "hide_radius": 70
+  },
+  {
+   "map": 1,
+   "x": 700,
+   "y": 1300,
+   "hide_radius": 70
+  },
+  {
+   "map": 1,
+   "x": 1350,
+   "y": 1320,
+   "hide_radius": 70
+  },
+  {
+   "map": 1,
+   "x": 1850,
+   "y": 720,
+   "hide_radius": 70
+  },
+  {
+   "map": 2,
+   "x": 200,
+   "y": 800,
+   "hide_radius": 70
+  },
+  {
+   "map": 2,
+   "x": 1150,
+   "y": 1150,
+   "hide_radius": 70
+  },
+  {
+   "map": 2,
+   "x": 1850,
+   "y": 700,
+   "hide_radius": 70
+  },
+  {
+   "map": 3,
+   "x": 900,
+   "y": 1050,
+   "hide_radius": 70
+  },
+  {
+   "map": 3,
+   "x": 150,
+   "y": 700,
+   "hide_radius": 70
+  },
+  {
+   "map": 3,
+   "x": 1150,
+   "y": 480,
+   "hide_radius": 70
+  }
+ ],
+ "camera": {
+  "zoom_now": 1.4499999999999986,
+  "viewport": [
+   1280,
+   720
+  ]
+ }
+}
