@@ -91,7 +91,7 @@ Re-export the existing sprites at **2× resolution with exactly the same framing
 
 `dog0` (Dory) · `dog1` (Felix: deliver 448×336) · `cook` (Susana) · `globero` · `vendor` · `kid` · `town` · `baker` · `prima` · `host` · `concha` · `paleta` · `nieve` · `calcetin` · `quesadilla` · `openq` · `comal` · `globo0..2` · `globocart` · `moneda` · `tacos` · `olla` · `alien` · `kiosco`
 
-**One decision needed:** the game's paleta vendor is **Vicky** (key `vendor`), but the current `vendor` art is the man in the straw hat. Either draw Vicky as a woman, or tell Claude and Carlos the paletero should be a man, and the character will be renamed.
+**Vicky is a man** (confirmed by Carlos). He appears twice: as the paletero in La Plaza (key `vendor`; the current man in the straw hat is right, just re-export it at 2×) and lounging on the camastro at La Casita (key `prima`). **Redraw `prima` as Vicky**, the same man as the paletero, in relaxed poolside clothes (no apron). The current `prima` art is a woman, which is wrong. Game size 70×120, deliver 140×240. The game rotates this sprite to lie on the lounger, so draw him standing like the other characters.
 
 ---
 
