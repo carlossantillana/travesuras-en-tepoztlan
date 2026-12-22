@@ -1,0 +1,375 @@
+[
+ {
+  "key": "alien",
+  "width": 120,
+  "height": 192,
+  "bytes": 21463
+ },
+ {
+  "key": "arcade_end_left",
+  "width": 240,
+  "height": 760,
+  "bytes": 99703
+ },
+ {
+  "key": "arcade_end_right",
+  "width": 240,
+  "height": 760,
+  "bytes": 103047
+ },
+ {
+  "key": "arcade_peach",
+  "width": 800,
+  "height": 760,
+  "bytes": 722714
+ },
+ {
+  "key": "arcade_turquoise",
+  "width": 800,
+  "height": 760,
+  "bytes": 665388
+ },
+ {
+  "key": "arcade_yellow",
+  "width": 800,
+  "height": 760,
+  "bytes": 665418
+ },
+ {
+  "key": "baker",
+  "width": 140,
+  "height": 240,
+  "bytes": 25586
+ },
+ {
+  "key": "banca",
+  "width": 360,
+  "height": 140,
+  "bytes": 39576
+ },
+ {
+  "key": "bougainvillea_1",
+  "width": 520,
+  "height": 280,
+  "bytes": 199449
+ },
+ {
+  "key": "bougainvillea_2",
+  "width": 520,
+  "height": 280,
+  "bytes": 153165
+ },
+ {
+  "key": "bougainvillea_3",
+  "width": 520,
+  "height": 280,
+  "bytes": 158003
+ },
+ {
+  "key": "bush",
+  "width": 300,
+  "height": 220,
+  "bytes": 80872
+ },
+ {
+  "key": "calcetin",
+  "width": 80,
+  "height": 88,
+  "bytes": 8076
+ },
+ {
+  "key": "clothesline",
+  "width": 400,
+  "height": 240,
+  "bytes": 21951
+ },
+ {
+  "key": "comal",
+  "width": 180,
+  "height": 120,
+  "bytes": 32724
+ },
+ {
+  "key": "concha",
+  "width": 88,
+  "height": 72,
+  "bytes": 12435
+ },
+ {
+  "key": "cook",
+  "width": 140,
+  "height": 240,
+  "bytes": 22144
+ },
+ {
+  "key": "crates",
+  "width": 180,
+  "height": 160,
+  "bytes": 31708
+ },
+ {
+  "key": "dog0",
+  "width": 208,
+  "height": 120,
+  "bytes": 17775
+ },
+ {
+  "key": "dog1",
+  "width": 448,
+  "height": 336,
+  "bytes": 75250,
+  "note": "1.08x Lanczos from high-res source."
+ },
+ {
+  "key": "fountain",
+  "width": 600,
+  "height": 440,
+  "bytes": 229920
+ },
+ {
+  "key": "front_eaves",
+  "width": 800,
+  "height": 320,
+  "bytes": 296819
+ },
+ {
+  "key": "frutas",
+  "width": 340,
+  "height": 280,
+  "bytes": 93086
+ },
+ {
+  "key": "globero",
+  "width": 140,
+  "height": 240,
+  "bytes": 21406
+ },
+ {
+  "key": "globo0",
+  "width": 80,
+  "height": 80,
+  "bytes": 4805
+ },
+ {
+  "key": "globo1",
+  "width": 80,
+  "height": 80,
+  "bytes": 4903
+ },
+ {
+  "key": "globo2",
+  "width": 80,
+  "height": 80,
+  "bytes": 4892
+ },
+ {
+  "key": "globocart",
+  "width": 300,
+  "height": 380,
+  "bytes": 76434,
+  "note": "1.43x Lanczos from high-res source."
+ },
+ {
+  "key": "host",
+  "width": 140,
+  "height": 240,
+  "bytes": 36514
+ },
+ {
+  "key": "kid",
+  "width": 140,
+  "height": 240,
+  "bytes": 30051
+ },
+ {
+  "key": "kiosco",
+  "width": 520,
+  "height": 420,
+  "bytes": 207336,
+  "note": "1.17x Lanczos from high-res source."
+ },
+ {
+  "key": "lamp_post",
+  "width": 80,
+  "height": 400,
+  "bytes": 16303
+ },
+ {
+  "key": "moneda",
+  "width": 52,
+  "height": 52,
+  "bytes": 5549
+ },
+ {
+  "key": "mountain_tepozteco",
+  "width": 4000,
+  "height": 720,
+  "bytes": 785483
+ },
+ {
+  "key": "nieve",
+  "width": 72,
+  "height": 96,
+  "bytes": 6352
+ },
+ {
+  "key": "olla",
+  "width": 400,
+  "height": 300,
+  "bytes": 129071,
+  "note": "1.56x Lanczos from high-res source."
+ },
+ {
+  "key": "openq",
+  "width": 128,
+  "height": 80,
+  "bytes": 12231
+ },
+ {
+  "key": "paleta",
+  "width": 60,
+  "height": 112,
+  "bytes": 6058
+ },
+ {
+  "key": "paletero",
+  "width": 460,
+  "height": 380,
+  "bytes": 101117,
+  "note": "Cart only, turquoise/cream umbrella."
+ },
+ {
+  "key": "papel_picado",
+  "width": 1200,
+  "height": 180,
+  "bytes": 216579
+ },
+ {
+  "key": "pesa",
+  "width": 100,
+  "height": 100,
+  "bytes": 10679
+ },
+ {
+  "key": "petals",
+  "width": 320,
+  "height": 160,
+  "bytes": 50233
+ },
+ {
+  "key": "planter_box",
+  "width": 280,
+  "height": 140,
+  "bytes": 52938
+ },
+ {
+  "key": "pot_bougainvillea_1",
+  "width": 120,
+  "height": 160,
+  "bytes": 27379
+ },
+ {
+  "key": "pot_bougainvillea_2",
+  "width": 120,
+  "height": 160,
+  "bytes": 26544
+ },
+ {
+  "key": "pot_bougainvillea_3",
+  "width": 120,
+  "height": 160,
+  "bytes": 29039
+ },
+ {
+  "key": "prima",
+  "width": 140,
+  "height": 240,
+  "bytes": 23303
+ },
+ {
+  "key": "puesto",
+  "width": 760,
+  "height": 400,
+  "bytes": 124920,
+  "note": "Counter clear x40-200 & x580-740, surface y220-250."
+ },
+ {
+  "key": "quesadilla",
+  "width": 92,
+  "height": 60,
+  "bytes": 8979
+ },
+ {
+  "key": "shopfront_door",
+  "width": 800,
+  "height": 760,
+  "bytes": 792340
+ },
+ {
+  "key": "side_building_left",
+  "width": 520,
+  "height": 800,
+  "bytes": 497112
+ },
+ {
+  "key": "side_building_right",
+  "width": 520,
+  "height": 800,
+  "bytes": 502464
+ },
+ {
+  "key": "stool",
+  "width": 64,
+  "height": 84,
+  "bytes": 8720
+ },
+ {
+  "key": "tacos",
+  "width": 120,
+  "height": 60,
+  "bytes": 8546
+ },
+ {
+  "key": "tile_flagstone",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 306248
+ },
+ {
+  "key": "tile_flagstone_worn",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 324576
+ },
+ {
+  "key": "tile_ring",
+  "width": 512,
+  "height": 512,
+  "bytes": 92667
+ },
+ {
+  "key": "town",
+  "width": 140,
+  "height": 240,
+  "bytes": 22205
+ },
+ {
+  "key": "trash_can",
+  "width": 80,
+  "height": 120,
+  "bytes": 12216
+ },
+ {
+  "key": "tree",
+  "width": 400,
+  "height": 480,
+  "bytes": 115548
+ },
+ {
+  "key": "vendor",
+  "width": 140,
+  "height": 240,
+  "bytes": 28560,
+  "note": "Straw-hat man paleta vendor kept per Mirella decision; character to be renamed (not Vicky)."
+ }
+]
