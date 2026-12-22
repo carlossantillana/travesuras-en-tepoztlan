@@ -1,0 +1,86 @@
+[
+  {
+    "name": "bench",
+    "file": "bench.png",
+    "width": 291,
+    "height": 232
+  },
+  {
+    "name": "bougainvillea-pot",
+    "file": "bougainvillea-pot.png",
+    "width": 280,
+    "height": 330
+  },
+  {
+    "name": "hedge",
+    "file": "hedge.png",
+    "width": 335,
+    "height": 216
+  },
+  {
+    "name": "tree",
+    "file": "tree.png",
+    "width": 301,
+    "height": 334
+  },
+  {
+    "name": "crates",
+    "file": "crates.png",
+    "width": 248,
+    "height": 241
+  },
+  {
+    "name": "clay-pot",
+    "file": "clay-pot.png",
+    "width": 223,
+    "height": 236
+  },
+  {
+    "name": "awning",
+    "file": "awning.png",
+    "width": 362,
+    "height": 319
+  },
+  {
+    "name": "arch",
+    "file": "arch.png",
+    "width": 287,
+    "height": 310
+  },
+  {
+    "name": "pergola-pillar",
+    "file": "pergola-pillar.png",
+    "width": 366,
+    "height": 300
+  },
+  {
+    "name": "clothesline",
+    "file": "clothesline.png",
+    "width": 311,
+    "height": 250
+  },
+  {
+    "name": "fountain-rim",
+    "file": "fountain-rim.png",
+    "width": 332,
+    "height": 242
+  },
+  {
+    "name": "trash-bin",
+    "file": "trash-bin.png",
+    "width": 198,
+    "height": 245
+  },
+  {
+    "name": "palm-pot",
+    "file": "palm-pot.png",
+    "width": 366,
+    "height": 268
+  },
+  {
+    "name": "stone-wall",
+    "file": "stone-wall.png",
+    "width": 350,
+    "height": 275
+  }
+]

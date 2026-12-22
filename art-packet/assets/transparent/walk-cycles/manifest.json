@@ -1,0 +1,114 @@
+{
+  "dory": {
+    "sheet": "dory-walk-cycle-sheet.png",
+    "frame_size": [
+      512,
+      272
+    ],
+    "cell_size": [
+      512,
+      288
+    ],
+    "crop_box_in_cell": [
+      0,
+      16,
+      512,
+      288
+    ],
+    "rows_top_to_bottom": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "frames": {
+      "front": [
+        "dory/front/front-1.png",
+        "dory/front/front-2.png",
+        "dory/front/front-3.png",
+        "dory/front/front-4.png"
+      ],
+      "back": [
+        "dory/back/back-1.png",
+        "dory/back/back-2.png",
+        "dory/back/back-3.png",
+        "dory/back/back-4.png"
+      ],
+      "left": [
+        "dory/left/left-1.png",
+        "dory/left/left-2.png",
+        "dory/left/left-3.png",
+        "dory/left/left-4.png"
+      ],
+      "right": [
+        "dory/right/right-1.png",
+        "dory/right/right-2.png",
+        "dory/right/right-3.png",
+        "dory/right/right-4.png"
+      ]
+    },
+    "suggested_fps": 8,
+    "loop": true,
+    "background_sample_rgb": [
+      253.0,
+      233.0,
+      202.0
+    ]
+  },
+  "felix": {
+    "sheet": "felix-walk-cycle-sheet.png",
+    "frame_size": [
+      512,
+      274
+    ],
+    "cell_size": [
+      512,
+      288
+    ],
+    "crop_box_in_cell": [
+      0,
+      14,
+      512,
+      288
+    ],
+    "rows_top_to_bottom": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "frames": {
+      "front": [
+        "felix/front/front-1.png",
+        "felix/front/front-2.png",
+        "felix/front/front-3.png",
+        "felix/front/front-4.png"
+      ],
+      "back": [
+        "felix/back/back-1.png",
+        "felix/back/back-2.png",
+        "felix/back/back-3.png",
+        "felix/back/back-4.png"
+      ],
+      "left": [
+        "felix/left/left-1.png",
+        "felix/left/left-2.png",
+        "felix/left/left-3.png",
+        "felix/left/left-4.png"
+      ],
+      "right": [
+        "felix/right/right-1.png",
+        "felix/right/right-2.png",
+        "felix/right/right-3.png",
+        "felix/right/right-4.png"
+      ]
+    },
+    "suggested_fps": 8,
+    "loop": true,
+    "background_sample_rgb": [
+      251.0,
+      234.0,
+      205.0
+    ]
+  }
+}
