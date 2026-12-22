@@ -73,6 +73,9 @@ function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
 const pads=()=>{try{return[...navigator.getGamepads()].filter(Boolean)}catch(e){return[]}};
+const POOL=[970,675,955,638,907,606,777,570,725,546,715,513,725,498,829,447,812,431,757,418,700,422,645,447,625,492,599,505,464,513,360,541,303,582,278,623,305,682,368,727,475,766,618,790,750,787,846,767,927,728];
+function inPoly(P,x,y){let c=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const xi=P[i],yi=P[i+1],xj=P[j],yj=P[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const bakTop=x=>120+x*.3,bakBot=x=>1000-x*.658;
 function input(i){const k=KEYS[i].map(c=>!!down[c]);let x=k[3]-k[2],y=k[1]-k[0],grab=k[4],bark=k[5],run=k[6];const p=pads()[i];
  if(p){const b=n=>!!p.buttons[n]?.pressed;if(Math.hypot(p.axes[0],p.axes[1])>.25){x=p.axes[0];y=p.axes[1]}else if(b(12)||b(13)||b(14)||b(15)){x=b(15)-b(14);y=b(13)-b(12)}grab=grab||b(0);bark=bark||b(1)||b(2);run=run||b(7)||b(5)}
  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,grab,bark,run,any:!!(x||y||grab||bark)}}
@@ -106,6 +109,7 @@ class Town extends Phaser.Scene{
  art(key,w,h,fn){if(this.textures.exists(key))return;const t=this.textures.createCanvas(key,w,h),c=t.getContext();c.strokeStyle='#3c2a21';c.lineWidth=3;c.lineJoin=c.lineCap='round';
   const o=(x,y,rx,ry,f,a=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,rx,ry,a,0,7);c.fill();c.stroke()},r=(x,y,w,h,f,rad=6)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,rad);c.fill();c.stroke()},p=(f,...v)=>{c.fillStyle=f;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();c.fill();c.stroke()};fn(c,o,r,p);t.refresh()}
  makeArt(){
+  if(!this.textures.exists('spark')){const t=this.textures.createCanvas('spark',16,16),c=t.getContext(),g=c.createRadialGradient(8,8,0,8,8,8);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,16,16);t.refresh()}
   ['#a4481f'].forEach((col,i)=>this.art('dog'+i,104,60,(c,o,r)=>{for(const x of[22,34,64,76])r(x,40,9,16,col,4);c.lineWidth=7;c.strokeStyle=col;c.beginPath();c.moveTo(16,30);c.quadraticCurveTo(2,26,6,10);c.stroke();c.lineWidth=3;c.strokeStyle='#3c2a21';r(12,22,70,26,col,13);o(80,22,15,14,col);o(94,27,9,7,i?'#c98a54':col);o(101,24,3,3,'#111');o(74,26,7,15,i?'#2a1e1a':'#7d3416',.3);o(85,18,2,2,'#111');r(66,30,8,15,i?'#4a8fd0':'#d8433b',3)}));
   this.art('dog1',224,168,(c)=>{c.scale(2,2);c.strokeStyle='#26232d';c.lineWidth=2;c.lineJoin=c.lineCap='round';
    const grad=(y0,y1,a,b)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g},dark=grad(14,78,'#5d606a','#33353d'),white='#f4f2ee';
@@ -277,7 +281,7 @@ class Town extends Phaser.Scene{
   g.generateTexture('g'+i,MW,MH);g.destroy()}
  // ---------- maps ----------
  build0(){const M=0;
-  this.deco('kiosco',M,1000,520);this.deco('alien',M,420,430);this.deco('alien',M,1600,1100);for(const[x,y]of[[520,1060],[1830,880],[140,560]])this.bush(M,x,y);
+  this.deco('kiosco',M,990,930);this.deco('alien',M,420,430);this.deco('alien',M,1600,1100);for(const[x,y]of[[520,1060],[1830,880],[140,560]])this.bush(M,x,y);
   this.fountain={x:300+OX[0],y:1170};
   // Susana's quesadilla puesto
   this.deco('puesto',M,1400,500).setDepth(470);
@@ -295,26 +299,27 @@ class Town extends Phaser.Scene{
    const b=this.add.container(0,0,[this.add.ellipse(0,0,56,44,0xffffff).setStrokeStyle(3,0x3c2a21),this.add.image(0,0,'paleta').setScale(.6),this.add.circle(-18,26,5,0xffffff).setStrokeStyle(2,0x3c2a21)]).setDepth(7000).setVisible(false);return{m,b,x:OX[0]+1500,y:1450,phase:'off'}});this.pcN=0;this.pcT=2;this.pc=null;
   this.freezerLid=this.add.rectangle(1545+OX[0],925,64,10,0xfff6dd).setStrokeStyle(2,0x3c2a21).setDepth(1001);this.cashBox=this.add.image(1660+OX[0],955,'caja').setOrigin(.5,1).setScale(SC*.9).setDepth(1001);this.drawer=this.add.rectangle(1660+OX[0],951,44,8,0x3fbf74).setStrokeStyle(2,0x3c2a21).setDepth(1002);
   this.kidB=this.add.image(430+OX[0],560,'kid').setOrigin(.5,.9).setScale(.6*SC).setDepth(561);this.bubble=this.add.container(470+OX[0],470,[this.add.ellipse(0,0,70,54,0xffffff).setStrokeStyle(3,0x3c2a21),this.add.image(0,0,'paleta').setScale(.8),this.add.circle(-26,32,7,0xffffff).setStrokeStyle(2,0x3c2a21),this.add.circle(-36,44,4,0xffffff).setStrokeStyle(2,0x3c2a21)]).setDepth(7000);
-  this.obsts={};this.obst=this.obsts[0]=[];for(const[x,y]of[[430,580],[700,640],[1000,760],[1250,640],[760,1000],[1180,940]]){this.deco('banca',M,x,y);this.obst.push({x:x-80+OX[0],y:y-34,w:160,h:30,wall:true})}
+  this.obsts={};this.obst=this.obsts[0]=[];for(const[x,y]of[[430,580],[700,640],[1000,1200],[1250,640],[760,1000],[1180,940]]){this.deco('banca',M,x,y);this.obst.push({x:x-80+OX[0],y:y-34,w:160,h:30,wall:true})}
   for(const[x,y]of[[880,420],[1120,420]]){this.deco('frutas',M,x,y);this.obst.push({x:x-75+OX[0],y:y-60,w:150,h:58})}
   // El globero
-  this.deco('globocart',M,820,840);
-  this.globero=this.person('El globero','globero',M,900,850,{pers:'patient',sight:0,routine:(n,dt)=>this.walkTo(n,{x:900+OX[0],y:850},70,dt)});
+  this.deco('globocart',M,860,580);
+  this.globero=this.person('El globero','globero',M,940,590,{pers:'patient',sight:0,routine:(n,dt)=>this.walkTo(n,{x:940+OX[0],y:590},70,dt)});
   this.sale={phase:'wait',t:2,n:0,kid:null,globo:null};this.saleKids=[0,1].map(i=>this.add.image(OX[0]+2050,900,'kid').setOrigin(.5,.9).setScale(.6*SC).setTint(i?0xa8d8ff:0xffffff));
   // the plaza's busybody, and Mimi XS dancing as a Chinelo
   const loop=[[500,320],[1500,320],[1500,1080],[500,1080]];
   this.chucho=null;
-  this.person('Mimi XS','chinelo',M,1120,720,{sight:0,routine:(n,dt,now)=>{this.walkTo(n,{x:1120+OX[0]+Math.sin(now*.8)*60,y:720},70,dt);n.m.setAngle(Math.sin(now*5)*7)}});}
+  this.person('Mimi XS','chinelo',M,680,830,{sight:0,routine:(n,dt,now)=>{this.walkTo(n,{x:680+OX[0]+Math.sin(now*.8)*60,y:830},70,dt);n.m.setAngle(Math.sin(now*5)*7)}});}
  build1(){const M=1,o=OX[1];
-  this.add.text(550+o,205,'PANATICOS',{fontFamily:'Georgia',fontSize:'30px',color:'#fff6dd',stroke:'#7a3e24',strokeThickness:6}).setOrigin(.5).setDepth(1);
+  this.add.text(420+o,196,'PANATICOS',{fontFamily:'Georgia',fontSize:'30px',color:'#fff6dd',stroke:'#7a3e24',strokeThickness:6}).setOrigin(.5).setAngle(16.7).setDepth(3);
+  {const wg=this.add.graphics().setDepth(2),L=[[0,bakTop(0)],[920,bakTop(920)]];wg.fillStyle(0xc9784f).fillPoints([{x:o,y:L[0][1]-46},{x:o+920,y:L[1][1]-46},{x:o+920,y:L[1][1]},{x:o,y:L[0][1]}],true);wg.fillStyle(0xe8c9a0).fillPoints([{x:o,y:L[0][1]-58},{x:o+920,y:L[1][1]-58},{x:o+920,y:L[1][1]-46},{x:o,y:L[0][1]-46}],true);wg.fillStyle(0xa9603c);for(let x=60;x<900;x+=150)wg.fillPoints([{x:o+x,y:bakTop(x)-36},{x:o+x+60,y:bakTop(x+60)-36},{x:o+x+60,y:bakTop(x+60)-14},{x:o+x,y:bakTop(x)-14}],true)}
   this.add.text(1560+o,280,'BARBACOA',{font:'bold 28px sans-serif',color:'#fff6dd',stroke:'#5a3a22',strokeThickness:6}).setOrigin(.5).setDepth(1);
   // the bakery
-  this.deco('shelf',M,520,770);this.glass=this.add.rectangle(530+OX[1],722,190,62,0xbfe8f5,.45).setStrokeStyle(3,0xffffff).setDepth(740);this.caseOpen=false;[[470,735],[500,732],[530,735],[560,732],[590,735]].forEach(([x,y])=>this.prop('concha',M,x,y,'pan',{pri:3,food:true,caged:true}));
-  this.deco('table',M,380,500);this.deco('oven',M,780,360);this.deco('flourshelf',M,590,410);
+  this.deco('shelf',M,320,720);this.glass=this.add.rectangle(330+OX[1],672,190,62,0xbfe8f5,.45).setStrokeStyle(3,0xffffff).setDepth(690);this.caseOpen=false;[[270,685],[300,682],[330,685],[360,682],[390,685]].forEach(([x,y])=>this.prop('concha',M,x,y,'pan',{pri:3,food:true,caged:true}));
+  this.deco('table',M,230,420);this.deco('oven',M,420,330);this.deco('flourshelf',M,640,380);
   this.bk={phase:'none',t:0};this.bcusts=[0xffffff,0xffd0a0].map(t=>({m:this.add.image(OX[1]+1000,1450,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(900),x:OX[1]+1000,y:1450,phase:'off'}));this.bcN=0;this.bcT=2;this.bcust=null;
-  this.obsts[1]=[[120,225,860,22],[120,225,22,575],[958,225,22,575]].map(([x,y,w,h])=>({x:x+o,y,w,h,wall:true}));
-  [[560,395],[590,395],[620,395]].forEach(([x,y])=>this.prop('flour',M,x,y,'pan',{pri:1,onShelf:true}));this.clouds=[];
-  this.baker=this.person('Don Francisco','baker',M,380,540,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});
+  this.obsts[1]=[];for(let x=0;x<920;x+=40)this.obsts[1].push({x:x+o,y:bakTop(x+20)-16,w:40,h:12,wall:true});
+  [[610,365],[640,365],[670,365]].forEach(([x,y])=>this.prop('flour',M,x,y,'pan',{pri:1,onShelf:true}));this.clouds=[];
+  this.baker=this.person('Don Francisco','baker',M,230,460,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});
   // the barbacoa stand and the picnic tables
   this.deco('olla',M,1560,470);this.steam2=this.add.particles(0,0,'spark',{x:{min:1520+o,max:1600+o},y:400,speedY:{min:-50,max:-20},scale:{start:.6,end:0},alpha:.5,tint:0xffffff,lifespan:1000,frequency:100}).setDepth(480);
   this.deco('barbastand',M,1565,640);this.tray={x:1440+o,y:600};this.plate={x:1690+o,y:600};this.add.ellipse(this.tray.x,this.tray.y,52,18,0xb8864f).setStrokeStyle(2,0x3c2a21).setDepth(650);this.add.ellipse(this.plate.x,this.plate.y,64,22,0xfff6dd).setStrokeStyle(2,0x3c2a21).setDepth(650);
@@ -324,29 +329,29 @@ class Town extends Phaser.Scene{
   this.barba=this.person('El barbacoyero','town',M,1560,545,{pers:'annoyed',sight:0,routine:(n,dt,now)=>this.barbaRoutine(n,dt,now)});this.barba.m.setTint(0xd9a066);
   this.bcs=[0xffffff,0xc0ffd0].map(t=>({m:this.add.image(o+2060,700,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(700),x:o+2060,y:700,phase:'off'}));this.bcI=0;this.bcTT=3;this.bc=null;
   this.deco('banca',M,1100,1240);this.coin=this.prop('moneda',M,1085,1238,null,{coin:true});this.coin.m.setDepth(1230);this.tweens.add({targets:this.coin.m,alpha:.55,duration:500,yoyo:true,repeat:-1});
-  for(const tx of[850,1200,1550])this.deco('mesa2',M,tx,1040);for(const[x,t]of[[760,0xc0d8ff],[1290,0xffd0a0]])this.add.image(x+o,1045,'town').setOrigin(.5,.9).setScale(SC).setDepth(1046).setTint(t);
+  for(const[tx,ty]of[[1460,960],[1760,860],[1760,1120]])this.deco('mesa2',M,tx,ty);for(const[x,y,t]of[[1360,965,0xc0d8ff],[1860,1125,0xffd0a0]])this.add.image(x+o,y,'town').setOrigin(.5,.9).setScale(SC).setDepth(y+1).setTint(t);
   this.plato={map:M,x:360+o,y:1000};this.deco('bowl',M,360,1012);this.stashes.push(this.plato);
   for(const[x,y]of[[700,1300],[1350,1320],[1850,720]])this.bush(M,x,y);
   this.coatis=[0,1,2].map(i=>this.person('Los coatís','coati',M,1650+i*70,120+(i%2)*40,{human:false,sight:0,speed:225,routine:(n,dt,now)=>{if(!n.following)this.walkTo(n,{x:1720+o+Math.cos(now*.7+i*2)*120,y:130+Math.sin(now*.9+i*2)*50},110,dt)}}));}
- inBakery(d){const o=OX[1];return d.x>130+o&&d.x<970+o&&d.y>250&&d.y<800}
- inCover(d){const o=OX[1],R=[[290,440,180,85],[520,365,140,60],[420,725,200,70]];return R.some(([x,y,w,h])=>d.x>x+o&&d.x<x+w+o&&d.y>y&&d.y<y+h)}
+ inBakery(d){const x=d.x-OX[1];return x>0&&x<915&&d.y>bakTop(x)+8&&d.y<bakBot(x)}
+ inCover(d){const o=OX[1],R=[[140,360,180,85],[570,335,140,60],[220,675,200,70]];return R.some(([x,y,w,h])=>d.x>x+o&&d.x<x+w+o&&d.y>y&&d.y<y+h)}
  bakerSees(n,d){if(!this.inBakery(d)||this.inCover(d)||d.hidden)return false;const dx=d.x-n.x,dy=d.y-n.y,k=Math.hypot(dx,dy);if(k>340)return false;if(k<70)return true;const f=n.fv||{x:n.m.flipX?-1:1,y:0};return (dx*f.x+dy*f.y)/k>.45}
- bakerRoutine(n,dt,now){const o=OX[1],B=this.bk,c=this.bcust,caseSpot={x:520+o,y:680},bags={x:760+o,y:660};n.busy=false;
+ bakerRoutine(n,dt,now){const o=OX[1],B=this.bk,c=this.bcust,caseSpot={x:320+o,y:630},bags={x:500+o,y:520};n.busy=false;
   const mv=Math.hypot(n.x-(n.lx??n.x),n.y-(n.ly??n.y));if(mv>.5)n.fv={x:(n.x-n.lx)/mv,y:(n.y-n.ly)/mv};n.lx=n.x;n.ly=n.y;
   // shoo animals out of the bakery
   const seen=this.dogs.find(d=>this.bakerSees(n,d));
   if(seen&&!n.shoo){n.shoo=seen;n.shooLost=0;this.pop(n.x,n.y-150,'¡Oigan! ¡Fuera!','#d8433b');sfx(700,.15,.07,'square',900)}
   if(n.shoo){const d=n.shoo;if(!this.inBakery(d)){n.shoo=null;return}n.shooLost=this.bakerSees(n,d)?0:n.shooLost+dt;if(n.shooLost>1.5){n.shoo=null;n.huh=1.5;return}
    n.note='¡Fuera de mi panadería!';this.walkTo(n,d,MODE==='easy'?200:235,dt);
-   if(dist(n,d)<48){const door={x:520+o,y:900},k=dist(d,door)||1;d.x+=(door.x-d.x)/k*Math.min(k,160);d.y+=(door.y-d.y)/k*Math.min(k,160);d.stun=.45;this.pop(d.x,d.y-60,'¡Shu!','#d8433b');sfx(200,.15,.1,'square')}return}
+   if(dist(n,d)<48){const door={x:560+o,y:840},k=dist(d,door)||1;d.x+=(door.x-d.x)/k*Math.min(k,160);d.y+=(door.y-d.y)/k*Math.min(k,160);d.stun=.45;this.pop(d.x,d.y-60,'¡Shu!','#d8433b');sfx(200,.15,.1,'square')}return}
   const setCase=v=>{this.caseOpen=v;this.glass.setAlpha(v?.08:1);for(const p of this.props)if(p.kind==='concha'&&p.map===1)p.caged=!v};
-  if(B.phase==='none'){if(c&&c.phase==='waiting'){B.phase='case'}else{const cy=now%16,spot=cy<6?{x:380+o,y:540}:cy<11?{x:780+o,y:450}:{x:520+o,y:690};n.note=cy<6?'amasando…':cy<11?'checando el horno…':'acomodando el pan…';if(this.walkTo(n,spot,95,dt))n.fv=cy<11?{x:0,y:-1}:{x:0,y:1}}}
+  if(B.phase==='none'){if(c&&c.phase==='waiting'){B.phase='case'}else{const cy=now%16,spot=cy<6?{x:230+o,y:460}:cy<11?{x:420+o,y:400}:{x:320+o,y:640};n.note=cy<6?'amasando…':cy<11?'checando el horno…':'acomodando el pan…';if(this.walkTo(n,spot,95,dt))n.fv=cy<11?{x:0,y:-1}:{x:0,y:1}}}
   else if(B.phase==='case'){n.note='¡Ahorita le atiendo!';if(this.walkTo(n,caseSpot,110,dt)){n.fv={x:0,y:1};setCase(true);B.phase='pick';B.t=1}}
   else if(B.phase==='pick'){n.note='a ver… esta';if((B.t-=dt)<=0){B.phase='bag';B.t=2.6}}
   else if(B.phase==='bag'){if(this.walkTo(n,bags,110,dt)){n.busy=true;n.m.setFlipX(false);n.fv={x:1,y:0};n.note='en su bolsita…';if((B.t-=dt)<=0)B.phase='close'}}
   else if(B.phase==='close'){n.note='';if(this.walkTo(n,caseSpot,110,dt)){setCase(false);B.phase='hand';B.t=1}}
   else if(B.phase==='hand'){if((B.t-=dt)<=0){this.pop(n.x,n.y-140,'¡Que la disfrute!','#3c2a21');if(c)c.phase='leave';B.phase='none'}}}
- bakeryCust(dt,now){const o=OX[1],spot={x:520+o,y:880},out={x:1000+o,y:1450};let c=this.bcust;
+ bakeryCust(dt,now){const o=OX[1],spot={x:420+o,y:840},out={x:1000+o,y:1450};let c=this.bcust;
   if(!c&&(this.bcT-=dt)<=0){c=this.bcust=this.bcusts[this.bcN++%2];c.x=out.x;c.y=out.y;c.phase='walk'}if(!c)return;
   const step=(t,sp)=>{const k=Math.hypot(t.x-c.x,t.y-c.y);if(k<4)return true;const st=Math.min(k,sp*dt);c.x+=(t.x-c.x)/k*st;c.y+=(t.y-c.y)/k*st;c.m.setFlipX(t.x<c.x);return false};
   if(c.phase==='walk'&&step(spot,110)){c.phase='waiting';this.pop(c.x,c.y-130,Phaser.Utils.Array.GetRandom(['¡Una concha, porfa!','Buenas, ¿me da una concha?','¡Una de chocolate!']),'#3c2a21')}
@@ -370,15 +375,15 @@ class Town extends Phaser.Scene{
   else if(c.phase==='leave'){c.has?.setPosition(c.x+22,c.y-55);if(step({x:o+1300,y:1450},110)){c.has?.destroy();c.has=null;c.phase='off';this.bc=null;this.bcTT=7}}
   c.m.setPosition(c.x,c.y-(c.phase==='walk'||c.phase==='leave'||c.phase==='pick'?Math.abs(Math.sin(now*9))*3:0)).setDepth(c.y)}
  build2(){const M=2,o=OX[2];
-  this.deco('grill',M,300,440);this.deco('umbrella',M,560,470);this.deco('hamaca',M,1520,600);this.deco('lounger',M,470,625);this.deco('car',M,1700,1250);this.deco('spigot',M,690,310);
+  this.deco('grill',M,300,440);this.deco('umbrella',M,215,575);this.deco('hamaca',M,1520,600);this.deco('lounger',M,200,700);this.deco('car',M,1700,1250);this.deco('spigot',M,690,310);
   for(const[x,y]of[[200,800],[1150,1150],[1850,700]])this.bush(M,x,y);
   this.fire=this.add.particles(0,0,'spark',{x:{min:240+o,max:360+o},y:395,speedY:{min:-80,max:-30},scale:{start:.9,end:0},tint:[0xff8a2e,0xffd34d,0xd8433b],lifespan:700,frequency:40}).setDepth(450);
   this.nozzle=this.prop('nozzle',M,660,360,null);this.hoseG=this.add.graphics().setDepth(340);this.water=0;
-  this.band=[0,1].map(i=>this.deco('mari'+i,M,870+i*70,420));this.groove=0;this.grooved=[0,0];
+  this.band=[0,1].map(i=>this.deco('mari'+i,M,930+i*70,400));this.groove=0;this.grooved=[0,0];
   this.beto=this.person('Syd','beto',M,400,470,{pers:'patient',sight:0,routine:(n,dt,now)=>this.walkTo(n,{x:400+o+Math.sin(now*.7)*20,y:470},60,dt)});
   this.person('Carlos','host',M,1550,800,{pers:'patient',sight:0,routine:(n,dt,now)=>this.walkTo(n,(now%20)<10?{x:1550+o,y:800}:{x:1550+o,y:1150},70,dt)});
-  [0,1].forEach(i=>this.person(['Mimi XS','Mimi XL'][i],'kid',M,620+i*120,760+i*60,{sight:0,routine:(n,dt,now)=>this.walkTo(n,{x:620+o+i*120+Math.sin(now*1.3+i)*40,y:780+i*60+Math.cos(now+i)*30},80,dt)}).m.setScale((i?.95:.6)*SC));
-  this.prima=this.person('Vicky','prima',M,470,615,{pers:'annoyed',sight:0,wet:0,routine:(n,dt)=>{n.wet-=dt;if(n.wet>0){this.walkTo(n,{x:1000+o,y:560},90,dt);n.note='¡mi toalla!'}else if(this.walkTo(n,{x:470+o,y:615},90,dt))n.m.setAngle(-80)}});
+  [0,1].forEach(i=>this.person(['Mimi XS','Mimi XL'][i],'kid',M,540+i*170,650+i*40,{sight:0,routine:(n,dt,now)=>this.walkTo(n,{x:540+o+i*170+Math.sin(now*1.3+i)*40,y:650+i*40+Math.cos(now+i)*30},80,dt)}).m.setScale((i?.95:.6)*SC));
+  this.prima=this.person('Vicky','prima',M,200,690,{pers:'annoyed',sight:0,wet:0,routine:(n,dt)=>{n.wet-=dt;if(n.wet>0){this.walkTo(n,{x:1000+o,y:560},90,dt);n.note='¡mi toalla!'}else if(this.walkTo(n,{x:200+o,y:690},90,dt))n.m.setAngle(-80)}});
   this.ab={mode:'nap',t:0};this.siesta=0;
   this.abuelo=this.person('El abuelo','abuelo',M,1520,575,{pers:'grumpy',sight:0,routine:(n,dt)=>{const A=this.ab,spot={x:1520+o,y:575};
    if(A.mode==='away'){A.t-=dt;this.walkTo(n,{x:1550+o,y:440},90,dt);n.m.setAlpha(dist(n,{x:1550+o,y:440})<8?.3:1);n.note='por un cafecito…';if(A.t<=0)A.mode='nap'}
@@ -460,7 +465,7 @@ class Town extends Phaser.Scene{
    g.gain.setValueAtTime(.0001,t+d0);g.gain.linearRampToValueAtTime(.35,t+d0+.06);g.gain.setValueAtTime(.3,t+d0+len*.6);g.gain.exponentialRampToValueAtTime(.001,t+d0+len);
    for(const x of[o,o2,l]){x.start(t+d0);x.stop(t+d0+len+.02)}}}
  bark(d){if(d.i)this.meow();else this.woof(0);this.pop(d.x+d.face*30,d.y-95,d.i?'¡Miau!':'¡Guau!',d.i?'#6b6e77':'#a4481f');const ring=this.add.circle(d.x+d.face*50,d.y-25,14).setStrokeStyle(5,0xfff6dd).setDepth(6000);this.tweens.add({targets:ring,scale:8,alpha:0,duration:450,onComplete:()=>ring.destroy()});
-  if(this.M===2&&dist(d,{x:905+OX[2],y:420})<260){const ok=offBeat()<.12;this.pop(d.x,d.y-70,'♪',ok?'#3fbf74':'#d8433b');if(ok){this.groove++;this.grooved[d.i]++}else this.groove=Math.max(0,this.groove-2);
+  if(this.M===2&&dist(d,{x:965+OX[2],y:400})<260){const ok=offBeat()<.12;this.pop(d.x,d.y-70,'♪',ok?'#3fbf74':'#d8433b');if(ok){this.groove++;this.grooved[d.i]++}else this.groove=Math.max(0,this.groove-2);
    if(this.groove>=8&&this.grooved.every(g=>g>=3)&&!done.march){this.tick('march');this.band.forEach(m=>m.setTint(0xfff1a8));this.pop(905+OX[2],300,'Alex y Alejandro: ¡Ándale, una marcha!','#3c2a21')}}
   if(this.M===0&&this.pc&&this.pc.phase==='leave'&&this.pc.has&&dist(d,this.pc)<190&&!this.pc.fumble){const c=this.pc,p=this.paleta;c.has.destroy();c.has=null;c.fumble=true;c.phase='fumbled';c.t=1.2;
    p.team=null;p.locked=false;p.by=null;p.x=c.x+30;p.y=c.y+10;p.m.setVisible(true).setAlpha(1).setScale(SC).setAngle(80);this.pop(c.x,c.y-130,'¡Ay, mi paleta!','#d8433b');sfx(500,.15,.1,'triangle',200)}
@@ -492,7 +497,7 @@ class Town extends Phaser.Scene{
  calm(n,lost){n.st='routine';n.tgt=null;n.lost=0;if(lost)n.huh=1.5}
  // ---------- frame ----------
  update(t,ms){padStart();music(this.npcs?.some(n=>n.st==='fetch'&&n.map===this.M)||(!!done.march&&this.M===2));if(state!=='play'||this.leaving)return;const dt=Math.min(.05,ms/1000),now=t/1000,M=this.M,o=OX[M];this.sayT-=dt;$('say').style.opacity=this.sayT>0?1:0;
-  for(const d of this.dogs){const c=input(d.i);d.ox=d.x;d.oy=d.y;d.stun-=dt;d.barkCd-=dt;d.swim=M===2&&d.x>400+o&&d.x<900+o&&d.y>660&&d.y<950;
+  for(const d of this.dogs){const c=input(d.i);d.ox=d.x;d.oy=d.y;d.stun-=dt;d.barkCd-=dt;d.swim=M===2&&inPoly(POOL,d.x-o,d.y);
    const sp=(c.run?340:220)*(d.item?.78:1)*(d.swim?.6:1);if(d.stun<=0){d.x=clamp(d.x+c.x*sp*dt,o+40,o+MW-40);d.y=clamp(d.y+c.y*sp*dt,110,MH-20)}d.vx=d.stun>0?0:c.x*sp;d.vy=d.stun>0?0:c.y*sp;
    if(c.x)d.face=Math.sign(c.x);d.moving=!!(c.x||c.y)&&d.stun<=0;d.still=d.moving?0:(d.still||0)+dt;d.press=c.grab&&!d.was;d.act=c.grab;d.was=c.grab;
    if(c.bark&&!d.barkWas){if(d.item){this.pop(d.x+d.face*40,d.y-50,'mmf','#3c2a21');sfx(d.i?180:230,.12,.08,'triangle',150)}else this.bark(d)}d.barkWas=c.bark;
@@ -582,7 +587,7 @@ class Town extends Phaser.Scene{
   this.bubble.setY(470+Math.sin(now*2)*6).setVisible(!done.delivery);
   const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&dist(pl.by,this.kidB)<90){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
   // El globero gets hungry: a quesadilla left near him becomes his lunch
-  const S=this.sale,gl=this.globero,stand={x:990+o,y:860},atCart=gl.st==='routine'&&gl.stun<=0&&dist(gl,{x:900+o,y:850})<25;if(atCart||S.phase==='wait'||S.phase==='leave'||S.phase==='leave2'||S.phase==='float')S.t-=dt;
+  const S=this.sale,gl=this.globero,stand={x:1030+o,y:600},atCart=gl.st==='routine'&&gl.stun<=0&&dist(gl,{x:940+o,y:590})<25;if(atCart||S.phase==='wait'||S.phase==='leave'||S.phase==='leave2'||S.phase==='float')S.t-=dt;
   if(S.phase==='wait'&&S.t<=0&&gl.st==='routine'&&gl.stun<=0){S.kid=this.saleKids[S.n++%2];S.kid.setPosition(o+2050,900).setDepth(900);S.phase='walk'}
   if(S.phase==='walk'){const k=S.kid,d=Math.hypot(stand.x-k.x,stand.y-k.y);if(d>4){const s=Math.min(d,140*dt);k.x+=(stand.x-k.x)/d*s;k.y+=(stand.y-k.y)/d*s;k.setFlipX(stand.x<k.x).setDepth(k.y)}else{S.phase='pay';S.t=1.6;this.pop(k.x,k.y-90,'¡Uno rojo, porfa!','#3c2a21')}}
   else if(S.phase==='hand'&&!atCart){S.globo?.destroy();S.globo=null;S.phase='pay';S.t=1}
@@ -609,7 +614,7 @@ class Town extends Phaser.Scene{
   for(const d of this.dogs)if(d.press&&!d.item&&dist(d,sp)<55){d.press=false;this.water=3;sfx(600,.4,.05,'sawtooth',200)}
   if(this.water>0){this.water-=dt;const dx=nz.by?.dog?nz.by.face:1;this.fx2=this.fx2||this.add.particles(0,0,'spark',{speed:{min:120,max:220},angle:{min:-20,max:20},scale:{start:.6,end:0},tint:0x7fcbe8,lifespan:500,emitting:false}).setDepth(7000);this.fx2.emitParticleAt(nz.x+dx*20,nz.y-10,3);
    if(!done.hose&&dist(nz,{x:300+o,y:420})<120){this.fire.stop();this.beto.stun=2;this.pop(300+o,330,'¡Mi asador!','#3c2a21');sfx(200,.8,.1,'sawtooth',60);this.tick('hose')}}
-  if(!done.splash){const pr=this.prima;if(pr.wet<=0&&pr.stun<=0&&this.dogs.every(d=>d.x>400+o&&d.x<550+o&&d.y>660&&d.y<950)){pr.wet=9;pr.stun=1.2;pr.m.setAngle(0);this.pop(475+o,660,'¡SPLASH!','#4a8fd0');this.pop(pr.x,pr.y-130,'¡Ay, está helada!','#3c2a21');sfx(300,.5,.12,'sawtooth',80);this.tick('splash')}}
+  if(!done.splash){const pr=this.prima;if(pr.wet<=0&&pr.stun<=0&&this.dogs.every(d=>inPoly(POOL,d.x-o,d.y)&&d.x<480+o)){pr.wet=9;pr.stun=1.2;pr.m.setAngle(0);this.pop(340+o,640,'¡SPLASH!','#4a8fd0');this.pop(pr.x,pr.y-130,'¡Ay, está helada!','#3c2a21');sfx(300,.5,.12,'sawtooth',80);this.tick('splash')}}
   if(!done.hammock){const ok=this.ab.mode==='away'&&this.dogs.every(d=>dist(d,{x:1520+o,y:585})<75);this.siesta=ok?this.siesta+dt:0;if(ok&&Math.random()<dt*2)this.pop(1520+o,530,'z','#3c2a21');if(this.siesta>3)this.tick('hammock')}}
  // ---------- La Estación de Tortugas ----------
  upd3(dt,now,o){
