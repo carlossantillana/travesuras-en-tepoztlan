@@ -14,19 +14,214 @@
    1
   ]
  },
- "cook": {
+ "081f9565-ce9b-4199-a87c-646fb40feac6": {
   "uses": 1,
   "maps": [
    0
   ],
   "display_sizes": [
-   "56x96"
+   "2000x1400"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "ring0": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "930x660"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.5
+  ]
+ },
+ "disc0": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "470x330"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.5
+  ]
+ },
+ "petals": {
+  "uses": 3,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "128x64"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "mountain_tepozteco": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "2000x360"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "arcade_yellow": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "shopfront_door": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "arcade_peach": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "arcade_turquoise": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "320x304"
+  ],
+  "origins": [
+   "0,1"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "bougainvillea_2": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "187x101"
+  ],
+  "origins": [
+   "0.5,0"
+  ],
+  "scales": [
+   0.72
+  ]
+ },
+ "bougainvillea_3": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "187x101"
+  ],
+  "origins": [
+   "0.5,0"
+  ],
+  "scales": [
+   0.72
+  ]
+ },
+ "bougainvillea_1": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "187x101"
+  ],
+  "origins": [
+   "0.5,0"
+  ],
+  "scales": [
+   0.72
+  ]
+ },
+ "papel_picado": {
+  "uses": 3,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "480x72"
+  ],
+  "origins": [
+   "0,0.5"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "pot_bougainvillea_2": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "72x96"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.8
+   1.2
   ]
  },
  "frutas": {
@@ -35,13 +230,45 @@
    0
   ],
   "display_sizes": [
-   "136x80"
+   "190x157"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
+   1.12
+  ]
+ },
+ "pot_bougainvillea_1": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "72x96",
+   "48x64"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   1.2,
    0.8
+  ]
+ },
+ "pot_bougainvillea_3": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "72x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   1.2
   ]
  },
  "alien": {
@@ -60,6 +287,25 @@
    0.8
   ]
  },
+ "crates": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "86x77",
+   "122x109",
+   "108x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.96,
+   1.36,
+   1.2
+  ]
+ },
  "spark": {
   "uses": 5,
   "maps": [
@@ -75,13 +321,43 @@
    1
   ]
  },
+ "tree": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "192x230"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.96
+  ]
+ },
+ "cook": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
  "puesto": {
   "uses": 1,
   "maps": [
    0
   ],
   "display_sizes": [
-   "304x112"
+   "304x160"
   ],
   "origins": [
    "0.5,0.9"
@@ -91,18 +367,81 @@
   ]
  },
  "quesadilla": {
-  "uses": 1,
+  "uses": 2,
   "maps": [
    0
   ],
   "display_sizes": [
+   "42x28",
    "40x26"
   ],
   "origins": [
    "0.5,0.5"
   ],
   "scales": [
+   0.92,
    0.88
+  ]
+ },
+ "comal": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "72x48"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "stool": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "41x54"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   1.28
+  ]
+ },
+ "banca": {
+  "uses": 6,
+  "maps": [
+   0,
+   1
+  ],
+  "display_sizes": [
+   "144x56"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "globocart": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "120x152"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
   ]
  },
  "kid": {
@@ -126,14 +465,13 @@
    0.76
   ]
  },
- "banca": {
-  "uses": 7,
+ "globero": {
+  "uses": 1,
   "maps": [
-   0,
-   1
+   0
   ],
   "display_sizes": [
-   "144x48"
+   "56x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -142,13 +480,60 @@
    0.8
   ]
  },
- "globocart": {
+ "town": {
+  "uses": 11,
+  "maps": [
+   0,
+   1,
+   2
+  ],
+  "display_sizes": [
+   "56x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "pesa": {
   "uses": 1,
   "maps": [
    0
   ],
   "display_sizes": [
-   "120x152"
+   "40x40"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "calcetin": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "32x35"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "clothesline": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "160x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -175,36 +560,6 @@
    0.8
   ]
  },
- "globero": {
-  "uses": 1,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "56x96"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
- "calcetin": {
-  "uses": 1,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "32x35"
-  ],
-  "origins": [
-   "0.5,0.9"
-  ],
-  "scales": [
-   0.8
-  ]
- },
  "chinelo": {
   "uses": 1,
   "maps": [
@@ -212,6 +567,21 @@
   ],
   "display_sizes": [
    "88x112"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "lamp_post": {
+  "uses": 2,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "32x160"
   ],
   "origins": [
    "0.5,0.9"
@@ -235,19 +605,19 @@
    0.8
   ]
  },
- "paleta": {
+ "fountain": {
   "uses": 1,
   "maps": [
    0
   ],
   "display_sizes": [
-   "24x45"
+   "360x264"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.8
+   1.2
   ]
  },
  "vendor": {
@@ -295,21 +665,19 @@
    0.72
   ]
  },
- "town": {
-  "uses": 11,
+ "planter_box": {
+  "uses": 2,
   "maps": [
-   0,
-   1,
-   2
+   0
   ],
   "display_sizes": [
-   "56x96"
+   "134x67"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.8
+   0.96
   ]
  },
  "dog0": {
@@ -321,13 +689,13 @@
    3
   ],
   "display_sizes": [
-   "83x48"
+   "104x60"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.8
+   1
   ]
  },
  "dog1": {
@@ -339,16 +707,61 @@
    3
   ],
   "display_sizes": [
-   "90x67"
+   "112x84"
   ],
   "origins": [
    "0.5,0.9"
   ],
   "scales": [
-   0.4
+   0.5
   ]
  },
- "4e201832-8b3f-4fa3-ac39-67e7817b9232": {
+ "trash_can": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "64x96"
+  ],
+  "origins": [
+   "0.5,0.9"
+  ],
+  "scales": [
+   1.6
+  ]
+ },
+ "side_building_left": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "208x320"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "side_building_right": {
+  "uses": 4,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "208x320"
+  ],
+  "origins": [
+   "0,0"
+  ],
+  "scales": [
+   0.8
+  ]
+ },
+ "632ef46a-e14b-4d29-9410-1c2fd0ec2a4c": {
   "uses": 1,
   "maps": [
    0
@@ -363,7 +776,22 @@
    1
   ]
  },
- "56efbb41-f42a-43da-9886-daddaa07460a": {
+ "a219c69c-9a12-462a-8e04-82a667202d74": {
+  "uses": 1,
+  "maps": [
+   0
+  ],
+  "display_sizes": [
+   "115x23"
+  ],
+  "origins": [
+   "0.5,0.5"
+  ],
+  "scales": [
+   1
+  ]
+ },
+ "da776cfd-cf17-4651-bcfb-e6df14ee59ec": {
   "uses": 1,
   "maps": [
    0
@@ -378,7 +806,7 @@
    1
   ]
  },
- "549f9974-9b43-4ba4-8ff4-a1ee53b5ecaa": {
+ "73675349-5a80-48f8-b05c-ce623a2ae503": {
   "uses": 1,
   "maps": [
    0
@@ -393,34 +821,19 @@
    1
   ]
  },
- "6cf1fcf1-ff29-46a2-8f43-40b794c0150d": {
-  "uses": 1,
+ "front_eaves": {
+  "uses": 6,
   "maps": [
    0
   ],
   "display_sizes": [
-   "6x23"
+   "320x128"
   ],
   "origins": [
-   "0.5,0.5"
+   "0,1"
   ],
   "scales": [
-   1
-  ]
- },
- "4ff9845c-0315-442c-b9c7-9ac76e7ac57f": {
-  "uses": 1,
-  "maps": [
-   0
-  ],
-  "display_sizes": [
-   "129x35"
-  ],
-  "origins": [
-   "0.5,0.5"
-  ],
-  "scales": [
-   1
+   0.8
   ]
  },
  "g1": {
@@ -438,7 +851,7 @@
    1
   ]
  },
- "ff6aba3b-abe6-465e-9b27-538a45a8f0b2": {
+ "26f6acff-1731-416c-b5a1-b57ec10f9db9": {
   "uses": 1,
   "maps": [
    1
@@ -453,7 +866,7 @@
    1
   ]
  },
- "29a717d5-f474-4537-9da6-d3c659d553ad": {
+ "4700bab7-63e5-43ed-8ba7-1aab73dcda27": {
   "uses": 1,
   "maps": [
    1
@@ -483,7 +896,7 @@
    0.8
   ]
  },
- "ff0002c2-d0e9-433b-8dd3-7d96985b1408": {
+ "dcb584fc-15b6-4d11-8d9b-a613ac56355a": {
   "uses": 1,
   "maps": [
    1
@@ -558,13 +971,13 @@
    0.8
   ]
  },
- "olla": {
+ "baker": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "160x120"
+   "56x96"
   ],
   "origins": [
    "0.5,0.9"
@@ -573,13 +986,13 @@
    0.8
   ]
  },
- "baker": {
+ "olla": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "56x96"
+   "160x120"
   ],
   "origins": [
    "0.5,0.9"
@@ -678,13 +1091,13 @@
    0.8
   ]
  },
- "0c2810a8-53ae-474d-96cf-61be9d3da0aa": {
+ "2c33c3f0-1df2-4b6e-8b29-7d2e1342d506": {
   "uses": 1,
   "maps": [
    1
   ],
   "display_sizes": [
-   "87x23"
+   "146x23"
   ],
   "origins": [
    "0.5,0.5"
@@ -693,7 +1106,7 @@
    1
   ]
  },
- "9ff29f00-6551-4410-af93-c85b8f4ca2f5": {
+ "2e7db808-3d01-4a0b-b6a9-70da05cf1605": {
   "uses": 1,
   "maps": [
    1
@@ -708,7 +1121,7 @@
    1
   ]
  },
- "8e67d3cf-68a2-4455-a652-990360c1d344": {
+ "34c2d6f0-cf7d-4b13-ba15-c2922a38c61f": {
   "uses": 1,
   "maps": [
    1
@@ -723,7 +1136,7 @@
    1
   ]
  },
- "484d58a8-8a1e-4ec2-b358-9f57de8069ba": {
+ "c2369c51-a57a-4db7-89d3-00af50a60c41": {
   "uses": 1,
   "maps": [
    1
@@ -738,7 +1151,7 @@
    1
   ]
  },
- "efa35365-116f-41c2-a5d2-73db93b4b15d": {
+ "0d909fe2-c174-4b48-a2d9-24352c7540cd": {
   "uses": 1,
   "maps": [
    1
@@ -753,7 +1166,7 @@
    1
   ]
  },
- "18ef57b4-bb7a-4c97-acda-760280df0902": {
+ "50bfd0b6-6ced-48f9-91d8-f72d9743acb0": {
   "uses": 1,
   "maps": [
    1
@@ -978,7 +1391,7 @@
    0.8
   ]
  },
- "175c79cf-cc46-4516-a66e-05683fe7811a": {
+ "0bc0ee74-d1f8-4feb-a537-c084f1fa178c": {
   "uses": 1,
   "maps": [
    2
@@ -993,7 +1406,7 @@
    1
   ]
  },
- "60b40ed4-5627-4bae-8433-6a848e131674": {
+ "82a25fd2-b232-464c-8aa5-c4c983fc2f81": {
   "uses": 1,
   "maps": [
    2
@@ -1008,7 +1421,7 @@
    1
   ]
  },
- "59cae1e2-1448-4d48-b6d1-e8faec6cdf35": {
+ "edbe854a-9103-42b7-8631-34710cdd0443": {
   "uses": 1,
   "maps": [
    2
@@ -1023,7 +1436,7 @@
    1
   ]
  },
- "13cd0116-96c6-459f-976f-968a17a03ae5": {
+ "aa2934de-41a1-46c7-865d-25986b0aaf45": {
   "uses": 1,
   "maps": [
    2
@@ -1038,7 +1451,7 @@
    1
   ]
  },
- "efba8418-2a8c-432c-898e-28d62b1de1f1": {
+ "d9fa6be4-532f-409f-ae16-d61dfd4cf6bb": {
   "uses": 1,
   "maps": [
    2
@@ -1053,7 +1466,7 @@
    1
   ]
  },
- "98edcfe7-a1f2-460a-b9fc-695d6ec5b8e7": {
+ "b41ffecc-d66f-4a72-88ed-4a6dbed4937a": {
   "uses": 1,
   "maps": [
    2
@@ -1068,7 +1481,7 @@
    1
   ]
  },
- "530cce4c-ecab-4e8f-83fa-4b47bc3ed4a8": {
+ "c829456c-7fa4-4342-9690-0328df5796a4": {
   "uses": 1,
   "maps": [
    2
@@ -1098,7 +1511,7 @@
    1
   ]
  },
- "4e0226b1-9b6c-4f97-9b27-a86502396b65": {
+ "c8a0ef44-1508-40a8-a45c-abc5f5f94f4d": {
   "uses": 1,
   "maps": [
    3
@@ -1158,7 +1571,7 @@
    0.8
   ]
  },
- "28f31a33-bbf3-4e6e-a9fd-bc4925fddbd9": {
+ "54e05cdf-c374-4fea-a86b-5f37df5d1080": {
   "uses": 1,
   "maps": [
    3
@@ -1218,13 +1631,13 @@
    0.8
   ]
  },
- "64133893-ba2b-44ac-a0a3-85c448332c01": {
+ "a1923cc9-8dc8-4613-a72e-8f2057829be4": {
   "uses": 1,
   "maps": [
    3
   ],
   "display_sizes": [
-   "6x23"
+   "64x23"
   ],
   "origins": [
    "0.5,0.5"
@@ -1233,7 +1646,7 @@
    1
   ]
  },
- "f6528b8f-1e38-4a73-a880-1276d786d325": {
+ "cb054255-30bd-4d77-95c3-726b7f85b6bb": {
   "uses": 1,
   "maps": [
    3

@@ -87,3 +87,11 @@ Changing maps fades the camera and sets its bounds to the new map. Coordinates i
 
 ## 6. Adding or replacing art
 Add a PNG at the texture's exact size to `ART_TEXTURES` under the same key (drawn to look right at 0.8× scale, feet at 90% of the image height), rebuild with `./build.sh`, and refresh `docs/`. Keys in `ART_TEXTURES` always win over the code-drawn fallback.
+
+## La Plaza, Phase 1 (modular art)
+- **Art:** Muse's 61 Phase 1 pieces are embedded as WebP in `PLAZA_TEXTURES` (first line of `src/game.js`). `preload()` merges `ART_TEXTURES`, `EXTRA_TEXTURES` and `PLAZA_TEXTURES` (later sets win) and loads each key once.
+- **2× sprites:** `hiRes()` halves the size Phaser reports for every 2× texture, so all existing scales (`SC` = 0.8) still apply while WebGL samples the full-resolution image. On the canvas renderer they are downscaled instead. `tile_*` keep their real size.
+- **Ground:** a `tile_flagstone` TileSprite at tile scale 0.4, warm-tinted; the fountain ring and center disc are `tile_ring` cut into shapes (`groundPatch()`). Crisp at any zoom.
+- **Frame:** sky and `mountain_tepozteco` at the top, a row of arcade pieces (baseline y 392), `side_building_*` down both edges (street gap on the right at y 600–760 for the exit), `front_eaves` along the bottom drawn over everything. Walls block movement at the arcade, side buildings, eaves and fountain.
+- **Camera:** up to 2.2× when Dory and Felix are together, aimed 40 units above them so the backdrop shows. Separation limits are 640 × 380 so both stay in frame.
+- **Comparisons:** `docs/progress/plaza-phase1/`.

@@ -3,8 +3,8 @@
   {
    "kind": "calcetin",
    "map": 0,
-   "x": 1755,
-   "y": 600,
+   "x": 1700,
+   "y": 624,
    "texture": "calcetin",
    "flags": {
     "pri": 1,
@@ -244,7 +244,7 @@
    "map": 0,
    "home": {
     "x": 1515,
-    "y": 400
+    "y": 480
    },
    "speed": 195,
    "sight": 260,
@@ -423,24 +423,23 @@
    },
    "speed": 200,
    "sight": 230,
-   "personality": "curious",
-   "tint": "#9ad2ff"
+   "personality": "curious"
   }
  ],
  "players": [
   {
    "id": "P1 Dory (dachshund)",
    "texture": "dog0",
-   "display_w": 83,
-   "display_h": 48,
+   "display_w": 104,
+   "display_h": 60,
    "originX": 0.5,
    "originY": 0.9
   },
   {
    "id": "P2 Felix (cat)",
    "texture": "dog1",
-   "display_w": 90,
-   "display_h": 67,
+   "display_w": 112,
+   "display_h": 84,
    "originX": 0.5,
    "originY": 0.9
   }
@@ -457,58 +456,98 @@
    },
    {
     "x": 620,
-    "y": 606,
+    "y": 686,
     "w": 160,
     "h": 30,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
-    "x": 920,
-    "y": 1166,
+    "x": 1200,
+    "y": 686,
     "w": 160,
     "h": 30,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
-    "x": 1170,
-    "y": 606,
+    "x": 610,
+    "y": 1026,
     "w": 160,
     "h": 30,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
-    "x": 680,
-    "y": 966,
+    "x": 1210,
+    "y": 1026,
     "w": 160,
     "h": 30,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
-    "x": 1100,
-    "y": 906,
-    "w": 160,
-    "h": 30,
-    "blocks_players": true,
-    "detours_npcs": true
-   },
-   {
-    "x": 805,
+    "x": 785,
     "y": 360,
-    "w": 150,
+    "w": 190,
     "h": 58,
     "blocks_players": false,
     "detours_npcs": true
    },
    {
-    "x": 1045,
+    "x": 1025,
     "y": 360,
-    "w": 150,
+    "w": 190,
     "h": 58,
     "blocks_players": false,
+    "detours_npcs": true
+   },
+   {
+    "x": 0,
+    "y": 290,
+    "w": 2000,
+    "h": 70,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 0,
+    "y": 290,
+    "w": 196,
+    "h": 1110,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 1804,
+    "y": 290,
+    "w": 196,
+    "h": 300,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 1804,
+    "y": 760,
+    "w": 196,
+    "h": 640,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 0,
+    "y": 1230,
+    "w": 2000,
+    "h": 170,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 830,
+    "y": 852,
+    "w": 320,
+    "h": 30,
+    "blocks_players": true,
     "detours_npcs": true
    }
   ],
@@ -702,20 +741,20 @@
  "hiding_bushes": [
   {
    "map": 0,
-   "x": 520,
-   "y": 1060,
+   "x": 290,
+   "y": 640,
    "hide_radius": 70
   },
   {
    "map": 0,
-   "x": 1830,
+   "x": 1690,
    "y": 880,
    "hide_radius": 70
   },
   {
    "map": 0,
-   "x": 140,
-   "y": 560,
+   "x": 1120,
+   "y": 1190,
    "hide_radius": 70
   },
   {
@@ -774,7 +813,7 @@
   }
  ],
  "camera": {
-  "zoom_now": 1.4499999999999986,
+  "zoom_now": 2.1999999999999975,
   "viewport": [
    1280,
    720

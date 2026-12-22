@@ -1,24 +1,24 @@
 [
  {
   "key": "baker",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/baker.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "banca",
-  "width": 180,
-  "height": 60,
+  "width": 360,
+  "height": 140,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/banca.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "bush",
-  "width": 150,
-  "height": 110,
+  "width": 300,
+  "height": 220,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/bush.png (exported copy; the game loads it from game.js)"
@@ -33,8 +33,8 @@
  },
  {
   "key": "calcetin",
-  "width": 40,
-  "height": 44,
+  "width": 80,
+  "height": 88,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/calcetin.png (exported copy; the game loads it from game.js)"
@@ -57,24 +57,24 @@
  },
  {
   "key": "comal",
-  "width": 90,
-  "height": 60,
+  "width": 180,
+  "height": 120,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/comal.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "concha",
-  "width": 44,
-  "height": 36,
+  "width": 88,
+  "height": 72,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/concha.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "cook",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/cook.png (exported copy; the game loads it from game.js)"
@@ -89,56 +89,56 @@
  },
  {
   "key": "dog0",
-  "width": 104,
-  "height": 60,
+  "width": 208,
+  "height": 120,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/dog0.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "dog1",
-  "width": 224,
-  "height": 168,
+  "width": 448,
+  "height": 336,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/dog1.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "globero",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/globero.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "globo0",
-  "width": 40,
-  "height": 40,
+  "width": 80,
+  "height": 80,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/globo0.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "globo1",
-  "width": 40,
-  "height": 40,
+  "width": 80,
+  "height": 80,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/globo1.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "globo2",
-  "width": 40,
-  "height": 40,
+  "width": 80,
+  "height": 80,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/globo2.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "globocart",
-  "width": 150,
-  "height": 190,
+  "width": 300,
+  "height": 380,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/globocart.png (exported copy; the game loads it from game.js)"
@@ -161,16 +161,16 @@
  },
  {
   "key": "host",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/host.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "kid",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/kid.png (exported copy; the game loads it from game.js)"
@@ -185,80 +185,80 @@
  },
  {
   "key": "moneda",
-  "width": 26,
-  "height": 26,
+  "width": 52,
+  "height": 52,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/moneda.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "nieve",
-  "width": 36,
-  "height": 48,
+  "width": 72,
+  "height": 96,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/nieve.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "olla",
-  "width": 200,
-  "height": 150,
+  "width": 400,
+  "height": 300,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/olla.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "openq",
-  "width": 64,
-  "height": 40,
+  "width": 128,
+  "height": 80,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/openq.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "paleta",
-  "width": 30,
-  "height": 56,
+  "width": 60,
+  "height": 112,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/paleta.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "paletero",
-  "width": 230,
-  "height": 190,
+  "width": 460,
+  "height": 380,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/paletero.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "prima",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/prima.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "quesadilla",
-  "width": 46,
-  "height": 30,
+  "width": 92,
+  "height": 60,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/quesadilla.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "tacos",
-  "width": 60,
-  "height": 30,
+  "width": 120,
+  "height": 60,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/tacos.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "town",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/town.png (exported copy; the game loads it from game.js)"
@@ -273,8 +273,8 @@
  },
  {
   "key": "vendor",
-  "width": 70,
-  "height": 120,
+  "width": 140,
+  "height": 240,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/vendor.png (exported copy; the game loads it from game.js)"
@@ -337,16 +337,16 @@
  },
  {
   "key": "kiosco",
-  "width": 260,
-  "height": 210,
+  "width": 520,
+  "height": 420,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/kiosco.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "alien",
-  "width": 60,
-  "height": 96,
+  "width": 120,
+  "height": 192,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/alien.png (exported copy; the game loads it from game.js)"
@@ -481,16 +481,16 @@
  },
  {
   "key": "puesto",
-  "width": 380,
-  "height": 140,
+  "width": 760,
+  "height": 400,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/puesto.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "frutas",
-  "width": 170,
-  "height": 100,
+  "width": 340,
+  "height": 280,
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/frutas.png (exported copy; the game loads it from game.js)"
@@ -542,6 +542,270 @@
   "frames": 0,
   "kind": "ART_TEXTURES (base64 PNG in game.js)",
   "file": "textures/coati.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "arcade_end_left",
+  "width": 240,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/arcade_end_left.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "arcade_end_right",
+  "width": 240,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/arcade_end_right.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "arcade_peach",
+  "width": 800,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/arcade_peach.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "arcade_turquoise",
+  "width": 800,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/arcade_turquoise.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "arcade_yellow",
+  "width": 800,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/arcade_yellow.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "bougainvillea_1",
+  "width": 520,
+  "height": 280,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/bougainvillea_1.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "bougainvillea_2",
+  "width": 520,
+  "height": 280,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/bougainvillea_2.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "bougainvillea_3",
+  "width": 520,
+  "height": 280,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/bougainvillea_3.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "clothesline",
+  "width": 400,
+  "height": 240,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/clothesline.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "crates",
+  "width": 180,
+  "height": 160,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/crates.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "fountain",
+  "width": 600,
+  "height": 440,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/fountain.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "front_eaves",
+  "width": 800,
+  "height": 320,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/front_eaves.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "lamp_post",
+  "width": 80,
+  "height": 400,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/lamp_post.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "mountain_tepozteco",
+  "width": 4000,
+  "height": 720,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/mountain_tepozteco.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "papel_picado",
+  "width": 1200,
+  "height": 180,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/papel_picado.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "pesa",
+  "width": 100,
+  "height": 100,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/pesa.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "petals",
+  "width": 320,
+  "height": 160,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/petals.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "planter_box",
+  "width": 280,
+  "height": 140,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/planter_box.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "pot_bougainvillea_1",
+  "width": 120,
+  "height": 160,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/pot_bougainvillea_1.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "pot_bougainvillea_2",
+  "width": 120,
+  "height": 160,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/pot_bougainvillea_2.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "pot_bougainvillea_3",
+  "width": 120,
+  "height": 160,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/pot_bougainvillea_3.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "sA",
+  "width": 1560,
+  "height": 780,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/sA.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "sB",
+  "width": 1560,
+  "height": 1040,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/sB.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "sC",
+  "width": 1560,
+  "height": 1040,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/sC.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "shopfront_door",
+  "width": 800,
+  "height": 760,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/shopfront_door.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "side_building_left",
+  "width": 520,
+  "height": 800,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/side_building_left.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "side_building_right",
+  "width": 520,
+  "height": 800,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/side_building_right.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "stool",
+  "width": 64,
+  "height": 84,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/stool.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tile_flagstone",
+  "width": 1024,
+  "height": 1024,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/tile_flagstone.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tile_flagstone_worn",
+  "width": 1024,
+  "height": 1024,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/tile_flagstone_worn.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tile_ring",
+  "width": 512,
+  "height": 512,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/tile_ring.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "trash_can",
+  "width": 80,
+  "height": 120,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/trash_can.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tree",
+  "width": 400,
+  "height": 480,
+  "frames": 0,
+  "kind": "image",
+  "file": "textures/tree.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "g0",
@@ -736,7 +1000,31 @@
   "file": "textures/chorizo.png (exported copy; the game loads it from game.js)"
  },
  {
-  "key": "4e201832-8b3f-4fa3-ac39-67e7817b9232",
+  "key": "081f9565-ce9b-4199-a87c-646fb40feac6",
+  "width": 2000,
+  "height": 1400,
+  "frames": 0,
+  "kind": "Phaser Text object internal canvas (in-world label, not art)",
+  "file": null
+ },
+ {
+  "key": "ring0",
+  "width": 1860,
+  "height": 1320,
+  "frames": 0,
+  "kind": "CanvasTexture (drawn in code)",
+  "file": "textures/ring0.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "disc0",
+  "width": 940,
+  "height": 660,
+  "frames": 0,
+  "kind": "CanvasTexture (drawn in code)",
+  "file": "textures/disc0.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "632ef46a-e14b-4d29-9410-1c2fd0ec2a4c",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -744,7 +1032,7 @@
   "file": null
  },
  {
-  "key": "56efbb41-f42a-43da-9886-daddaa07460a",
+  "key": "a219c69c-9a12-462a-8e04-82a667202d74",
   "width": 115,
   "height": 23,
   "frames": 0,
@@ -752,7 +1040,7 @@
   "file": null
  },
  {
-  "key": "549f9974-9b43-4ba4-8ff4-a1ee53b5ecaa",
+  "key": "da776cfd-cf17-4651-bcfb-e6df14ee59ec",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -760,7 +1048,7 @@
   "file": null
  },
  {
-  "key": "6cf1fcf1-ff29-46a2-8f43-40b794c0150d",
+  "key": "73675349-5a80-48f8-b05c-ce623a2ae503",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -768,7 +1056,7 @@
   "file": null
  },
  {
-  "key": "29a717d5-f474-4537-9da6-d3c659d553ad",
+  "key": "4700bab7-63e5-43ed-8ba7-1aab73dcda27",
   "width": 169,
   "height": 39,
   "frames": 0,
@@ -776,7 +1064,7 @@
   "file": null
  },
  {
-  "key": "ff6aba3b-abe6-465e-9b27-538a45a8f0b2",
+  "key": "26f6acff-1731-416c-b5a1-b57ec10f9db9",
   "width": 170,
   "height": 38,
   "frames": 0,
@@ -784,7 +1072,7 @@
   "file": null
  },
  {
-  "key": "0c2810a8-53ae-474d-96cf-61be9d3da0aa",
+  "key": "2c33c3f0-1df2-4b6e-8b29-7d2e1342d506",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -792,7 +1080,7 @@
   "file": null
  },
  {
-  "key": "ff0002c2-d0e9-433b-8dd3-7d96985b1408",
+  "key": "dcb584fc-15b6-4d11-8d9b-a613ac56355a",
   "width": 163,
   "height": 84,
   "frames": 0,
@@ -800,7 +1088,7 @@
   "file": null
  },
  {
-  "key": "9ff29f00-6551-4410-af93-c85b8f4ca2f5",
+  "key": "2e7db808-3d01-4a0b-b6a9-70da05cf1605",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -808,7 +1096,7 @@
   "file": null
  },
  {
-  "key": "8e67d3cf-68a2-4455-a652-990360c1d344",
+  "key": "34c2d6f0-cf7d-4b13-ba15-c2922a38c61f",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -816,7 +1104,7 @@
   "file": null
  },
  {
-  "key": "484d58a8-8a1e-4ec2-b358-9f57de8069ba",
+  "key": "c2369c51-a57a-4db7-89d3-00af50a60c41",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -824,7 +1112,7 @@
   "file": null
  },
  {
-  "key": "efa35365-116f-41c2-a5d2-73db93b4b15d",
+  "key": "0d909fe2-c174-4b48-a2d9-24352c7540cd",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -832,7 +1120,7 @@
   "file": null
  },
  {
-  "key": "175c79cf-cc46-4516-a66e-05683fe7811a",
+  "key": "0bc0ee74-d1f8-4feb-a537-c084f1fa178c",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -840,7 +1128,7 @@
   "file": null
  },
  {
-  "key": "60b40ed4-5627-4bae-8433-6a848e131674",
+  "key": "82a25fd2-b232-464c-8aa5-c4c983fc2f81",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -848,7 +1136,7 @@
   "file": null
  },
  {
-  "key": "59cae1e2-1448-4d48-b6d1-e8faec6cdf35",
+  "key": "edbe854a-9103-42b7-8631-34710cdd0443",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -856,7 +1144,7 @@
   "file": null
  },
  {
-  "key": "13cd0116-96c6-459f-976f-968a17a03ae5",
+  "key": "aa2934de-41a1-46c7-865d-25986b0aaf45",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -864,7 +1152,7 @@
   "file": null
  },
  {
-  "key": "efba8418-2a8c-432c-898e-28d62b1de1f1",
+  "key": "d9fa6be4-532f-409f-ae16-d61dfd4cf6bb",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -872,7 +1160,7 @@
   "file": null
  },
  {
-  "key": "98edcfe7-a1f2-460a-b9fc-695d6ec5b8e7",
+  "key": "b41ffecc-d66f-4a72-88ed-4a6dbed4937a",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -880,7 +1168,7 @@
   "file": null
  },
  {
-  "key": "4e0226b1-9b6c-4f97-9b27-a86502396b65",
+  "key": "c8a0ef44-1508-40a8-a45c-abc5f5f94f4d",
   "width": 284,
   "height": 31,
   "frames": 0,
@@ -888,7 +1176,7 @@
   "file": null
  },
  {
-  "key": "28f31a33-bbf3-4e6e-a9fd-bc4925fddbd9",
+  "key": "54e05cdf-c374-4fea-a86b-5f37df5d1080",
   "width": 152,
   "height": 23,
   "frames": 0,
@@ -896,7 +1184,7 @@
   "file": null
  },
  {
-  "key": "64133893-ba2b-44ac-a0a3-85c448332c01",
+  "key": "a1923cc9-8dc8-4613-a72e-8f2057829be4",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -904,7 +1192,7 @@
   "file": null
  },
  {
-  "key": "18ef57b4-bb7a-4c97-acda-760280df0902",
+  "key": "50bfd0b6-6ced-48f9-91d8-f72d9743acb0",
   "width": 130,
   "height": 36,
   "frames": 0,
@@ -912,7 +1200,7 @@
   "file": null
  },
  {
-  "key": "530cce4c-ecab-4e8f-83fa-4b47bc3ed4a8",
+  "key": "c829456c-7fa4-4342-9690-0328df5796a4",
   "width": 238,
   "height": 36,
   "frames": 0,
@@ -920,7 +1208,7 @@
   "file": null
  },
  {
-  "key": "f6528b8f-1e38-4a73-a880-1276d786d325",
+  "key": "cb054255-30bd-4d77-95c3-726b7f85b6bb",
   "width": 139,
   "height": 36,
   "frames": 0,
@@ -928,7 +1216,7 @@
   "file": null
  },
  {
-  "key": "5a3f3ac0-7788-4472-880d-d3d8002b2a4d",
+  "key": "c80b584b-912c-4260-827d-470b49384212",
   "width": 165,
   "height": 45,
   "frames": 0,
@@ -936,7 +1224,7 @@
   "file": null
  },
  {
-  "key": "a624e022-1ffc-4014-9ff2-41efa3c851dd",
+  "key": "949907cc-f039-4a64-b0ac-a69a7c72c47a",
   "width": 327,
   "height": 45,
   "frames": 0,
