@@ -299,7 +299,7 @@ class Town extends Phaser.Scene{
    const b=this.add.container(0,0,[this.add.ellipse(0,0,56,44,0xffffff).setStrokeStyle(3,0x3c2a21),this.add.image(0,0,'paleta').setScale(.6),this.add.circle(-18,26,5,0xffffff).setStrokeStyle(2,0x3c2a21)]).setDepth(7000).setVisible(false);return{m,b,x:OX[0]+1500,y:1450,phase:'off'}});this.pcN=0;this.pcT=2;this.pc=null;
   this.freezerLid=this.add.rectangle(1545+OX[0],925,64,10,0xfff6dd).setStrokeStyle(2,0x3c2a21).setDepth(1001);this.cashBox=this.add.image(1660+OX[0],955,'caja').setOrigin(.5,1).setScale(SC*.9).setDepth(1001);this.drawer=this.add.rectangle(1660+OX[0],951,44,8,0x3fbf74).setStrokeStyle(2,0x3c2a21).setDepth(1002);
   this.kidB=this.add.image(430+OX[0],560,'kid').setOrigin(.5,.9).setScale(.6*SC).setDepth(561);this.bubble=this.add.container(470+OX[0],470,[this.add.ellipse(0,0,70,54,0xffffff).setStrokeStyle(3,0x3c2a21),this.add.image(0,0,'paleta').setScale(.8),this.add.circle(-26,32,7,0xffffff).setStrokeStyle(2,0x3c2a21),this.add.circle(-36,44,4,0xffffff).setStrokeStyle(2,0x3c2a21)]).setDepth(7000);
-  this.obsts={};this.obst=this.obsts[0]=[];for(const[x,y]of[[430,580],[700,640],[1000,1200],[1250,640],[760,1000],[1180,940]]){this.deco('banca',M,x,y);this.obst.push({x:x-80+OX[0],y:y-34,w:160,h:30,wall:true})}
+  this.obsts={};this.obst=this.obsts[0]=[];for(const[x,y]of[[430,580],[700,640],[1260,1180],[1250,640],[760,1000],[1180,940]]){this.deco('banca',M,x,y);this.obst.push({x:x-80+OX[0],y:y-34,w:160,h:30,wall:true})}
   for(const[x,y]of[[880,420],[1120,420]]){this.deco('frutas',M,x,y);this.obst.push({x:x-75+OX[0],y:y-60,w:150,h:58})}
   // El globero
   this.deco('globocart',M,860,580);
@@ -409,7 +409,7 @@ class Town extends Phaser.Scene{
   this.fx=this.add.particles(0,0,'spark',{speed:{min:60,max:200},scale:{start:.8,end:0},lifespan:600,emitting:false}).setDepth(7000);
   let start=0;while(start<3&&LISTS[start].tasks.filter(k=>done[k]).length>=NEED)start++;this.enter(start);
   this.say('Saturday in Tepoztlán. Something hums above El Tepozteco.')}
- enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.stun=0});
+ enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
   const cam=this.cameras.main;cam.setBounds(OX[i],0,MW,MH).centerOn(OX[i]+s.x,s.y);cam.fadeIn(500);this.list();if(i>0)this.say('¡'+LISTS[i].name+'!',4)}
  list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=NEED)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')+(n<NEED?`<i>${NEED-n} more to move on</i><br>`:i===0?'<i>Something smells delicious…</i><br>':i<3?`<i>→ ${LISTS[i+1].name} is open!</i><br>`:'')}});$('list').innerHTML=h}
  concN(){return this.props?this.props.filter(q=>q.stashed&&q.kind==='concha').length:0}
