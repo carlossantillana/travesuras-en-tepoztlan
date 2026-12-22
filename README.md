@@ -17,13 +17,15 @@ Play online at https://carlossantillana.github.io/travesuras-en-tepoztlan/, or o
 ```
 index.html               built game (single file); do not edit by hand
 build.sh                 rebuilds index.html from src/
-src/game.js              all game code (one Phaser scene, 4 maps)
+src/game.js              art data (ART_TEXTURES, GROUND_TEXTURES) + all game code (one Phaser scene, 4 maps)
 src/head.html            <head> and CSS for the HUD and menus
 src/body.html            HTML overlays: task card, player slots, menus, ending
 tools/export_visuals.js  Playwright script that regenerates docs/ (screenshots, textures, data)
+tools/draw_textures.js   draws the flat-style textures that weren't in the art packet
+art-packet/              Muse's art direction docs and manifests
 docs/VISUALS.md          how the visuals work: config, sizes, anchors, collision, maps
 docs/screenshots/        current screenshots of every map and the title menu
-docs/textures/           PNG copy of every texture (all art is drawn in code; there are no image assets)
+docs/textures/           exported copy of every texture (the art itself is embedded in src/game.js)
 docs/data/               texture list, per-map object layout, props/NPCs/obstacles
 docs/all_scenes_24s.mp4  short clip of all four maps
 ```

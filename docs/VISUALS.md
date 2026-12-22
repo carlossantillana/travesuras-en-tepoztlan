@@ -1,8 +1,15 @@
-# Travesuras en Tepoztlán: export for checking how new visuals fit
+# Travesuras en Tepoztlán: how the visuals work
 
-This export is read-only. The game was not changed to make it. Everything below was captured from the current build: artifact version 26, with Phaser 3.80.1 running in a 1280×720 browser viewport.
+Everything in `docs/` is regenerated from the current build by `tools/export_visuals.js` (Phaser 3.80.1, 1280×720 browser viewport). Last refreshed after the flat-style art pass.
 
-**The most important point:** the game loads **no image files**. Every sprite, prop, building and ground is drawn with Canvas 2D calls in `game.js` (method `art(key,w,h,fn)`) when the game starts. There is no `assets/` folder, no sprite sheets, no atlases, no tilemaps, no Phaser physics and no Phaser frame animations. To make item 6 possible anyway, `textures/` holds a PNG copy of every texture the game draws.
+**How art gets into the game:** there are still no separate image files. All art lives inside `src/game.js`:
+- `ART_TEXTURES` (line 4): 68 sprites as base64 PNGs at exact texture sizes. 34 were made by Muse from the art packet; 34 were drawn in code by `tools/draw_textures.js` to match that style.
+- `GROUND_TEXTURES` (line 1): the four 2000×1400 map grounds as base64 JPEGs (`g0`–`g2` painted by Muse; `g3` built from patches of Muse's La Casita painting).
+- `Town.preload()` loads both; `makeArt()` and `drawMap()` then draw only the keys that aren't loaded, so the old code-drawn art is a fallback. About 20 code-drawn textures remain, nearly all for removed tasks and never shown.
+
+There are no sprite sheets, atlases, tilemaps, Phaser physics or frame animations. `textures/` holds an exported copy of every texture.
+
+**Layout follows the paintings:** the grounds are slanted 3/4 paintings, and gameplay positions were moved to match them: the kiosco sits on La Plaza's painted circle; the bakery is the orange-tiled triangle in La Plaza de Comida (its back wall is drawn and blocks movement; `inBakery()` is a triangle test); swimming and the splash in La Casita use the painted pool's traced outline (`POOL`, `inPoly()`).
 
 ## 1. Screenshots and recording
 Screenshots of the game in play are in `screenshots/`, three per map. The two players move to different spots between shots.
@@ -16,17 +23,19 @@ Screenshots of the game in play are in `screenshots/`, three per map. The two pl
 | House | Map 2, La Casita | `03_la_casita_house_*.png` |
 | (also) | Map 3, La Estación de Tortugas | `04_estacion_de_tortugas_*.png` |
 
-`video/all_scenes_24s.mp4` is a short clip of all four maps running, about 6 seconds each.
+`all_scenes_24s.mp4` is a short clip of all four maps running, about 6 seconds each.
 
 ## 2. Project file tree and Phaser config
 ```
-index.html            built single file = head.html + body.html + <script>game.js</script>
-├─ head.html          <head>, page title, CSS for HUD/menus
-├─ body.html          HTML overlays: task card, P1/P2 slots, menus, ending screen
-└─ game.js            all game code, about 600 lines, 1 Phaser scene ("Town")
-Phaser 3.80.1 from cdnjs (no local copy, no build tool, no bundler)
+index.html            built single file (run ./build.sh); also served by GitHub Pages
+src/head.html         <head>, page title, CSS for HUD/menus
+src/body.html         HTML overlays: task card, P1/P2 slots, menus, ending screen
+src/game.js           ground + sprite data (lines 1-5), then all game code, 1 Phaser scene ("Town")
+tools/                draw_textures.js (flat-style texture generator), export_visuals.js (this export)
+art-packet/           Muse's art direction docs and manifests
+Phaser 3.80.1 from cdnjs (no build tool, no bundler)
 ```
-The source files are in `src/`. `tools/export_visuals.js` regenerates the screenshots, textures and data.
+`tools/export_visuals.js` regenerates the screenshots, textures and data.
 
 Config (game.js, last line):
 ```js
@@ -35,7 +44,7 @@ new Phaser.Game({type:Phaser.AUTO, parent:'game',
   scene:Town, audio:{noAudio:true}, banner:false});
 ```
 - **Game size:** fills the browser window. `Scale.RESIZE` means there is no fixed design resolution. This export used 1280×720.
-- **pixelArt / antialias / roundPixels:** none are set, so Phaser's defaults apply (antialias on, pixelArt off). The art is smooth vector-style shapes with 3 px dark-brown outlines (`#3c2a21`), round joins.
+- **pixelArt / antialias / roundPixels:** none are set, so Phaser's defaults apply (antialias on, pixelArt off). The art is minimal flat illustration: no outlines, soft shading, warm muted colors, a soft shadow baked under each object.
 - **Global sprite scale:** `SC = 0.8`. Almost every sprite is drawn at 0.8× its texture size.
 - **Camera zoom** works the same on every map and changes every frame, following the two players:
   `fit = max(sw/2000, sh/1400, min(sw/1560, sh/1040))`
@@ -43,7 +52,7 @@ new Phaser.Game({type:Phaser.AUTO, parent:'game',
   The result is about 0.84 when the players are far apart and up to 1.45 when they are close. The camera is bounded to the current map. Players are kept within 1000 px of each other horizontally and 650 px vertically.
 
 ## 3. Texture keys
-`data/textures.json` lists all 117 keys with width, height and type, sorted by key. 91 of them are art and have a PNG in `textures/`. The other 26 (the long random IDs) are Phaser's internal canvases for in-world text labels. No texture has extra frames (`frames: 0`), and the file paths point to the exported copies, not to files the game loads.
+`data/textures.json` lists every key with width, height and where it comes from (`ART_TEXTURES`, `GROUND_TEXTURES`, or drawn in code). Art textures have an exported copy in `textures/`. The long random IDs are Phaser's internal canvases for in-world text labels. No texture has extra frames (`frames: 0`).
 
 A few anchors for scale (texture px, then drawn at ×0.8):
 - People (all NPCs share this layout, recolored): 70×120 → 56×96 on screen
@@ -74,7 +83,7 @@ One Phaser scene (`Town`) holds all four maps side by side in a world 8300×1400
 
 Changing maps fades the camera and sets its bounds to the new map. Coordinates in the data files are local to each map, with the offset removed.
 
-**How backgrounds are made:** shapes drawn in code. Each map's ground (grass, cobblestones, paths, water) is drawn once into a 2000×1400 canvas texture (`g0`–`g3`). Buildings, stalls, benches and bushes are separate sprites on top, sorted by y. A few details are live Phaser Graphics or Text objects, such as the barbacoa price board and walls.
+**How backgrounds are made:** one 2000×1400 ground image per map (`GROUND_TEXTURES`), with no buildings baked in. Stalls, benches, bushes and so on are separate sprites on top, sorted by y. A few details are live Phaser Graphics or Text objects, such as the bakery's back wall, the barbacoa price board, the clothesline and the signs.
 
-## 6. Assets folder
-There isn't one (see the top). `textures/` stands in for it with a PNG of every code-drawn texture, at native resolution. **New art would most easily fit as PNGs at these same sizes, drawn so they look right at 0.8× scale, with the feet at 90% of the image height.**
+## 6. Adding or replacing art
+Add a PNG at the texture's exact size to `ART_TEXTURES` under the same key (drawn to look right at 0.8× scale, feet at 90% of the image height), rebuild with `./build.sh`, and refresh `docs/`. Keys in `ART_TEXTURES` always win over the code-drawn fallback.

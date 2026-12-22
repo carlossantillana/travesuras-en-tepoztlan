@@ -14,8 +14,8 @@
   {
    "kind": "concha",
    "map": 1,
-   "x": 470,
-   "y": 735,
+   "x": 270,
+   "y": 685,
    "texture": "concha",
    "flags": {
     "team": "pan",
@@ -27,8 +27,8 @@
   {
    "kind": "concha",
    "map": 1,
-   "x": 500,
-   "y": 732,
+   "x": 300,
+   "y": 682,
    "texture": "concha",
    "flags": {
     "team": "pan",
@@ -40,8 +40,8 @@
   {
    "kind": "concha",
    "map": 1,
-   "x": 530,
-   "y": 735,
+   "x": 330,
+   "y": 685,
    "texture": "concha",
    "flags": {
     "team": "pan",
@@ -53,8 +53,8 @@
   {
    "kind": "concha",
    "map": 1,
-   "x": 560,
-   "y": 732,
+   "x": 360,
+   "y": 682,
    "texture": "concha",
    "flags": {
     "team": "pan",
@@ -66,8 +66,8 @@
   {
    "kind": "concha",
    "map": 1,
-   "x": 590,
-   "y": 735,
+   "x": 390,
+   "y": 685,
    "texture": "concha",
    "flags": {
     "team": "pan",
@@ -79,8 +79,8 @@
   {
    "kind": "flour",
    "map": 1,
-   "x": 560,
-   "y": 395,
+   "x": 610,
+   "y": 365,
    "texture": "flour",
    "flags": {
     "team": "pan",
@@ -91,8 +91,8 @@
   {
    "kind": "flour",
    "map": 1,
-   "x": 590,
-   "y": 395,
+   "x": 640,
+   "y": 365,
    "texture": "flour",
    "flags": {
     "team": "pan",
@@ -103,8 +103,8 @@
   {
    "kind": "flour",
    "map": 1,
-   "x": 620,
-   "y": 395,
+   "x": 670,
+   "y": 365,
    "texture": "flour",
    "flags": {
     "team": "pan",
@@ -267,8 +267,8 @@
    "texture": "globero",
    "map": 0,
    "home": {
-    "x": 900,
-    "y": 850
+    "x": 940,
+    "y": 590
    },
    "speed": 200,
    "sight": 0,
@@ -279,8 +279,8 @@
    "texture": "chinelo",
    "map": 0,
    "home": {
-    "x": 1120,
-    "y": 720
+    "x": 680,
+    "y": 830
    },
    "speed": 200,
    "sight": 0
@@ -290,8 +290,8 @@
    "texture": "baker",
    "map": 1,
    "home": {
-    "x": 380,
-    "y": 540
+    "x": 230,
+    "y": 460
    },
    "speed": 205,
    "sight": 250,
@@ -372,8 +372,8 @@
    "texture": "kid",
    "map": 2,
    "home": {
-    "x": 620,
-    "y": 760
+    "x": 540,
+    "y": 650
    },
    "speed": 200,
    "sight": 0
@@ -383,8 +383,8 @@
    "texture": "kid",
    "map": 2,
    "home": {
-    "x": 740,
-    "y": 820
+    "x": 710,
+    "y": 690
    },
    "speed": 200,
    "sight": 0
@@ -394,8 +394,8 @@
    "texture": "prima",
    "map": 2,
    "home": {
-    "x": 470,
-    "y": 615
+    "x": 200,
+    "y": 690
    },
    "speed": 200,
    "sight": 0,
@@ -465,7 +465,7 @@
    },
    {
     "x": 920,
-    "y": 726,
+    "y": 1166,
     "w": 160,
     "h": 30,
     "blocks_players": true,
@@ -514,26 +514,186 @@
   ],
   "1": [
    {
-    "x": 120,
-    "y": 225,
-    "w": 860,
-    "h": 22,
+    "x": 0,
+    "y": 110,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 40,
+    "y": 122,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 80,
+    "y": 134,
+    "w": 40,
+    "h": 12,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
     "x": 120,
-    "y": 225,
-    "w": 22,
-    "h": 575,
+    "y": 146,
+    "w": 40,
+    "h": 12,
     "blocks_players": true,
     "detours_npcs": true
    },
    {
-    "x": 958,
-    "y": 225,
-    "w": 22,
-    "h": 575,
+    "x": 160,
+    "y": 158,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 200,
+    "y": 170,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 240,
+    "y": 182,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 280,
+    "y": 194,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 320,
+    "y": 206,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 360,
+    "y": 218,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 400,
+    "y": 230,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 440,
+    "y": 242,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 480,
+    "y": 254,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 520,
+    "y": 266,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 560,
+    "y": 278,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 600,
+    "y": 290,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 640,
+    "y": 302,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 680,
+    "y": 314,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 720,
+    "y": 326,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 760,
+    "y": 338,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 800,
+    "y": 350,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 840,
+    "y": 362,
+    "w": 40,
+    "h": 12,
+    "blocks_players": true,
+    "detours_npcs": true
+   },
+   {
+    "x": 880,
+    "y": 374,
+    "w": 40,
+    "h": 12,
     "blocks_players": true,
     "detours_npcs": true
    }

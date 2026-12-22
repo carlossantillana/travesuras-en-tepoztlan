@@ -1,91 +1,587 @@
 [
  {
-  "key": "dog0",
-  "width": 104,
+  "key": "baker",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/baker.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "banca",
+  "width": 180,
   "height": 60,
   "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/dog0.png (exported copy; not a file the game loads)"
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/banca.png (exported copy; the game loads it from game.js)"
  },
  {
-  "key": "dog1",
-  "width": 224,
-  "height": 168,
+  "key": "bush",
+  "width": 150,
+  "height": 110,
   "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/dog1.png (exported copy; not a file the game loads)"
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/bush.png (exported copy; the game loads it from game.js)"
  },
  {
-  "key": "cook",
+  "key": "caja",
   "width": 70,
-  "height": 120,
+  "height": 70,
   "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/cook.png (exported copy; not a file the game loads)"
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/caja.png (exported copy; the game loads it from game.js)"
  },
  {
-  "key": "vendor",
+  "key": "calcetin",
+  "width": 40,
+  "height": 44,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/calcetin.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "canasta",
   "width": 70,
-  "height": 120,
+  "height": 46,
   "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/vendor.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "painter",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/painter.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "town",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/town.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "kid",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/kid.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "chinelo",
-  "width": 110,
-  "height": 140,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/chinelo.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "hat",
-  "width": 96,
-  "height": 56,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/hat.png (exported copy; not a file the game loads)"
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/canasta.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "cart",
   "width": 120,
   "height": 100,
   "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/cart.png (exported copy; not a file the game loads)"
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/cart.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "comal",
   "width": 90,
   "height": 60,
   "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/comal.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "concha",
+  "width": 44,
+  "height": 36,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/concha.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "cook",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/cook.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "crate",
+  "width": 64,
+  "height": 52,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/crate.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "dog0",
+  "width": 104,
+  "height": 60,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/dog0.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "dog1",
+  "width": 224,
+  "height": 168,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/dog1.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "globero",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/globero.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "globo0",
+  "width": 40,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/globo0.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "globo1",
+  "width": 40,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/globo1.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "globo2",
+  "width": 40,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/globo2.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "globocart",
+  "width": 150,
+  "height": 190,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/globocart.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "hamaca",
+  "width": 200,
+  "height": 80,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/hamaca.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "hat",
+  "width": 96,
+  "height": 56,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/hat.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "host",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/host.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "kid",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/kid.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "lounger",
+  "width": 150,
+  "height": 50,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/lounger.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "moneda",
+  "width": 26,
+  "height": 26,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/moneda.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "nieve",
+  "width": 36,
+  "height": 48,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/nieve.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "olla",
+  "width": 200,
+  "height": 150,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/olla.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "openq",
+  "width": 64,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/openq.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "paleta",
+  "width": 30,
+  "height": 56,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/paleta.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "paletero",
+  "width": 230,
+  "height": 190,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/paletero.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "prima",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/prima.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "quesadilla",
+  "width": 46,
+  "height": 30,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/quesadilla.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tacos",
+  "width": 60,
+  "height": 30,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/tacos.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "town",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/town.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tray",
+  "width": 60,
+  "height": 36,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/tray.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "vendor",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/vendor.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "painter",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/painter.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "chinelo",
+  "width": 110,
+  "height": 140,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/chinelo.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "tortuga",
+  "width": 64,
+  "height": 44,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/tortuga.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "chancla",
+  "width": 44,
+  "height": 22,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/chancla.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "beto",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/beto.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "abuelo",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/abuelo.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "ufo",
+  "width": 220,
+  "height": 110,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/ufo.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "kiosco",
+  "width": 260,
+  "height": 210,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/kiosco.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "alien",
+  "width": 60,
+  "height": 96,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/alien.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "grill",
+  "width": 160,
+  "height": 100,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/grill.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "umbrella",
+  "width": 150,
+  "height": 150,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/umbrella.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "car",
+  "width": 210,
+  "height": 110,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/car.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "mari0",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/mari0.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "mari1",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/mari1.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "antenas",
+  "width": 44,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/antenas.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "turista",
+  "width": 70,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/turista.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "nozzle",
+  "width": 40,
+  "height": 20,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/nozzle.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "spigot",
+  "width": 30,
+  "height": 34,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/spigot.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "lechuga",
+  "width": 40,
+  "height": 36,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/lechuga.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "verdu",
+  "width": 140,
+  "height": 110,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/verdu.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "shelf",
+  "width": 200,
+  "height": 90,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/shelf.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "table",
+  "width": 200,
+  "height": 100,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/table.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "oven",
+  "width": 220,
+  "height": 170,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/oven.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "flourshelf",
+  "width": 160,
+  "height": 70,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/flourshelf.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "flour",
+  "width": 40,
+  "height": 48,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/flour.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "puesto",
+  "width": 380,
+  "height": 140,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/puesto.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "frutas",
+  "width": 170,
+  "height": 100,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/frutas.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "scent",
+  "width": 40,
+  "height": 40,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/scent.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "mesa2",
+  "width": 190,
+  "height": 90,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/mesa2.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "bowl",
+  "width": 110,
+  "height": 56,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/bowl.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "bolsa",
+  "width": 36,
+  "height": 44,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/bolsa.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "barbastand",
+  "width": 420,
+  "height": 120,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/barbastand.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "coati",
+  "width": 86,
+  "height": 56,
+  "frames": 0,
+  "kind": "ART_TEXTURES (base64 PNG in game.js)",
+  "file": "textures/coati.png (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "g0",
+  "width": 2000,
+  "height": 1400,
+  "frames": 0,
+  "kind": "GROUND_TEXTURES (base64 JPEG in game.js)",
+  "file": "textures/g0.jpg (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "g1",
+  "width": 2000,
+  "height": 1400,
+  "frames": 0,
+  "kind": "GROUND_TEXTURES (base64 JPEG in game.js)",
+  "file": "textures/g1.jpg (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "g2",
+  "width": 2000,
+  "height": 1400,
+  "frames": 0,
+  "kind": "GROUND_TEXTURES (base64 JPEG in game.js)",
+  "file": "textures/g2.jpg (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "g3",
+  "width": 2000,
+  "height": 1400,
+  "frames": 0,
+  "kind": "GROUND_TEXTURES (base64 JPEG in game.js)",
+  "file": "textures/g3.jpg (exported copy; the game loads it from game.js)"
+ },
+ {
+  "key": "spark",
+  "width": 16,
+  "height": 16,
+  "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/comal.png (exported copy; not a file the game loads)"
+  "file": "textures/spark.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "itacate",
@@ -93,7 +589,7 @@
   "height": 34,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/itacate.png (exported copy; not a file the game loads)"
+  "file": "textures/itacate.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "mesa",
@@ -101,23 +597,7 @@
   "height": 110,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/mesa.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "bush",
-  "width": 150,
-  "height": 110,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/bush.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "quesadilla",
-  "width": 46,
-  "height": 30,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/quesadilla.png (exported copy; not a file the game loads)"
+  "file": "textures/mesa.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "elote",
@@ -125,15 +605,7 @@
   "height": 26,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/elote.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "tortuga",
-  "width": 64,
-  "height": 44,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/tortuga.png (exported copy; not a file the game loads)"
+  "file": "textures/elote.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "tank",
@@ -141,15 +613,7 @@
   "height": 130,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/tank.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "chancla",
-  "width": 44,
-  "height": 22,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/chancla.png (exported copy; not a file the game loads)"
+  "file": "textures/tank.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "gate",
@@ -157,63 +621,7 @@
   "height": 60,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/gate.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "beto",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/beto.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "host",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/host.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "prima",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/prima.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "abuelo",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/abuelo.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "ufo",
-  "width": 220,
-  "height": 110,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/ufo.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "kiosco",
-  "width": 260,
-  "height": 210,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/kiosco.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "alien",
-  "width": 60,
-  "height": 96,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/alien.png (exported copy; not a file the game loads)"
+  "file": "textures/gate.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "fgate",
@@ -221,47 +629,7 @@
   "height": 130,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/fgate.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "grill",
-  "width": 160,
-  "height": 100,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/grill.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "umbrella",
-  "width": 150,
-  "height": 150,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/umbrella.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "hamaca",
-  "width": 200,
-  "height": 80,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/hamaca.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "lounger",
-  "width": 150,
-  "height": 50,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/lounger.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "car",
-  "width": 210,
-  "height": 110,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/car.png (exported copy; not a file the game loads)"
+  "file": "textures/fgate.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "camita",
@@ -269,7 +637,7 @@
   "height": 60,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/camita.png (exported copy; not a file the game loads)"
+  "file": "textures/camita.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "keys",
@@ -277,7 +645,7 @@
   "height": 30,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/keys.png (exported copy; not a file the game loads)"
+  "file": "textures/keys.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "carne",
@@ -285,7 +653,7 @@
   "height": 28,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/carne.png (exported copy; not a file the game loads)"
+  "file": "textures/carne.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "dona",
@@ -293,7 +661,7 @@
   "height": 48,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/dona.png (exported copy; not a file the game loads)"
+  "file": "textures/dona.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "cubeta",
@@ -301,7 +669,7 @@
   "height": 50,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/cubeta.png (exported copy; not a file the game loads)"
+  "file": "textures/cubeta.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "lever",
@@ -309,23 +677,7 @@
   "height": 70,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/lever.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "mari0",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/mari0.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "mari1",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/mari1.png (exported copy; not a file the game loads)"
+  "file": "textures/lever.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "mari2",
@@ -333,7 +685,7 @@
   "height": 120,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/mari2.png (exported copy; not a file the game loads)"
+  "file": "textures/mari2.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "palette",
@@ -341,7 +693,7 @@
   "height": 40,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/palette.png (exported copy; not a file the game loads)"
+  "file": "textures/palette.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "brush",
@@ -349,87 +701,7 @@
   "height": 16,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/brush.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "antenas",
-  "width": 44,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/antenas.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "turista",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/turista.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "nozzle",
-  "width": 40,
-  "height": 20,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/nozzle.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "spigot",
-  "width": 30,
-  "height": 34,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/spigot.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "tacos",
-  "width": 60,
-  "height": 30,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/tacos.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "globero",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/globero.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "globo0",
-  "width": 40,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/globo0.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "globo1",
-  "width": 40,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/globo1.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "globo2",
-  "width": 40,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/globo2.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "globocart",
-  "width": 150,
-  "height": 190,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/globocart.png (exported copy; not a file the game loads)"
+  "file": "textures/brush.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "helio",
@@ -437,31 +709,7 @@
   "height": 90,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/helio.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "lechuga",
-  "width": 40,
-  "height": 36,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/lechuga.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "verdu",
-  "width": 140,
-  "height": 110,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/verdu.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "shelf",
-  "width": 200,
-  "height": 90,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/shelf.png (exported copy; not a file the game loads)"
+  "file": "textures/helio.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "counter",
@@ -469,135 +717,7 @@
   "height": 90,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/counter.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "table",
-  "width": 200,
-  "height": 100,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/table.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "oven",
-  "width": 220,
-  "height": 170,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/oven.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "flourshelf",
-  "width": 160,
-  "height": 70,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/flourshelf.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "flour",
-  "width": 40,
-  "height": 48,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/flour.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "openq",
-  "width": 64,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/openq.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "puesto",
-  "width": 380,
-  "height": 140,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/puesto.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "calcetin",
-  "width": 40,
-  "height": 44,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/calcetin.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "nieve",
-  "width": 36,
-  "height": 48,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/nieve.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "paleta",
-  "width": 30,
-  "height": 56,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/paleta.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "paletero",
-  "width": 230,
-  "height": 190,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/paletero.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "banca",
-  "width": 180,
-  "height": 60,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/banca.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "frutas",
-  "width": 170,
-  "height": 100,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/frutas.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "canasta",
-  "width": 70,
-  "height": 46,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/canasta.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "scent",
-  "width": 40,
-  "height": 40,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/scent.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "olla",
-  "width": 200,
-  "height": 150,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/olla.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "mesa2",
-  "width": 190,
-  "height": 90,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/mesa2.png (exported copy; not a file the game loads)"
+  "file": "textures/counter.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "silla",
@@ -605,87 +725,7 @@
   "height": 60,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/silla.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "bowl",
-  "width": 110,
-  "height": 56,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/bowl.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "bolsa",
-  "width": 36,
-  "height": 44,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/bolsa.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "moneda",
-  "width": 26,
-  "height": 26,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/moneda.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "barbastand",
-  "width": 420,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/barbastand.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "caja",
-  "width": 70,
-  "height": 70,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/caja.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "concha",
-  "width": 44,
-  "height": 36,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/concha.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "baker",
-  "width": 70,
-  "height": 120,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/baker.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "tray",
-  "width": 60,
-  "height": 36,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/tray.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "crate",
-  "width": 64,
-  "height": 52,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/crate.png (exported copy; not a file the game loads)"
- },
- {
-  "key": "coati",
-  "width": 86,
-  "height": 56,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/coati.png (exported copy; not a file the game loads)"
+  "file": "textures/silla.png (exported copy; the game loads it from game.js)"
  },
  {
   "key": "chorizo",
@@ -693,46 +733,10 @@
   "height": 22,
   "frames": 0,
   "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/chorizo.png (exported copy; not a file the game loads)"
+  "file": "textures/chorizo.png (exported copy; the game loads it from game.js)"
  },
  {
-  "key": "g0",
-  "width": 2000,
-  "height": 1400,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/g0.png (exported copy; not a file the game loads)",
-  "note": "whole-map ground, drawn in code once per map"
- },
- {
-  "key": "g1",
-  "width": 2000,
-  "height": 1400,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/g1.png (exported copy; not a file the game loads)",
-  "note": "whole-map ground, drawn in code once per map"
- },
- {
-  "key": "g2",
-  "width": 2000,
-  "height": 1400,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/g2.png (exported copy; not a file the game loads)",
-  "note": "whole-map ground, drawn in code once per map"
- },
- {
-  "key": "g3",
-  "width": 2000,
-  "height": 1400,
-  "frames": 0,
-  "kind": "CanvasTexture (drawn in code)",
-  "file": "textures/g3.png (exported copy; not a file the game loads)",
-  "note": "whole-map ground, drawn in code once per map"
- },
- {
-  "key": "fa71a921-6b07-44b2-b8a3-bce41c2e40ed",
+  "key": "4e201832-8b3f-4fa3-ac39-67e7817b9232",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -740,7 +744,7 @@
   "file": null
  },
  {
-  "key": "1ace5dff-5187-4e1b-bb54-cc190a91c81b",
+  "key": "56efbb41-f42a-43da-9886-daddaa07460a",
   "width": 115,
   "height": 23,
   "frames": 0,
@@ -748,7 +752,7 @@
   "file": null
  },
  {
-  "key": "ff1c3d5e-1a9e-4739-8a9e-ea26c2911b90",
+  "key": "549f9974-9b43-4ba4-8ff4-a1ee53b5ecaa",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -756,7 +760,7 @@
   "file": null
  },
  {
-  "key": "b01fb434-c5f9-4cdf-913a-0ba9d58a5d57",
+  "key": "6cf1fcf1-ff29-46a2-8f43-40b794c0150d",
   "width": 6,
   "height": 23,
   "frames": 0,
@@ -764,7 +768,7 @@
   "file": null
  },
  {
-  "key": "110fb8f4-abd0-4522-9d91-a2f2fcfb6bfc",
+  "key": "29a717d5-f474-4537-9da6-d3c659d553ad",
   "width": 169,
   "height": 39,
   "frames": 0,
@@ -772,7 +776,7 @@
   "file": null
  },
  {
-  "key": "fa1bda1e-a7ff-47af-a82c-df3dbbcface6",
+  "key": "ff6aba3b-abe6-465e-9b27-538a45a8f0b2",
   "width": 170,
   "height": 38,
   "frames": 0,
@@ -780,7 +784,7 @@
   "file": null
  },
  {
-  "key": "fa2e8afc-d4e5-4108-9979-feef247dec14",
+  "key": "0c2810a8-53ae-474d-96cf-61be9d3da0aa",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -788,7 +792,7 @@
   "file": null
  },
  {
-  "key": "cc6cd53e-b71b-4c20-b4c9-17ecf43488da",
+  "key": "ff0002c2-d0e9-433b-8dd3-7d96985b1408",
   "width": 163,
   "height": 84,
   "frames": 0,
@@ -796,7 +800,7 @@
   "file": null
  },
  {
-  "key": "6f9c1999-c0b5-41cc-b930-fbbfff44ddf9",
+  "key": "9ff29f00-6551-4410-af93-c85b8f4ca2f5",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -804,7 +808,7 @@
   "file": null
  },
  {
-  "key": "01e93a5a-fdd1-44ce-8362-471453a02474",
+  "key": "8e67d3cf-68a2-4455-a652-990360c1d344",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -812,7 +816,7 @@
   "file": null
  },
  {
-  "key": "afa31288-864b-4d07-86a3-d8f355184e38",
+  "key": "484d58a8-8a1e-4ec2-b358-9f57de8069ba",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -820,7 +824,7 @@
   "file": null
  },
  {
-  "key": "c0f860b1-41fa-46c7-9a7e-480d07f3c6fd",
+  "key": "efa35365-116f-41c2-a5d2-73db93b4b15d",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -828,7 +832,7 @@
   "file": null
  },
  {
-  "key": "c4d7fd2b-a1c0-4083-bf4e-dc372eb80311",
+  "key": "175c79cf-cc46-4516-a66e-05683fe7811a",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -836,7 +840,7 @@
   "file": null
  },
  {
-  "key": "82692333-3f03-4adb-9fbe-7a4c8a9b2f7d",
+  "key": "60b40ed4-5627-4bae-8433-6a848e131674",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -844,7 +848,7 @@
   "file": null
  },
  {
-  "key": "1bf84bae-bbbb-4a88-a394-4631a04a6e05",
+  "key": "59cae1e2-1448-4d48-b6d1-e8faec6cdf35",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -852,7 +856,7 @@
   "file": null
  },
  {
-  "key": "05469fc3-57ad-4ceb-a22c-ab3d84ad708e",
+  "key": "13cd0116-96c6-459f-976f-968a17a03ae5",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -860,7 +864,7 @@
   "file": null
  },
  {
-  "key": "fc5af104-5995-481f-a04b-26cba91fd7c6",
+  "key": "efba8418-2a8c-432c-898e-28d62b1de1f1",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -868,7 +872,7 @@
   "file": null
  },
  {
-  "key": "db2dbd67-c738-498e-a049-681e93b273d5",
+  "key": "98edcfe7-a1f2-460a-b9fc-695d6ec5b8e7",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -876,7 +880,7 @@
   "file": null
  },
  {
-  "key": "20dee6f7-cfd7-40b5-b8e2-7b5b936e2a69",
+  "key": "4e0226b1-9b6c-4f97-9b27-a86502396b65",
   "width": 284,
   "height": 31,
   "frames": 0,
@@ -884,7 +888,7 @@
   "file": null
  },
  {
-  "key": "9003b71a-c05c-4d80-8feb-f2d0b71e7316",
+  "key": "28f31a33-bbf3-4e6e-a9fd-bc4925fddbd9",
   "width": 152,
   "height": 23,
   "frames": 0,
@@ -892,7 +896,7 @@
   "file": null
  },
  {
-  "key": "be29f01c-d60a-4046-89f1-16c2c0822592",
+  "key": "64133893-ba2b-44ac-a0a3-85c448332c01",
   "width": 6,
   "height": 35,
   "frames": 0,
@@ -900,7 +904,7 @@
   "file": null
  },
  {
-  "key": "24faa7d2-9129-4b36-a08d-d3861b6a040f",
+  "key": "18ef57b4-bb7a-4c97-acda-760280df0902",
   "width": 130,
   "height": 36,
   "frames": 0,
@@ -908,7 +912,7 @@
   "file": null
  },
  {
-  "key": "20bf9f30-ab85-4a89-a68c-15ef40ad22ee",
+  "key": "530cce4c-ecab-4e8f-83fa-4b47bc3ed4a8",
   "width": 238,
   "height": 36,
   "frames": 0,
@@ -916,7 +920,7 @@
   "file": null
  },
  {
-  "key": "14718371-d79a-41d9-859a-e0fdd326d4ec",
+  "key": "f6528b8f-1e38-4a73-a880-1276d786d325",
   "width": 139,
   "height": 36,
   "frames": 0,
@@ -924,7 +928,7 @@
   "file": null
  },
  {
-  "key": "e7a760c5-bb46-4549-a040-d07b7a654deb",
+  "key": "5a3f3ac0-7788-4472-880d-d3d8002b2a4d",
   "width": 165,
   "height": 45,
   "frames": 0,
@@ -932,7 +936,7 @@
   "file": null
  },
  {
-  "key": "178d96f0-8b55-48fc-a64d-cc5d95f8eafc",
+  "key": "a624e022-1ffc-4014-9ff2-41efa3c851dd",
   "width": 327,
   "height": 45,
   "frames": 0,
