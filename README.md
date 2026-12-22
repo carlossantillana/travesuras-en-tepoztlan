@@ -1,9 +1,17 @@
 # Travesuras en Tepoztlán
 
+<p align="center">
+  <a href="https://carlossantillana.github.io/travesuras-en-tepoztlan/"><img src="docs/gameplay.gif" alt="Dory and Felix causing mischief in Tepoztlán" width="560"></a>
+</p>
+
+<p align="center">
+  <a href="https://carlossantillana.github.io/travesuras-en-tepoztlan/"><img src="https://img.shields.io/badge/%E2%96%B6%20Jugar%20%2F%20Play-in%20your%20browser-e8478f?style=for-the-badge" alt="Jugar / Play in your browser"></a>
+</p>
+
 A 2-player couch co-op mischief game starring Dory (a dachshund, P1) and Felix (a cat, P2), set in Tepoztlán, Mexico. It's built with Phaser 3.80.1, plays in the browser, and works with Xbox controllers or a keyboard.
 
 ## Play
-Open `index.html` in a browser. It's a single file and loads Phaser from cdnjs.
+Play online at https://carlossantillana.github.io/travesuras-en-tepoztlan/, or open `index.html` in a browser. It's a single file and loads Phaser from cdnjs. Two players can share one keyboard or use two Xbox controllers.
 
 ## Layout
 ```
