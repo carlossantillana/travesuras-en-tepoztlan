@@ -1,0 +1,4 @@
+# Visual target - current build does NOT match
+Mirella reviewed live build Dec 21: "looks nothing like the visuals that you sent". Screenshot evidence: giant cobblestones filling frame, empty plaza, tiny characters, no buildings/stalls in view. Target is reference-visuals.js (plaza-map, scenes, mockups): close following camera, characters/props large in frame (Untitled Goose Game scale), buildings/stalls/fountain visible around play area, warm flat colors, busy but uncluttered.
+Fix priorities: 1) camera much closer (characters ~3x current on-screen size); 2) ground texture scale much smaller (cobbles are currently enormous - tile/repeat ground or repaint finer); 3) ensure buildings, stalls, fountain, vendors are in frame around spawn/task areas, not empty paving; 4) consistent flat style everywhere, no old outlined figures.
+Do not claim done without screenshots matching reference scale/composition.
