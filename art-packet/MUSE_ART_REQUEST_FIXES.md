@@ -82,3 +82,15 @@ The final-level sprites are in the game (thank you!). Two small things:
 | `chair_back`, `chair_left`, `chair_right` (new) | So the chairs can go **all the way around the table**: `chair_back` = a chair seen from behind (for the near side of the table), `chair_left` / `chair_right` = chairs seen from the side for each end. Same wood and size as `chair`. |
 | `npc_eating_back` (optional) | A generic family member seen from behind, seated and eating, for the near side of the table. Otherwise Claude seats everyone on the far side. |
 | (labels) | In `casita-final-assets.js` two keys are swapped: `hammock_swinging` is the tío falling out with the hammock, and `tio_tumbling` is the loose rope. The game uses them as they are, so no need to resend. Just keep the names if you redo them. |
+
+---
+
+## 6. Round 5 (Dec 24): Vicky's relaxed walk
+
+The pool splash fix is in. Vicky only has the arms-out balancing sprite in his swimsuit, so while he simply walks around the pool he still looks a bit like he's balancing. Please add:
+
+| Key | What | Deliver |
+|---|---|---|
+| `vicky_walk_1`, `vicky_walk_2` | Vicky in the same swimsuit (turquoise trunks, chanclas), relaxed arms, two walking frames, same size and view as `npc_balancing`. Transparent background with padding | about 290×381 like `npc_balancing` |
+
+Note: the game uses `npc_swimming` with its own water patch removed (so the real pool water shows around him, per your fix). If you redo it, just him from the shoulders up at the waterline, no water, works best.
