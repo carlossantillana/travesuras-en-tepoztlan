@@ -13,7 +13,7 @@ if(typeof module!=='undefined')module.exports=ART_TEXTURES;
 const $=id=>document.getElementById(id),W=6200,H=1400,MW=2000,MH=1400,OX=[0,2100,4200];
 const SEPX=640,SEPY=380,SC=.8,WY=1400,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const KEYS=[['KeyW','KeyS','KeyA','KeyD','KeyE','KeyQ','ShiftLeft'],['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Period','Slash','ShiftRight']];
-const TASKS={delivery:'Make an ice cream delivery',recipe:'Give Susana a new recipe',float:'Make a balloon float away',
+const TASKS={delivery:'Make an ice cream delivery',recipe:'Give la quesadillera a new recipe',float:'Make a balloon float away',
  conchas:'Fill your plato with 3 conchas',coatis:'Let the coatís into the bakery',sneeze:'Make Don Francisco sneeze',barbacoa:'Order a taco de barbacoa',
  splash:'Make a splash',rock:'Rock the siesta',comer:'¡A comer! Ring everyone to the table',
  tortuga:'Get a tortuga to the pond',ufo:'Get something abducted',photo:'Photobomb Syd as an extraterrestre'};
@@ -256,7 +256,7 @@ class Town extends Phaser.Scene{
  build0(){const M=0;
   this.dressPlaza();this.deco('kiosco',M,400,890);this.deco('alien',M,420,440);this.deco('alien',M,1600,1100);for(const[x,y]of[[290,640],[1690,880],[1120,1190]])this.bush(M,x,y);
   this.fountain={x:990+OX[0],y:900};
-  // Susana's quesadilla puesto
+  // la quesadillera's puesto
   this.deco('puesto',M,1400,500).setDepth(490);
   // an open quesadilla on the comal, and some very unexpected ingredients around the plaza
   this.openQ=this.add.image(1515+OX[0],452,'openq').setScale(SC).setDepth(495);this.recipe={state:'open',item:null};
@@ -265,7 +265,7 @@ class Town extends Phaser.Scene{
   this.add.image(1290+OX[0],458,'comal').setScale(SC).setDepth(494);
   this.onComal=this.add.image(1290+OX[0],450,'quesadilla').setScale(SC*1.1).setDepth(495);this.steam=this.add.particles(0,0,'spark',{x:{min:1250+OX[0],max:1330+OX[0]},y:440,speedY:{min:-50,max:-20},scale:{start:.5,end:0},alpha:.5,tint:0xffffff,lifespan:900,frequency:120}).setDepth(496);
   this.openQ.setVisible(false);this.custs=[0xffffff,0xc0d8ff,0xffd0a0].map(t=>({m:this.add.image(OX[0]+2060,620,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(620),x:OX[0]+2060,y:620,phase:'off'}));this.custN=0;this.custT=1;
-  this.cook=this.person('Susana','cook',M,1515,480,{pers:'annoyed',team:'comal',sight:260,speed:195,lureDur:3.5,routine:(n,dt,now)=>this.susana(n,dt,now)});
+  this.cook=this.person('La quesadillera','cook',M,1515,480,{pers:'annoyed',team:'comal',sight:260,speed:195,lureDur:3.5,routine:(n,dt,now)=>this.susana(n,dt,now)});
   // Vicky's nieves cart
   this.deco('paletero',M,1500,1000);this.paleta=null;this.palT=4;
   this.vendor=this.person('Vicky','vendor',M,1610,960,{pers:'curious',team:'paleta',sight:240,speed:195,lureDur:3,cdBase:3.5,routine:(n,dt,now)=>this.vickyRoutine(n,dt,now)});
@@ -299,7 +299,7 @@ class Town extends Phaser.Scene{
   [[380,470],[1010,445],[1260,1140]].forEach(([x,y])=>img('petals',x,y,.5,.5,-.7));
   // sky and the Tepozteco behind the roofs
   this.add.rectangle(o,0,MW,140,0xf6d68c).setOrigin(0).setDepth(-.5);img('mountain_tepozteco',0,-28,0,0,10,1);
-  // arcade along the top; Susana's stand sits in front of the peach pieces
+  // arcade along the top; la quesadillera's stand sits in front of the peach pieces
   ['arcade_yellow','arcade_yellow','arcade_yellow','shopfront_door','arcade_peach','arcade_peach','arcade_turquoise'].forEach((k,i)=>img(k,-240+i*320,392,0,1,380));
   [[360,154,'bougainvillea_2'],[1010,150,'bougainvillea_3'],[700,150,'bougainvillea_1']].forEach(([x,y,k])=>img(k,x,y,.5,0,381,S*.9));
   [[190,186],[700,190],[1220,186]].forEach(([x,y])=>img('papel_picado',x,y,0,.5,382));
@@ -402,10 +402,14 @@ class Town extends Phaser.Scene{
   this.add.rectangle(o,0,MW,140,0xf6d68c).setOrigin(0).setDepth(-.5);img('mountain_tepozteco',0,-28,0,0,10,1);
   // the house along the top: red-dome tower, brick, the front door, brick, the yellow wall with the arched window, brick, pale-dome tower
   {let x=57;for(const[k,w,sc]of[['tower_red_dome',136,S*.85],['house_brick',320],['house_door',320],['house_brick',320],['house_yellow_wall',320],['house_brick',320],['tower_pale_dome',150,S*.85]]){img(k,x,420,0,1,k.startsWith('tower')?381:380,sc||S);x+=w}}
-  // garden paths, the courtyard and the terrace floor
-  [[633,420,80,110],[560,1060,860,60],[1360,600,300,60]].forEach(([x,y,w,h])=>this.add.tileSprite(o+x,y,w,h,'tile_pebble').setOrigin(0).setTileScale(.5).setDepth(-.84));
-  this.groundPatch('court2','tile_flagstone',330-235,1100-150,470,300,c=>{c.beginPath();c.ellipse(235,150,235,150,0,0,7)},0,2,.8).setDepth(-.83);
-  this.add.tileSprite(o+1420,880,400,340,'tile_terracotta').setOrigin(0).setTileScale(.5).setDepth(-.84);
+  // one connected ground plan: the courtyard by the entrance, a path to the dining patio, a path from the front door to the pool deck;
+  // every surface sits on a slightly bigger stone border so it meets the grass cleanly
+  const rr=(w,h,r)=>c=>{c.beginPath();c.roundRect(0,0,w,h,r)},el=(w,h)=>c=>{c.beginPath();c.ellipse(w/2,h/2,w/2,h/2,0,0,7)};
+  const surf=(key,tile,x,y,w,h,shape,ts,b=9)=>{this.groundPatch(key+'_edge','tile_cobble',x-b,y-b,w+b*2,h+b*2,shape(w+b*2,h+b*2),0,2,.7).setDepth(-.86).setTint(0xcbb89c);this.groundPatch(key,tile,x,y,w,h,shape(w,h),0,2,ts).setDepth(-.84)};
+  surf('court2','tile_flagstone',95,950,470,300,(w,h)=>el(w,h),.8);
+  surf('path_patio','tile_pebble',520,1072,900,58,(w,h)=>rr(w,h,26),.5);
+  surf('path_door','tile_pebble',642,404,62,214,(w,h)=>rr(w,h,22),.5);
+  surf('patio2','tile_deck',1385,948,450,268,(w,h)=>rr(w,h,30),.8);
   this.poolArt();
   // the edges: hedges down the sides (gap on the left to La Plaza de Comida), garden wall along the bottom
   for(const y of[420,740])img('side_garden_left',0,y,0,0,5000);for(const y of[420,740,1060])img('side_garden_right',1840,y,0,0,5000);
@@ -448,7 +452,7 @@ class Town extends Phaser.Scene{
   let area=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];area+=p[0]*q[1]-q[0]*p[1]}const sg=area>0?-1:1;
   const path=()=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0]*K,p[1]*K):c.moveTo(p[0]*K,p[1]*K));c.closePath()};
   const pat=k=>c.createPattern(im(k),'repeat');
-  path();c.lineJoin='round';c.lineWidth=86*2*K;c.strokeStyle=pat('tile_deck');c.stroke();c.fillStyle=pat('tile_deck');c.fill();
+  path();c.lineJoin='round';c.lineWidth=(86*2+18)*K;c.strokeStyle=pat('tile_cobble');c.globalAlpha=.85;c.stroke();c.globalAlpha=1;c.lineWidth=86*2*K;c.strokeStyle=pat('tile_deck');c.stroke();c.fillStyle=pat('tile_deck');c.fill();
   path();c.fillStyle=pat('tile_pool_water');c.fill();
   const strip=(k,off,thick,alpha)=>{const src=im(k);let acc=0;c.globalAlpha=alpha;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<.01)continue;const nx=-dy/L*sg,ny=dx/L*sg;
     c.save();c.translate((p[0]+nx*off)*K,(p[1]+ny*off)*K);c.rotate(Math.atan2(dy,dx));const sw=Math.min(src.width-1,(L+1.5)*K),sx=(acc*K)%(src.width-sw);c.drawImage(src,sx,0,sw,src.height,0,-thick*K/2,(L+1.5)*K,thick*K);c.restore();acc+=L}c.globalAlpha=1};
@@ -493,7 +497,7 @@ class Town extends Phaser.Scene{
      const bad=this.recipe.state==='loaded';this.servedQ=this.add.image(1450+o,515,bad?'quesadilla_sock':'quesadilla').setScale(SC*1.15).setDepth(490);if(bad){this.recipe.state='served';this.sockBit=this.add.image(1466+o,505,'calcetin').setScale(.32).setAngle(55).setDepth(489).setVisible(false)}}
     if((Q.t-=dt)<=0){Q.phase='wait';this.pop(n.x,n.y-140,'¡Su orden!','#3c2a21')}}}
   else if(Q.phase==='wait'){this.walkTo(n,prep,90,dt);if(!this.servedQ){Q.phase='idle'}}}
- // customers keep coming to Susana's stand whether or not anyone is up to mischief
+ // customers keep coming to la quesadillera's stand whether or not anyone is up to mischief
  custUpdate(dt,now){const o=OX[0],spot={x:1450+o,y:600},out={x:o+2060,y:620};let c=this.cust;
   if(!c&&(this.custT-=dt)<=0){c=this.cust=this.custs[this.custN++%3];c.x=out.x;c.y=out.y;c.phase='walk'}
   if(!c)return;const step=(t,sp)=>{const k=Math.hypot(t.x-c.x,t.y-c.y);if(k<4)return true;const st=Math.min(k,sp*dt);c.x+=(t.x-c.x)/k*st;c.y+=(t.y-c.y)/k*st;c.m.setFlipX(t.x<c.x);return false};
@@ -657,7 +661,7 @@ class Town extends Phaser.Scene{
   c.m.setPosition(c.x,c.y-(c.phase==='walk'||c.phase==='leave'?Math.abs(Math.sin(now*9))*3:0)).setDepth(c.y)}
  // ---------- La Plaza ----------
  upd0(dt,now,o){
-  // a new recipe: sneak something odd into the open quesadilla, then let Susana serve it
+  // a new recipe: sneak something odd into the open quesadilla, then let la quesadillera serve it
   const R=this.recipe,cook=this.cook,onTable=p=>p.x>1225+o&&p.x<1575+o&&p.y>370&&p.y<545;this.custUpdate(dt,now);
   if(R.state==='open'||R.state==='done'){const w=this.props.find(p=>p.map===0&&p.weird&&!p.by&&!p.locked&&onTable(p));
    if(w){if(this.qs.tortilla&&R.state==='open'&&!(cook.st==='routine'&&!cook.busy&&cook.stun<=0&&dist(cook,this.openQ)<260)){w.locked=true;w.m.setVisible(false);R.state='loaded';sfx(400,.1,.08,'triangle');this.sockIn=this.add.image(this.openQ.x+10,this.openQ.y-8,'calcetin').setScale(.45).setAngle(70).setDepth(498)}
