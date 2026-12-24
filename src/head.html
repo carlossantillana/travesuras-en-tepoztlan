@@ -17,9 +17,10 @@ button{font:700 20px inherit;padding:12px 34px;border:0;border-radius:99px;backg
 #slots{position:fixed;right:10px;top:10px;display:flex;gap:8px;z-index:5;pointer-events:none}
 .slot{width:118px;padding:6px 8px;border-radius:10px;border:3px dashed #3c2a2188;background:#fff6dd66;color:#3c2a2188;font-size:13px;text-align:center;transition:.2s}
 .slot b{display:block;font-size:20px}.slot i{display:block;font-size:11px}
+#slots.solo #slot1{display:none}
 #slot0.on{border:3px solid #d8433b;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #d8433b}#slot1.on{border:3px solid #4a8fd0;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #4a8fd0}
 .tip{font-size:13px;opacity:.75}
-#diff{margin:10px auto}#diff button{font-size:16px;padding:8px 22px;margin:0 4px;background:#fff6dd;color:#3c2a21;border:3px solid #a4481f}#diff button.on{background:#a4481f;color:#fff6dd}#diff small{display:block;font-size:12px;margin-top:6px;opacity:.75}
+#diff,#players{margin:10px auto}#diff button,#players button{font-size:16px;padding:8px 22px;margin:0 4px;background:#fff6dd;color:#3c2a21;border:3px solid #a4481f}#diff button.on,#players button.on{background:#a4481f;color:#fff6dd}#diff small,#players small{display:block;font-size:12px;margin-top:6px;opacity:.75}
 button.focus{outline:4px solid #f2c14e;outline-offset:3px;transform:scale(1.07)}
 #end{position:fixed;inset:0;z-index:20;overflow:auto;text-align:center;padding:30px 16px;box-sizing:border-box;color:#fff6dd;background:linear-gradient(#2a1d4a,#c2456b 45%,#f29a2e 75%,#8d5a3c 76%,#5f8a45)}
 #end h1{font-size:64px;margin:10px 0 0;color:#ffe08a;text-shadow:0 4px 0 #3c2a21}#end h2{margin:0 0 10px;font-size:24px;letter-spacing:4px}

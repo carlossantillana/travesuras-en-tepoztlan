@@ -18,6 +18,11 @@ const TASKS={delivery:'Make an ice cream delivery',recipe:'Give Susana a new rec
 const LISTS=[{name:'La Plaza',tasks:['float','recipe','delivery']},{name:'La Plaza de Comida',tasks:['conchas','coatis','sneeze','barbacoa']},{name:'La Casita',tasks:['march','hose','splash','hammock']}],NEED=3;
 const SPAWN=[{x:900,y:1200},{x:260,y:1000},{x:320,y:1160}],BACK=[null,{x:60,y:1000},{x:60,y:1150}],EXIT=[{x:1920,y:700},{x:1920,y:1000},null];
 let MODE='normal';try{MODE=localStorage.getItem('tt-mode')||'normal'}catch(e){}
+let PLAYERS=2,ACT=0;try{PLAYERS=+localStorage.getItem('tt-players')||2}catch(e){}
+// 1 jugador: both keyboard sets and any controller drive the active animal
+function input1(){const a=input(0),b=input(1);const p=pads();let r={x:a.x||b.x,y:a.y||b.y,grab:a.grab||b.grab,bark:a.bark||b.bark,run:a.run||b.run};
+ for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1)||bt(2);r.run=r.run||bt(7)||bt(5)}
+ const m=Math.hypot(r.x,r.y);if(m>1){r.x/=m;r.y/=m}r.any=!!(r.x||r.y||r.grab||r.bark);return r}
 const done={},down={};let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
@@ -32,6 +37,7 @@ function input(i){const k=KEYS[i].map(c=>!!down[c]);let x=k[3]-k[2],y=k[1]-k[0],
  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,grab,bark,run,any:!!(x||y||grab||bark)}}
 addEventListener('keydown',e=>{if(state==='play'&&(e.code.startsWith('Arrow')||e.code==='Slash'))e.preventDefault();if(e.code==='KeyM')muted=!muted;if(e.code==='Escape'&&state==='play'&&$('levels').hidden)return menu('Paused','The town catches its breath.','Resume');down[e.code]=true});
 addEventListener('keyup',e=>down[e.code]=false);
+addEventListener('keydown',e=>{if(e.code==='Tab'&&state==='play'){e.preventDefault();if(PLAYERS===1&&!e.repeat&&G)G.swap()}});
 function restart(){state='over';$('go').onclick()}
 function menu(h,m,b){$('again').hidden=b!=='Resume';state=b==='Resume'?'pause':'over';$('head').textContent=h;$('msg').textContent=m;$('go').textContent=b;$('menu').style.display='block'}
 $('go').onclick=()=>{if(G?.dogs)for(const d of G.dogs)d.was=true;audio();if(!G)return;if(state==='over'){for(const k in done)delete done[k];G.scene.restart()}for(const k in down)down[k]=false;$('menu').style.display='none';$('list').style.display='block';$('go').blur();state='play';G.list()};
@@ -520,7 +526,7 @@ class Town extends Phaser.Scene{
  calm(n,lost){n.st='routine';n.tgt=null;n.lost=0;if(lost)n.huh=1.5}
  // ---------- frame ----------
  update(t,ms){padStart();music(this.npcs?.some(n=>n.st==='fetch'&&n.map===this.M)||(!!done.march&&this.M===2));if(state!=='play'||this.leaving)return;const dt=Math.min(.05,ms/1000),now=t/1000,M=this.M,o=OX[M];this.sayT-=dt;$('say').style.opacity=this.sayT>0?1:0;
-  for(const d of this.dogs){const c=input(d.i);d.ox=d.x;d.oy=d.y;d.stun-=dt;d.barkCd-=dt;d.swim=M===2&&inPoly(POOL,d.x-o,d.y);
+  for(const d of this.dogs){const c=PLAYERS===1?(d.i===ACT?input1():this.follow(d)):input(d.i);d.ox=d.x;d.oy=d.y;d.stun-=dt;d.barkCd-=dt;d.swim=M===2&&inPoly(POOL,d.x-o,d.y);
    const sp=(c.run?340:220)*(d.item?.78:1)*(d.swim?.6:1);if(d.stun<=0){d.x=clamp(d.x+c.x*sp*dt,o+40,o+MW-40);d.y=clamp(d.y+c.y*sp*dt,110,MH-20)}d.vx=d.stun>0?0:c.x*sp;d.vy=d.stun>0?0:c.y*sp;
    if(c.x)d.face=Math.sign(c.x);d.moving=!!(c.x||c.y)&&d.stun<=0;d.still=d.moving?0:(d.still||0)+dt;d.press=c.grab&&!d.was;d.act=c.grab;d.was=c.grab;
    if(c.bark&&!d.barkWas){if(d.item){this.pop(d.x+d.face*40,d.y-50,'mmf','#3c2a21');sfx(d.i?180:230,.12,.08,'triangle',150)}else this.bark(d)}d.barkWas=c.bark;
@@ -567,11 +573,21 @@ class Town extends Phaser.Scene{
   if(bk&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+bk.x),d.y-bk.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);const back=EXIT[M-1];this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M-1,{x:back.x-170,y:back.y})})}
   const ex=EXIT[M],open=LISTS[M].tasks.filter(k=>done[k]).length>=NEED;if(ex){this.exits[M]&&this.exits[M].setVisible(open).setScale(open?1+Math.sin(now*4)*.05:1);
    if(open&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+ex.x),d.y-ex.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M+1)})}}
-  this.tether();this.wallClip();
+  this.tether();this.wallClip();if(PLAYERS===1)this.unstick(dt);else if(this.soloMark)this.soloMark.setVisible(false);
   for(const d of this.dogs)d.m.setPosition(d.x,d.y-(d.moving?Math.abs(Math.sin(now*16))*5:0)).setFlipX(d.face<0).setDepth(d.y).setAlpha(d.hidden?.55:1).setAngle(d.stun>0?Math.sin(now*40)*12:0).setTint(d.stun>0?0xffb0b0:d.swim?0xa8d8ff:0xffffff);
   const[a,b]=this.dogs,cam=this.cameras.main,sw=this.scale.width,sh=this.scale.height,fit=Math.max(sw/MW,sh/MH,Math.min(sw/(SEPX+360),sh/(SEPY+260))),z=Math.max(fit,Math.min(2.2,sw/(Math.abs(a.x-b.x)+360),sh/(Math.abs(a.y-b.y)+260)));
   cam.setZoom(cam.zoom+(z-cam.zoom)*.08);const m=cam.midPoint,ty=(a.y+b.y)/2-40;cam.centerOn(m.x+((a.x+b.x)/2-m.x)*.12,m.y+(ty-m.y)*.12);
   }
+ // 1 jugador: the other animal trots after you, and catches up if a wall gets in the way
+ follow(d){const a=this.dogs[ACT],t={x:a.x-a.face*(a.moving?58:34),y:a.y+6},dx=t.x-d.x,dy=t.y-d.y,r=Math.hypot(dx,dy),want=a.moving?70:12;d.fwant=r>want&&d.stun<=0;
+  if(!d.fwant)return{x:0,y:0,grab:false,bark:false,run:false,any:false};return{x:dx/r,y:dy/r,grab:false,bark:false,run:r>220||Math.hypot(a.vx,a.vy)>300,any:true}}
+ unstick(dt){const a=this.dogs[ACT],d=this.dogs[1-ACT],moved=Math.hypot(d.x-d.ox,d.y-d.oy);d.fst=d.fwant&&moved<40*dt?(d.fst||0)+dt:0;
+  const far=Math.max(Math.abs(a.x-d.x)/SEPX,Math.abs(a.y-d.y)/SEPY);if(d.fst>1.2||far>.95){const W=this.obsts?.[this.M]||[],o=OX[this.M],bad=(x,y)=>W.some(b=>b.wall&&x>b.x-12&&x<b.x+b.w+12&&y>b.y-6&&y<b.y+b.h+30);
+   let best=null;for(const[ox,oy]of[[-a.face*58,6],[a.face*58,6],[0,40],[0,-30],[-60,40],[60,40]]){const x=clamp(a.x+ox,o+40,o+MW-40),y=clamp(a.y+oy,110,MH-20);if(!bad(x,y)){best={x,y};break}}
+   if(best){this.fx.explode(8,d.x,d.y-20);d.x=d.ox=best.x;d.y=d.oy=best.y;this.fx.explode(8,d.x,d.y-20)}d.fst=0}
+  const m=this.soloMark=this.soloMark||this.add.text(0,0,'▼',{font:'bold 28px sans-serif',color:'#fff6dd',stroke:'#3c2a21',strokeThickness:6}).setOrigin(.5,1).setDepth(7001);
+  m.setVisible(true).setPosition(a.x,a.y-a.m.displayHeight-8-Math.abs(Math.sin(this.time.now/250))*6)}
+ swap(){if(state!=='play'||this.leaving)return;ACT=1-ACT;const d=this.dogs[ACT];d.was=true;d.barkWas=true;d.fst=0;sfx(ACT?660:440,.08,.08,'triangle',ACT?880:330);this.say(ACT?'Ahora eres Felix.':'Ahora eres Dory.',2)}
  tether(){const[a,b]=this.dogs,over=(x1,y1,x2,y2)=>Math.max(Math.abs(x1-x2)/SEPX,Math.abs(y1-y2)/SEPY);
   for(const d of this.dogs){const e=d===a?b:a,now=over(d.x,d.y,e.x,e.y),before=over(d.ox,d.oy,e.x,e.y);
    if(now>1&&now>before&&d.stun<=0){if(over(d.ox,d.y,e.x,e.y)<=Math.max(1,before))d.x=d.ox;else if(over(d.x,d.oy,e.x,e.y)<=Math.max(1,before))d.y=d.oy;else{d.x=d.ox;d.y=d.oy}}}
@@ -650,18 +666,21 @@ $('again2').onclick=()=>{$('end').hidden=true;state='over';$('go').onclick()};
 let endWas=true;
 function slots(){const l=pads();[0,1].forEach(i=>{const e=$('slot'+i),on=!!l[i];e.classList.toggle('on',on);e.querySelector('i').textContent=on?'Controller ✓':'Press any button'})}
 addEventListener('gamepadconnected',slots);addEventListener('gamepaddisconnected',slots);
+function setPlayers(n){PLAYERS=n;try{localStorage.setItem('tt-players',n)}catch(e){}document.querySelectorAll('#players button').forEach(b=>b.classList.toggle('on',+b.dataset.p===n));$('slots').classList.toggle('solo',n===1);const s0=$('slot0').childNodes[1];if(s0)s0.textContent=n===1?' Dory & Felix':' Dory'}
+document.querySelectorAll('#players button').forEach(b=>b.onclick=()=>setPlayers(+b.dataset.p));
 function setMode(m){MODE=m;try{localStorage.setItem('tt-mode',m)}catch(e){}document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('on',b.dataset.d===m))}
-document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>setMode(b.dataset.d));setMode(MODE);
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>setMode(b.dataset.d));setMode(MODE);setPlayers(PLAYERS);
 // menu navigation with a controller: up/down picks a row, left/right changes it, A confirms
-let mf=1,mb=0,prevNav={};
+let mf=2,mb=0,prevNav={},yWas=false;
 function menuNav(){const l=pads(),any=n=>l.some(p=>p.buttons[n]?.pressed),ax=l.reduce((a,p)=>Math.abs(p.axes[0])>.6?p.axes[0]:a,0),ay=l.reduce((a,p)=>Math.abs(p.axes[1])>.6?p.axes[1]:a,0);
  const cur={u:any(12)||ay<0,d:any(13)||ay>0,l:any(14)||ax<0,r:any(15)||ax>0,a:any(0)},was=prevNav,e=k=>cur[k]&&!was[k];prevNav=cur;
  const btns=[$('go'),$('again')].filter(b=>!b.hidden);if(mb>=btns.length)mb=0;
- if(state!=='play'&&l.length){if(e('u'))mf=0;if(e('d'))mf=1;
-  if(mf===0&&(e('l')||e('r')))setMode(MODE==='easy'?'normal':'easy');
-  if(mf===1&&(e('l')||e('r'))&&btns.length>1)mb=1-mb;
-  if(e('a')){if(mf===0)mf=1;else{const b=btns[mb];mf=1;mb=0;b.click()}}}
- const show=state!=='play'&&l.length>0;document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('focus',show&&mf===0&&b.dataset.d===MODE));btns.forEach((b,i)=>b.classList.toggle('focus',show&&mf===1&&i===mb))}
+ if(state!=='play'&&l.length){if(e('u'))mf=Math.max(0,mf-1);if(e('d'))mf=Math.min(2,mf+1);
+  if(mf===0&&(e('l')||e('r')))setPlayers(PLAYERS===1?2:1);
+  if(mf===1&&(e('l')||e('r')))setMode(MODE==='easy'?'normal':'easy');
+  if(mf===2&&(e('l')||e('r'))&&btns.length>1)mb=1-mb;
+  if(e('a')){if(mf<2)mf=2;else{const b=btns[mb];mf=2;mb=0;b.click()}}}
+ const show=state!=='play'&&l.length>0;document.querySelectorAll('#players button').forEach(b=>b.classList.toggle('focus',show&&mf===0&&+b.dataset.p===PLAYERS));document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('focus',show&&mf===1&&b.dataset.d===MODE));btns.forEach((b,i)=>b.classList.toggle('focus',show&&mf===2&&i===mb))}
 // secret level select: press both sticks in (L3+R3), or the ` key
 let lvSel=0,lvWas=false,lvPrev={};
 function drawLevels(){$('lvlist').innerHTML=LISTS.map((L,i)=>`<button data-i="${i}" class="${i===lvSel?'focus':''}">${i+1}. ${L.name}${L.tasks.filter(k=>done[k]).length>=NEED?' ✓':''}</button>`).join('');document.querySelectorAll('#lvlist button').forEach(b=>b.onclick=()=>goLevel(+b.dataset.i))}
@@ -673,6 +692,6 @@ addEventListener('keydown',e=>{if(e.code==='Backquote'){state==='secret'?closeLe
 function padStart(){const l0=pads(),both=l0.some(p=>p.buttons[10]?.pressed&&p.buttons[11]?.pressed);if(both&&!lvWas){state==='secret'?closeLevels():openLevels()}lvWas=both;
  if(state==='secret'){const any=n=>l0.some(p=>p.buttons[n]?.pressed),ay=l0.reduce((a,p)=>Math.abs(p.axes[1])>.6?p.axes[1]:a,0),cur={u:any(12)||ay<0,d:any(13)||ay>0,a:any(0),b:any(1)},was=lvPrev,e=k=>cur[k]&&!was[k];lvPrev=cur;
   if(e('u')){lvSel=(lvSel+LISTS.length-1)%LISTS.length;drawLevels()}if(e('d')){lvSel=(lvSel+1)%LISTS.length;drawLevels()}if(e('a'))goLevel(lvSel);if(e('b'))closeLevels();return}lvPrev={u:1,d:1,a:1,b:1};
- if(state==='end'){const pr=pads().some(p=>p.buttons[0]?.pressed||p.buttons[9]?.pressed);if(pr&&!endWas)$('again2').click();endWas=pr;return}endWas=true;menuNav();slots();if(state==='pause'&&pads().some(p=>p.buttons[8]?.pressed))restart();const l=pads(),s=l.some(p=>p.buttons[9]?.pressed);if(s&&!wasStart){if(state==='play')menu('Paused','The town catches its breath.','Resume');else $('go').onclick()}wasStart=s}
+ if(state==='end'){const pr=pads().some(p=>p.buttons[0]?.pressed||p.buttons[9]?.pressed);if(pr&&!endWas)$('again2').click();endWas=pr;return}endWas=true;menuNav();slots();if(state==='pause'&&pads().some(p=>p.buttons[8]?.pressed))restart();const l=pads(),s=l.some(p=>p.buttons[9]?.pressed),yb=l.some(p=>p.buttons[3]?.pressed);if(yb&&!yWas&&state==='play'&&PLAYERS===1&&G)G.swap();yWas=yb;if(s&&!wasStart){if(state==='play')menu('Paused','The town catches its breath.','Resume');else $('go').onclick()}wasStart=s}
 if(window.Phaser)new Phaser.Game({type:Phaser.AUTO,parent:'game',scale:{mode:Phaser.Scale.RESIZE,width:'100%',height:'100%'},scene:Town,audio:{noAudio:true},banner:false});
 else $('msg').textContent='The game engine did not load. Reload to try again.';
