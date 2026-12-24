@@ -26,7 +26,10 @@ function input1(){const a=input(0),b=input(1);const p=pads();let r={x:a.x||b.x,y
  for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1)||bt(2);r.run=r.run||bt(7)||bt(5)}
  const m=Math.hypot(r.x,r.y);if(m>1){r.x/=m;r.y/=m}r.any=!!(r.x||r.y||r.grab||r.bark);return r}
 const done={},down={};try{Object.assign(done,JSON.parse(localStorage.getItem('tt-done')||'{}'))}catch(e){}
-const saveDone=()=>{try{localStorage.setItem('tt-done',JSON.stringify(done))}catch(e){}};let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
+const saveDone=()=>{try{localStorage.setItem('tt-done',JSON.stringify(done))}catch(e){}};
+// if anything ever goes wrong, say so on screen (and how to recover) instead of silently freezing
+addEventListener('error',e=>{const m=(e.message||'error')+' @'+(e.lineno||'?');try{localStorage.setItem('tt-lasterr',m)}catch(x){}const d=$('oops')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'oops'}));d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;background:#fff6dd;border:3px solid #d8433b;border-radius:12px;padding:8px 14px;font:14px Georgia;color:#3c2a21;max-width:80%';d.textContent='Oops, the game hit an error: '+m+'. Press R to restart (your progress is saved).'});
+addEventListener('keydown',e=>{if(e.code==='KeyR'&&$('oops')){location.reload()}});let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
@@ -47,10 +50,11 @@ $('go').onclick=()=>{if(G?.dogs)for(const d of G.dogs)d.was=true;audio();if(!G)r
 $('again').onclick=restart;
 // the opening cutscene (Muse's first cut): plays before a new game; Skip button, any key, a click or A/Start skips it
 let introEnd=null,introWas=true;
-function playIntro(cb){const box=$('intro'),v=$('introVid');let over=false;const prev=state;
+function playIntro(cb){playVideo('travesuras-intro.mp4',cb)}
+function playVideo(src,cb){const box=$('intro'),v=$('introVid');let over=false;const prev=state;
  const end=()=>{if(over)return;over=true;introEnd=null;try{v.pause()}catch(e){}box.hidden=true;removeEventListener('keydown',key,true);state=prev;cb()},key=e=>{e.preventDefault();e.stopPropagation();end()};
  introEnd=end;introWas=true;state='intro';box.hidden=false;v.muted=muted;v.onended=end;v.onerror=end;box.onclick=end;$('skipIntro').onclick=e=>{e.stopPropagation();end()};addEventListener('keydown',key,true);
- if(!v.src)v.src='travesuras-intro.mp4';try{v.currentTime=0}catch(e){}const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+ if(!v.src.endsWith(src))v.src=src;try{v.currentTime=0}catch(e){}const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
 {const start=$('go').onclick;$('go').onclick=()=>{if(state==='menu'||state==='over'){audio();$('menu').style.display='none';playIntro(start)}else start()}}
 addEventListener('keydown',e=>{if(e.code==='KeyR'&&state==='pause')restart()});
 
@@ -778,15 +782,11 @@ class Town extends Phaser.Scene{
   for(const n of[...this.band,this.beto,this.host,...this.mimis]){if(n.dine||dist(n,d)>R)continue;const s=free();if(!s)break;s.taken=true;n.dine={x:s.x,y:s.y};n.routine=(n,dt)=>{if(!n.seated&&this.walkTo(n,n.dine,140,dt))n.arrived=true};this.family.push(n);bubble(n.x,n.y-(n.human?120:80))}
   this.list()}
  // the ending: everybody eats, then remembers the wedding and rushes out; Dory and Felix follow
- finale(){const o=OX[2];this.fin=true;this.exitPt={x:40+o,y:1150};
+ finale(){this.fin=true;this.exitPt={x:40+OX[2],y:1150};
   const all=this.familyAll(),say=(t,dl,x,y,c)=>this.time.delayedCall(dl,()=>this.pop(x,y,t,c||'#3c2a21'));
-  all.forEach((n,i)=>say(['¡Qué rico!','¡Mmm!','¡Está buenísimo!','¡Provecho!'][i%4],400+i*350,n.x,n.y-130,'#3fbf74'));say('¡Buen provecho!',300,this.cookS.x,this.cookS.y-140);
-  this.time.delayedCall(4200,()=>{this.say('¡Ya casi son las dos! ¡Nos tenemos que ir a la boda!',6);this.pop(this.host.x,this.host.y-150,'¡Ya casi son las dos!','#d8433b');sfx(700,.3,.1,'square',900);
-   this.cameras.main.shake(200,.004)});
-  this.time.delayedCall(6000,()=>{for(const n of all){n.seated=false;if(n===this.vicky){n.mode='leave';continue}if(n===this.tio.walker){const e=this.tio.eat;if(e){this.fx.explode(12,e.x,e.y-50);this.tweens.add({targets:e,alpha:0,duration:400})}continue}n.dine=null;n.st='routine';n.routine=(n,dt)=>this.walkTo(n,this.exitPt,260,dt)}
-   const ck=this.cookS;ck.phase='leave';this.tweens.add({targets:ck,x:this.exitPt.x,y:this.exitPt.y,duration:3200,onUpdate:()=>this.cookM.setPosition(ck.x,ck.y).setFlipX(true).setDepth(ck.y)})});
-  this.time.delayedCall(7000,()=>{for(const d of this.dogs)this.pop(d.x,d.y-90,'¡je, je!','#a4481f');this.finWalk=true});
-  this.time.delayedCall(9800,()=>{this.cameras.main.fadeOut(1500);this.time.delayedCall(1600,()=>showEnd())})}
+  all.forEach((n,i)=>say(['¡Qué rico!','¡Mmm!','¡Está buenísimo!','¡Provecho!'][i%4],300+i*300,n.x,n.y-130,'#3fbf74'));say('¡Buen provecho!',200,this.cookS.x,this.cookS.y-140);
+  // then Muse's ending video (everyone remembers the wedding and rushes off), and the credits
+  this.time.delayedCall(3600,()=>{this.cameras.main.fadeOut(900);this.time.delayedCall(950,()=>playVideo('travesuras-ending.mp4',()=>showEnd()))})}
 }
 
 // the ending
