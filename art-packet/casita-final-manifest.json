@@ -1,0 +1,50 @@
+{
+  "pool": {
+    "source": "pool_hammock_0"
+  },
+  "beach_ball": {
+    "source": "pool_hammock_1"
+  },
+  "pool_float": {
+    "source": "pool_hammock_2"
+  },
+  "npc_balancing": {
+    "source": "pool_hammock_3"
+  },
+  "npc_startled_falling": {
+    "source": "pool_hammock_4"
+  },
+  "npc_swimming": {
+    "source": "pool_hammock_7"
+  },
+  "hammock_tio_sleeping": {
+    "source": "pool_hammock_8"
+  },
+  "tio_tumbling": {
+    "source": "pool_hammock_10"
+  },
+  "hammock_swinging": {
+    "source": "pool_hammock_11"
+  },
+  "grill": {
+    "source": "bbq_bell_0"
+  },
+  "cook": {
+    "source": "bbq_bell_1"
+  },
+  "dinner_bell": {
+    "source": "bbq_bell_2"
+  },
+  "dining_table": {
+    "source": "bbq_bell_5"
+  },
+  "chair": {
+    "source": "bbq_bell_6"
+  },
+  "npc_eating": {
+    "source": "bbq_bell_7"
+  },
+  "thought_bubble_taco": {
+    "source": "bbq_bell_8"
+  }
+}
