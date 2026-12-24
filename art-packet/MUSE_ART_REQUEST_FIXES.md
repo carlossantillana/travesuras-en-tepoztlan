@@ -174,3 +174,14 @@ The likeness set is in the game (Susana: all six; Don Francisco: front/back/left
 | `don_wave` | His waving hand was cut off (it ended up at the edge of `don_basket`) |
 
 When they arrive: the paletero runs when he chases you and offers the paleta when selling; Don Francisco waves when he shoos you out of the bakery.
+
+### Pool poses: two pairs were sliced wrong too
+
+From `primo-assets.js`, these are in the game: `primo_fall_1/2` (alternating fast during the fall: flailing), `primo_swim` and `primo_climb`; `primo_fall_2` also stands in for the balancing window. Broken slices:
+
+| Key | What's wrong |
+|---|---|
+| `primo_balance_1`, `primo_balance_2` | Only his feet and a stray hand; the rest of the figure is in the neighbouring slice |
+| `primo_walk_1`, `primo_walk_2` | Cut off at the thighs, and each contains part of another drawing (two figures side by side) |
+
+Until these come back the young man walks with `family_3` (the jacket pose). **Please export every pose as its own image file** (one figure per PNG, whole, with padding) rather than slicing a sheet. That's what keeps cutting characters in half.
