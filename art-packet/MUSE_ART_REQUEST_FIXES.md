@@ -77,5 +77,8 @@ The final-level sprites are in the game (thank you!). Two small things:
 
 | Key | Fix |
 |---|---|
-| `dining_table` | The shadow under the table is a light, nearly white patch, so it shows as a white rectangle on the terracotta patio. Please make it a soft dark translucent shadow (like the other furniture), or leave it out. |
+| `dining_table` | **The background wasn't fully removed**: there's an opaque white area under and around the table (18k fully opaque white pixels between the legs and below the cloth), and the tablecloth edges look cut. Carlos: "there are cut off images and white space at the bottom". Please re-cut it with a fully transparent background, the whole tablecloth inside the image with padding, and at most a soft dark translucent shadow. A slightly longer table (room for 4 chairs on each long side and 1 at each end) would be ideal. |
+| `chair` | Same problem: an opaque white patch under the chair. Re-cut with a transparent background. |
+| `chair_back`, `chair_left`, `chair_right` (new) | So the chairs can go **all the way around the table**: `chair_back` = a chair seen from behind (for the near side of the table), `chair_left` / `chair_right` = chairs seen from the side for each end. Same wood and size as `chair`. |
+| `npc_eating_back` (optional) | A generic family member seen from behind, seated and eating, for the near side of the table. Otherwise Claude seats everyone on the far side. |
 | (labels) | In `casita-final-assets.js` two keys are swapped: `hammock_swinging` is the tío falling out with the hammock, and `tio_tumbling` is the loose rope. The game uses them as they are, so no need to resend. Just keep the names if you redo them. |
