@@ -53,7 +53,7 @@ let introEnd=null,introWas=true;
 function playIntro(cb){playVideo('travesuras-intro.mp4',cb)}
 function playVideo(src,cb){const box=$('intro'),v=$('introVid');let over=false;const prev=state;
  const end=()=>{if(over)return;over=true;introEnd=null;try{v.pause()}catch(e){}box.hidden=true;removeEventListener('keydown',key,true);state=prev;cb()},key=e=>{e.preventDefault();e.stopPropagation();end()};
- introEnd=end;introWas=true;state='intro';box.hidden=false;v.muted=muted;v.onended=end;v.onerror=end;box.onclick=end;$('skipIntro').onclick=e=>{e.stopPropagation();end()};addEventListener('keydown',key,true);
+ introEnd=end;introWas=true;state='intro';{let last=-1,stuck=0,t0=performance.now();const wd=setInterval(()=>{if(over){clearInterval(wd);return}const ct=v.currentTime||0;stuck=Math.abs(ct-last)<.01?stuck+1:0;last=ct;const lim=((isFinite(v.duration)&&v.duration)||40)*1000+4000;if(stuck>=4||performance.now()-t0>lim){clearInterval(wd);end()}},1000)}box.hidden=false;v.muted=muted;v.onended=end;v.onerror=end;box.onclick=end;$('skipIntro').onclick=e=>{e.stopPropagation();end()};addEventListener('keydown',key,true);
  if(!v.src.endsWith(src))v.src=src;try{v.currentTime=0}catch(e){}const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(end)})}
 {const start=$('go').onclick;$('go').onclick=()=>{if(state==='menu'||state==='over'){audio();$('menu').style.display='none';playIntro(start)}else start()}}
 addEventListener('keydown',e=>{if(e.code==='KeyR'&&state==='pause')restart()});
