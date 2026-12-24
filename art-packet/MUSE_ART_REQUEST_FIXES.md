@@ -144,3 +144,18 @@ The hammock is the existing **`hamaca`** (wooden stand, turquoise/cream fabric, 
 Asleep: `tio_sleep_1/2` alternating every ~1 s over the fabric, gentle sway, "z z z" floating up. Pulling the rope: the fabric swings harder (or switches to the swing frames), the tío switches to `tio_rocking`. At full stretch: `tio_tumble` arcs onto the grass, then `tio_grass`, then `tio_sitting_up`, with "¿¡Qué pasó!?". Called by the bell: `tio_walk_1/2` to the table, then `tio_seated`.
 
 The same would help for the other family members if Mirella wants real motion instead of the code's bob, tilt and crop: a two-frame walk for each, plus for `family_3` balancing (arms windmilling), falling, and swimming (shoulders up, no water drawn).
+
+### C. The young man at the pool (family_3), so the splash reads
+
+Carlos: "the person around the pool is just holding a jacket in their arms, they don't look like they are off balance." `family_3` is a standing pose holding a jacket and shoes; the game can only tilt it. Same man (glasses, short black hair, green T-shirt, jeans, white sneakers), same flat style, transparent with padding, about 380×1060 at 2× unless noted:
+
+| Key | What |
+|---|---|
+| `primo_walk_1`, `primo_walk_2` | Strolling along the pool edge, relaxed, hands free (jacket and shoes tucked under one arm is fine), side view facing right |
+| `primo_balance_1`, `primo_balance_2` | **Clearly off balance at the edge**: arms windmilling, leaning back over the water, one foot slipping off the edge, eyes wide, sweat drops. Two frames with the arms in different positions so the game can alternate them fast |
+| `primo_fall` | Falling backwards into the pool: arms up, sneakers in the air, jacket flying |
+| `primo_swim` | In the water from the shoulders up, hair wet and flat, glasses crooked, spitting water. **No water drawn** (the game shows the pool's own water and ripples around him) | 
+| `primo_climb` | Climbing out, dripping, grumpy |
+| `primo_seated` | Seated at the table, front view (the table hides his legs), still a bit wet |
+
+How the game will use them: `primo_walk` while he strolls; `primo_balance_1/2` alternating during the ~2 s window when a bark works (with the yellow ring and "!"); a bark then plays `primo_fall` into the pool, `primo_swim` with ripples to the edge, `primo_climb`, then back to walking.
