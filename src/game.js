@@ -717,24 +717,26 @@ class Town extends Phaser.Scene{
   const H=this.ham;
   if(H.mode==='nap'){
    // the loose rope: grab it in your mouth (Action), walk away to pull, come back to let it go slack; Action again lets go
-   const anc={x:H.mid.x-99+Math.sin(H.z)*(H.amp||0)*1.3,y:H.y-105},L0=110,LMAX=320,mouth=d=>({x:d.x+(d.face||1)*(d.i?30:42),y:d.y-(d.i?34:30)});
+   const anc={x:H.mid.x-99+Math.sin(H.z)*(H.amp||0)*1.3,y:H.y-105},L0=100,LMAX=300,mouth=d=>({x:d.x+(d.face||1)*(d.i?30:42),y:d.y-(d.i?34:30)});
    for(const d of this.dogs){if(!d.press)continue;
     if(d.rope){d.press=false;d.rope=false;sfx(220,.08,.06,'sine');continue}
     if(!d.item&&(dist(d,this.ropeSpot)<80||dist(d,anc)<90)){d.press=false;d.rope=true;d.rPrev=dist(d,anc);sfx(330,.08,.1,'sine');this.pop(d.x,d.y-80,'¡grrr!','#a4481f')}}
-   let pull=0;
+   // how far the rope is stretched: the hammock swings higher the further you pull, and at full stretch the tío falls out
+   let ten=0;
    for(const d of this.dogs){if(!d.rope)continue;let r=dist(d,anc);
-    if(r>LMAX){const k=LMAX/r;d.x=anc.x+(d.x-anc.x)*k;d.y=anc.y+(d.y-anc.y)*k;r=LMAX}
-    const vr=(r-(d.rPrev??r))/Math.max(dt,.001);d.rPrev=r;if(r>L0&&vr>0)pull+=Math.min(vr,340)*.021*dt*(PLAYERS===1?1.25:1)}
-   H.amp=Math.max(0,Math.min(14,(H.amp||0)+pull-dt*(pull>0?.15:.65)));H.z+=dt*2.3;
+    if(r>LMAX){const k=LMAX/r;d.x=anc.x+(d.x-anc.x)*k;d.y=anc.y+(d.y-anc.y)*k;r=LMAX}d.ten=Math.max(0,Math.min(1,(r-L0)/(LMAX-L0)));ten=Math.max(ten,d.ten)}
+   H.amp=(H.amp||0)+(ten*11-(H.amp||0))*Math.min(1,dt*3);H.z+=dt*(2.3+ten*1.5);
    const a=Math.sin(H.z)*H.amp;H.pivX??=H.mid.x;H.mid.setAngle(a);H.mid.x=H.pivX+Math.sin(H.z)*H.amp*1.3;
-   // draw the ropes: taut lines from the hammock to each mouth; the coil stays on the grass while nobody holds it
+   if(ten>.45&&!H.p1){H.p1=1;this.pop(H.x-60,H.y-160,'¡jala!','#a4481f')}if(ten>.8&&!H.p2){H.p2=1;this.pop(H.x-60,H.y-160,'¡más!','#d8433b')}if(ten<.3){H.p1=H.p2=0}
+   H.full=ten>=.98?(H.full||0)+dt:0;
+   // draw the ropes: taut lines from the hammock to each mouth, redder and thicker as they stretch
    const g=this.ropeG=this.ropeG||this.add.graphics().setDepth(5400);g.clear();let held=false;
-   for(const d of this.dogs){if(!d.rope)continue;held=true;const m=mouth(d),r=dist(d,anc),taut=r>L0;g.lineStyle(5,0x8a6a3a,1);
-    if(taut)g.lineBetween(anc.x,anc.y,m.x,m.y);else{const c=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(anc.x,anc.y),new Phaser.Math.Vector2((anc.x+m.x)/2,Math.max(anc.y,m.y)+(L0-r)*.6+20),new Phaser.Math.Vector2(m.x,m.y));c.draw(g,16)}
-    g.lineStyle(2,0xd8b878,1);g.lineBetween(anc.x,anc.y-1,m.x,m.y-1)}
+   for(const d of this.dogs){if(!d.rope)continue;held=true;const m=mouth(d),r=dist(d,anc),t=d.ten||0,col=Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(0x8a6a3a),Phaser.Display.Color.ValueToColor(0xd8433b),100,Math.round(t*100));g.lineStyle(4+t*3,Phaser.Display.Color.GetColor(col.r,col.g,col.b),1);
+    if(r>L0)g.lineBetween(anc.x,anc.y,m.x,m.y);else{const c=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(anc.x,anc.y),new Phaser.Math.Vector2((anc.x+m.x)/2,Math.max(anc.y,m.y)+(L0-r)*.6+20),new Phaser.Math.Vector2(m.x,m.y));c.draw(g,16)}
+    if(t>.85){g.fillStyle(0xffd34d,.9);g.fillCircle(m.x,m.y,5+Math.sin(this.time.now/60)*2)}}
    this.rope.setVisible(!held);
-   if(H.amp>5&&Math.random()<dt*.7)this.pop(H.x-20,H.y-150,['zzz… ¿eh?','mmh…','¿qué…?','¡uy!'][Math.floor(Math.random()*4)],'#3c2a21');else if(H.amp<1&&Math.random()<dt*.5)this.pop(H.x-20,H.y-140,'zzz','#3c2a21');
-   if(H.amp>=12&&!done.rock&&Math.abs(Math.sin(H.z))>.85){H.mode='fallen';for(const d of this.dogs)d.rope=false;g.clear();this.rope.setVisible(true).setPosition(this.ropeSpot.x,this.ropeSpot.y+5);
+   if(H.amp>4&&Math.random()<dt*.6)this.pop(H.x-20,H.y-150,['zzz… ¿eh?','mmh…','¿qué…?','¡uy!'][Math.floor(Math.random()*4)],'#3c2a21');else if(H.amp<1&&Math.random()<dt*.5)this.pop(H.x-20,H.y-140,'zzz','#3c2a21');
+   if(H.full>.3&&!done.rock){H.mode='fallen';for(const d of this.dogs)d.rope=false;g.clear();this.rope.setVisible(true).setPosition(this.ropeSpot.x,this.ropeSpot.y+5);
     H.mid.setVisible(false);const f=this.tio.fallen=this.add.image(H.mid.x+Math.sign(Math.sin(H.z))*40,H.y-110,'cf_hammock_swinging').setOrigin(.5,.9).setScale(1.05).setDepth(H.y+30).setAngle(Math.sign(Math.sin(H.z))*-20);
     this.tweens.add({targets:f,y:H.y+40,x:f.x+Math.sign(Math.sin(H.z))*50,angle:12,duration:650,ease:'Bounce.easeOut',onComplete:()=>{this.cameras.main.shake(140,.006);this.pop(f.x,f.y-150,'¿¡Qué pasó!?','#3c2a21');f.setDepth(f.y)}});sfx(180,.4,.14,'sawtooth',70);this.tick('rock')}}
   else if(H.mode==='fallen'&&this.tio.fallen&&!this.tio.walker&&Math.random()<dt*.35)this.pop(this.tio.fallen.x,this.tio.fallen.y-150,'¿…dónde estoy?','#3c2a21');
