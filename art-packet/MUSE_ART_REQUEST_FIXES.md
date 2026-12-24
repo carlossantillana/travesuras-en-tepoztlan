@@ -68,3 +68,14 @@ Carlos: **Syd is female and should wear a rust / orange dress.** In the game she
 | `syd_wet` (optional) | The same pose, startled and dripping after the hose hits the grill | 56×96 | 112×192 |
 
 Claude will swap `beto` for `syd` in La Casita once it's in the repo.
+
+---
+
+## 5. Round 4 (Dec 24): final-level touch-ups
+
+The final-level sprites are in the game (thank you!). Two small things:
+
+| Key | Fix |
+|---|---|
+| `dining_table` | The shadow under the table is a light, nearly white patch, so it shows as a white rectangle on the terracotta patio. Please make it a soft dark translucent shadow (like the other furniture), or leave it out. |
+| (labels) | In `casita-final-assets.js` two keys are swapped: `hammock_swinging` is the tío falling out with the hammock, and `tio_tumbling` is the loose rope. The game uses them as they are, so no need to resend. Just keep the names if you redo them. |

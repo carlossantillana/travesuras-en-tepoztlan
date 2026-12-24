@@ -18,6 +18,10 @@ button{font:700 20px inherit;padding:12px 34px;border:0;border-radius:99px;backg
 .slot{width:118px;padding:6px 8px;border-radius:10px;border:3px dashed #3c2a2188;background:#fff6dd66;color:#3c2a2188;font-size:13px;text-align:center;transition:.2s}
 .slot b{display:block;font-size:20px}.slot i{display:block;font-size:11px}
 #slots.solo #slot1{display:none}
+#intro{position:fixed;inset:0;background:#000;z-index:60;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#intro[hidden]{display:none}
+#intro video{width:100%;height:100%;object-fit:contain}
+#skipIntro{position:absolute;right:24px;bottom:24px;font-size:18px;padding:10px 22px;border-radius:24px;border:3px solid #fff6dd;background:#a4481fdd;color:#fff6dd;cursor:pointer}
 #slot0.on{border:3px solid #d8433b;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #d8433b}#slot1.on{border:3px solid #4a8fd0;background:#fff6dd;color:#3c2a21;box-shadow:0 0 14px #4a8fd0}
 .tip{font-size:13px;opacity:.75}
 #diff,#players{margin:10px auto}#diff button,#players button{font-size:16px;padding:8px 22px;margin:0 4px;background:#fff6dd;color:#3c2a21;border:3px solid #a4481f}#diff button.on,#players button.on{background:#a4481f;color:#fff6dd}#diff small,#players small{display:block;font-size:12px;margin-top:6px;opacity:.75}
