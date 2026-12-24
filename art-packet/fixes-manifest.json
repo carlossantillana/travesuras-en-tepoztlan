@@ -1,0 +1,134 @@
+{
+  "side_left": {
+    "file": "side_left.png",
+    "width": 440,
+    "height": 800,
+    "game_width": 220,
+    "game_height": 400,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "side_left_alt": {
+    "file": "side_left_alt.png",
+    "width": 440,
+    "height": 800,
+    "game_width": 220,
+    "game_height": 400,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "side_right": {
+    "file": "side_right.png",
+    "width": 440,
+    "height": 800,
+    "game_width": 220,
+    "game_height": 400,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "side_right_alt": {
+    "file": "side_right_alt.png",
+    "width": 440,
+    "height": 800,
+    "game_width": 220,
+    "game_height": 400,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "corner_left": {
+    "file": "corner_left.png",
+    "width": 520,
+    "height": 960,
+    "game_width": 260,
+    "game_height": 480,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "corner_right": {
+    "file": "corner_right.png",
+    "width": 520,
+    "height": 960,
+    "game_width": 260,
+    "game_height": 480,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "side_end_left": {
+    "file": "side_end_left.png",
+    "width": 440,
+    "height": 400,
+    "game_width": 220,
+    "game_height": 200,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "side_end_right": {
+    "file": "side_end_right.png",
+    "width": 440,
+    "height": 400,
+    "game_width": 220,
+    "game_height": 200,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "front_wall": {
+    "file": "front_wall.png",
+    "width": 800,
+    "height": 280,
+    "game_width": 400,
+    "game_height": 140,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "openq": {
+    "file": "openq.png",
+    "width": 128,
+    "height": 80,
+    "game_width": 64,
+    "game_height": 40,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "quesadilla": {
+    "file": "quesadilla.png",
+    "width": 92,
+    "height": 60,
+    "game_width": 46,
+    "game_height": 30,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "quesadilla_sock": {
+    "file": "quesadilla_sock.png",
+    "width": 92,
+    "height": 60,
+    "game_width": 46,
+    "game_height": 30,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  }
+}
