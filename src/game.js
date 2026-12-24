@@ -254,7 +254,7 @@ class Town extends Phaser.Scene{
   this.obsts={};this.obst=this.obsts[0]=[];for(const[x,y]of[[430,580],[700,720],[1280,720],[690,1060],[1290,1060]]){this.deco('banca',M,x,y);this.obst.push({x:x-80+OX[0],y:y-34,w:160,h:30,wall:true})}
   for(const[x,y]of[[880,420],[1120,420]]){this.deco('frutas',M,x,y).setScale(SC*1.4);this.obst.push({x:x-95+OX[0],y:y-60,w:190,h:58})}
   // the frame: arcade along the top, buildings down the sides (street gap on the right for the exit), eaves along the bottom, and the fountain
-  for(const b of[{x:0,y:290,w:2000,h:70},{x:0,y:290,w:196,h:1110},{x:1804,y:290,w:196,h:300},{x:1804,y:760,w:196,h:640},{x:0,y:1230,w:2000,h:170},{x:830,y:852,w:320,h:30}])this.obst.push({x:b.x+OX[0],y:b.y,w:b.w,h:b.h,wall:true});
+  for(const b of[{x:0,y:290,w:2000,h:70},{x:0,y:290,w:196,h:1110},{x:1804,y:290,w:196,h:300},{x:1804,y:760,w:196,h:640},{x:0,y:1230,w:2000,h:170},{x:880,y:756,w:220,h:19},{x:834,y:775,w:311,h:85},{x:880,y:860,w:220,h:25}])this.obst.push({x:b.x+OX[0],y:b.y,w:b.w,h:b.h,wall:true});
   this.deco('pesa',M,800,602);
   // El globero
   this.deco('globocart',M,860,580);
@@ -385,7 +385,7 @@ class Town extends Phaser.Scene{
   // the edges: hedges down the sides (gap on the left to La Plaza de Comida), garden wall along the bottom
   for(const y of[420,740])img('side_garden_left',0,y,0,0,5000);for(const y of[420,740,1060])img('side_garden_right',1840,y,0,0,5000);
   for(let i=0;i<7;i++){const p=img('garden_wall',i*320,1400,0,1,9000);if(i===6)p.setCrop(0,0,80/S,160)}
-  this.obsts[2]=[{x:0,y:330,w:2000,h:60},{x:0,y:400,w:150,h:660},{x:1850,y:400,w:150,h:1000},{x:0,y:1230,w:2000,h:170},{x:250,y:1062,w:160,h:28}].map(b=>({x:b.x+o,y:b.y,w:b.w,h:b.h,wall:true}));
+  this.obsts[2]=[{x:0,y:330,w:2000,h:60},{x:0,y:400,w:150,h:660},{x:1850,y:400,w:150,h:1000},{x:0,y:1230,w:2000,h:170},{x:256,y:1026,w:148,h:44}].map(b=>({x:b.x+o,y:b.y,w:b.w,h:b.h,wall:true}));
   // around the pool and the house
   img('courtyard_fountain',330,1095,.5,.9,1095,S*1.1);
   this.deco('grill',M,300,600);this.deco('umbrella',M,330,775);this.deco('lounger',M,440,800);img('towel',525,880,.5,.9,880);this.deco('spigot',M,440,432);this.deco('car',M,1650,560);
