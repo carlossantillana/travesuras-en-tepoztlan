@@ -440,7 +440,7 @@ class Town extends Phaser.Scene{
   const TX=1620,TY=1170;img('cf_dining_table',TX,TY,.5,1,TY,.85);this.obsts[2].push({x:TX-132+o,y:TY-56,w:264,h:46,wall:true,furn:true});
   this.seats=[1500,1548,1596,1644,1692,1740].map(x=>({x:x+o,y:1040}));this.seats.push({x:1800+o,y:1135,end:true});
   this.seats.forEach(s=>this.add.image(s.x+(s.end?6:0),s.y+12,'cf_chair').setOrigin(.5,.9).setScale(s.end?.55:.45).setFlipX(!!s.end).setDepth(s.y-8));
-  this.girl=Object.assign(fam('fam_0',1420,965,.386),{name:'La prima'});this.woman=Object.assign(fam('fam_4',1805,945,.40),{name:'La mamá'});
+  this.girl=Object.assign(fam('fam_0',455,1012,.386),{name:'La prima'});this.woman=Object.assign(fam('fam_4',1420,640,.40),{name:'La mamá'});
   // the young man walks the pool edge and stops to balance now and then
   const DECK=[[875,630],[725,652],[619,686],[561,731],[536,776],[564,840],[630,890],[745,937],[910,969],[1068,964],[1177,938],[1264,892],[1310,833],[1296,793],[1249,758],[1119,715],[1061,680]],WATER={2:[719,698],3:[663,733],4:[638,769],7:[818,885],8:[930,896],11:[1174,857],12:[1212,813],13:[1196,781]};
   this.vicky={name:'El primo',x:DECK[4][0]+o,y:DECK[4][1],i:4,dir:1,mode:'walk',t:0,bal:[3,8,12],sc:.42,deck:DECK.map(([x,y])=>({x:x+o,y})),water:Object.fromEntries(Object.entries(WATER).map(([k,[x,y]])=>[k,{x:x+o,y}])),ladder:{water:{x:820+o,y:679},deck:{x:725+o,y:652},i:1},
