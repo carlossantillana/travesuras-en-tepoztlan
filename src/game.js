@@ -458,7 +458,7 @@ class Town extends Phaser.Scene{
   t.refresh();this.add.image(o+x0,y0,'pool2').setOrigin(0).setScale(1/K).setDepth(-.8)}
  // ---------- setup ----------
  preload(){const all=Object.assign({},ART_TEXTURES,typeof EXTRA_TEXTURES!=='undefined'?EXTRA_TEXTURES:{},PLAZA_TEXTURES);for(const[k,u]of Object.entries(all))this.load.image(k,u);}
- hiRes(){const gl=this.renderer.type===Phaser.WEBGL;for(const k in PLAZA_TEXTURES){if(k.startsWith('tile_')||!this.textures.exists(k))continue;const t=this.textures.get(k),s=t.source[0];
+ hiRes(){if(this.hiResDone)return;this.hiResDone=true;const gl=this.renderer.type===Phaser.WEBGL;for(const k in PLAZA_TEXTURES){if(k.startsWith('tile_')||!this.textures.exists(k))continue;const t=this.textures.get(k),s=t.source[0];
   if(gl){s.width/=2;s.height/=2;t.get().setSize(s.width,s.height,0,0)}else{const im=s.image,cv=document.createElement('canvas');cv.width=im.width/2;cv.height=im.height/2;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);this.textures.remove(k);this.textures.addCanvas(k,cv)}}}
  create(){G=this;this.hiRes();this.makeArt();
   this.npcs=[];this.props=[];this.bushes=[];this.stashes=[];this.sayT=0;this.M=0;this.leaving=false;this.fin=false;this.finWalk=false;this.bell=null;this.bellT=0;this.cine=false;this.camTo=null;
