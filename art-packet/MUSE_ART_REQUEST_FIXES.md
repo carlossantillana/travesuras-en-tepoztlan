@@ -172,6 +172,7 @@ The likeness set is in the game (Susana: all six; Don Francisco: front/back/left
 | `paletero_offer` | The figure is cut in half (the arm holding the paleta ended up in `paletero_right`) |
 | `paletero_run` | Cut in half (the left part is missing) |
 | `don_wave` | His waving hand was cut off (it ended up at the edge of `don_basket`) |
+| `paleta_cart` | The right half of the umbrella is cut off at the edge of the slice. The game is using the old cart until this comes back |
 
 When they arrive: the paletero runs when he chases you and offers the paleta when selling; Don Francisco waves when he shoos you out of the bakery.
 

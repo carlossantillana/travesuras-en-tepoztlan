@@ -276,7 +276,7 @@ class Town extends Phaser.Scene{
   this.openQ.setVisible(false);this.custs=[0xffffff,0xc0d8ff,0xffd0a0].map(t=>({m:this.add.image(OX[0]+2060,620,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(620),x:OX[0]+2060,y:620,phase:'off'}));this.custN=0;this.custT=1;
   this.cook=this.person('La quesadillera','cook',M,1515,480,{pers:'annoyed',team:'comal',sight:260,speed:195,lureDur:3.5,routine:(n,dt,now)=>this.susana(n,dt,now)});Object.assign(this.cook,{dirs:{front:'lk_susana_front',back:'lk_susana_back',left:'lk_susana_left',right:'lk_susana_right'},lkScale:.38,pose:n=>n.st==='fetch'||n.st==='return'?'lk_susana_angry':(this.servedQ&&dist(n,{x:1515+OX[0],y:478})<40)?'lk_susana_serving':null});
   // Vicky's nieves cart
-  this.deco('paletero',M,1500,1000).setTexture('lk_paleta_cart').setScale(.55);this.paleta=null;this.palT=4;
+  this.deco('paletero',M,1500,1000);this.paleta=null;this.palT=4;
   this.vendor=this.person('Vicky','vendor',M,1610,960,{pers:'curious',team:'paleta',sight:240,speed:195,lureDur:3,cdBase:3.5,routine:(n,dt,now)=>this.vickyRoutine(n,dt,now)});Object.assign(this.vendor,{dirs:{front:'lk_paletero_front',back:'lk_paletero_back',left:'lk_paletero_left'},lkScale:.29});
   this.pal={phase:'idle',t:0};this.pcusts=[0xffffff,0xd0c0ff].map((t,i)=>{const m=this.add.image(OX[0]+1500,1450,i?'town':'kid').setOrigin(.5,.9).setScale(i?SC:.65*SC).setTint(t).setDepth(1000);
    const b=this.add.container(0,0,[this.add.ellipse(0,0,56,44,0xffffff).setStrokeStyle(3,0x3c2a21),this.add.image(0,0,'paleta').setScale(.6),this.add.circle(-18,26,5,0xffffff).setStrokeStyle(2,0x3c2a21)]).setDepth(7000).setVisible(false);return{m,b,x:OX[0]+1500,y:1450,phase:'off'}});this.pcN=0;this.pcT=2;this.pc=null;
