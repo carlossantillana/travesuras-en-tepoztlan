@@ -187,4 +187,4 @@ From `primo-assets.js`, these are in the game: `primo_fall_1/2` (alternating fas
 | `primo_balance_1`, `primo_balance_2` | Only his feet and a stray hand; the rest of the figure is in the neighbouring slice |
 | `primo_walk_1`, `primo_walk_2` | Cut off at the thighs, and each contains part of another drawing (two figures side by side) |
 
-Until these come back the young man walks with `family_3` (the jacket pose). **Please export every pose as its own image file** (one figure per PNG, whole, with padding) rather than slicing a sheet. That's what keeps cutting characters in half.
+**Fixed in the game (no need to resend):** the sheet was shifted, so `primo_walk_1` + `primo_balance_1` stacked together are the two walking frames, and `primo_walk_2` + `primo_balance_2` stacked together are the two off-balance frames. The game rejoins them. Still, separate files per pose would avoid this next time. **Please export every pose as its own image file** (one figure per PNG, whole, with padding) rather than slicing a sheet. That's what keeps cutting characters in half.
