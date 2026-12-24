@@ -40,3 +40,18 @@ How Claude will assemble La Plaza: `corner_left`, arcade row, `corner_right` acr
 | `openq` | **Open quesadilla**: a tortilla lying open on the counter with melted cheese on one half, ready to be folded. **No sock** | 64×40 | 128×80 | The game drops the player's calcetín onto it |
 | `quesadilla` | Folded quesadilla, cheese showing at the edge. **No sock** | 46×30 | 92×60 | Used on the comal, for normal customers, and when Susana serves |
 | `quesadilla_sock` | Folded quesadilla with the sock peeking out: the **current `quesadilla` art is perfect for this**, so just re-commit it under this new key | 46×30 | 92×60 | Shown only for the order the player sabotaged |
+
+---
+
+## 3. Round 2 (Dec 24, after Carlos played with the new pieces)
+
+The edge kit is in the game and looks great. Three of the new images are **cut off at the edge of the image** (`docs/progress/fixes/cut-off-at-image-edge.png`; the red line is the image border), and one prop needs drawing for the first time.
+
+| Key | Fix | Game size | Deliver |
+|---|---|---|---|
+| `openq` | The tortilla touches the top, left and bottom edges, so the circle is clipped. Redraw the whole open quesadilla with transparent space on every side (no sock) | 64×40 | 128×80 |
+| `quesadilla` | Clipped at the bottom and the top-left. Redraw the whole folded quesadilla with space on every side (no sock). Check `quesadilla_sock` matches it in size and angle | 46×30 | 92×60 |
+| `front_wall` | The flowers in the planters are cut off along the top edge. Keep the whole wall and all the flowers inside the image, with transparent space above them. Still tiles left-right | 400×140 | 800×280 (taller is fine, e.g. 800×320) |
+| `money_tray` | **New.** The payment tray on El barbacoyero's counter, where you drop the coin. Right now it's a plain brown oval. Carlos: "needs to look more like a money tray": a small shallow wooden or tin tray, maybe with a little coin dish or a hand-written "Pague aquí" card, seen from the front at 3/4 like the rest of the counter. Empty (the game draws the coins in it) | 60×24 | 120×48 |
+
+Rule for everything: leave at least 4 px (at 2×) of transparent space around the drawing, except for pieces that are meant to tile (the side walls tile top to bottom, `front_wall` left to right).

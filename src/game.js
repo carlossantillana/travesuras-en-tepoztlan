@@ -319,13 +319,13 @@ class Town extends Phaser.Scene{
   this.deco('shelf',M,520,820);this.glass=this.add.rectangle(530+OX[1],772,190,62,0xbfe8f5,.45).setDepth(790);this.caseOpen=false;[[470,785],[500,782],[530,785],[560,782],[590,785]].forEach(([x,y])=>this.prop('concha',M,x,y,'pan',{pri:2,caged:true}));
   this.deco('table',M,330,650);img('canasta',285,606,.5,.9,651);img('tray',385,604,.5,.9,651);this.deco('flourshelf',M,760,470);
   this.bk={phase:'none',t:0};this.bcusts=[0xffffff,0xffd0a0].map(t=>({m:this.add.image(OX[1]+1000,1450,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(900),x:OX[1]+1000,y:1450,phase:'off'}));this.bcN=0;this.bcT=2;this.bcust=null;
-  this.obsts[1]=[{x:0,y:300,w:2000,h:62},{x:946,y:300,w:28,h:500},{x:0,y:1230,w:2000,h:170}].map(b=>({x:b.x+o,y:b.y,w:b.w,h:b.h,wall:true}));
+  this.obsts[1]=[{x:0,y:300,w:2000,h:62},{x:946,y:300,w:28,h:500},{x:0,y:1230,w:2000,h:170},{x:1395,y:592,w:340,h:34},{x:1745,y:626,w:115,h:30},{x:438,y:756,w:184,h:44}].map(b=>({x:b.x+o,y:b.y,w:b.w,h:b.h,wall:true}));
   [[730,455],[760,455],[790,455]].forEach(([x,y])=>this.prop('flour',M,x,y,'pan',{pri:1,onShelf:true}));this.clouds=[];
   this.baker=this.person('Don Francisco','baker',M,330,600,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});
   // the barbacoa stand, its menu and the picnic terrace
   img('olla',1800,655,.5,.9,655);this.steam2=this.add.particles(0,0,'spark',{x:{min:1765+o,max:1835+o},y:575,speedY:{min:-50,max:-20},scale:{start:.6,end:0},alpha:.5,tint:0xffffff,lifespan:1000,frequency:100}).setDepth(660);
   this.deco('barbastand',M,1565,640);this.tray={x:1440+o,y:600};this.plate={x:1690+o,y:600};this.add.ellipse(this.tray.x,this.tray.y,52,16,0xb8864f).setDepth(650);this.add.ellipse(this.plate.x,this.plate.y,62,20,0xfff6dd).setDepth(650);
-  img('menu_board',1300,655,.5,.9,655);this.add.text(1300+o,585,'Taco ...... $25\nConsomé ... $30\nKilo ..... $480',{font:'bold 12px monospace',color:'#fff6dd',align:'left',lineSpacing:3}).setOrigin(.5).setDepth(656);
+  img('menu_board',1300,655,.5,.9,655,S*1.4);this.add.text(1300+o,558,'Taco    $25\nConsomé $30\nKilo   $480',{font:'bold 18px monospace',color:'#fff6dd',align:'left',lineSpacing:6}).setOrigin(.5).setScale(.5).setDepth(656);
   this.bq=[];this.bv={phase:'idle',t:0,who:null};this.trayCoins=[];
   this.barba=this.person('El barbacoyero','barbacoyero',M,1560,545,{pers:'annoyed',sight:0,routine:(n,dt,now)=>this.barbaRoutine(n,dt,now)});
   this.bcs=[0xffffff,0xc0ffd0].map(t=>({m:this.add.image(o+2060,700,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(700),x:o+2060,y:700,phase:'off'}));this.bcI=0;this.bcTT=3;this.bc=null;
@@ -577,7 +577,7 @@ class Town extends Phaser.Scene{
    if(open&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+ex.x),d.y-ex.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M+1)})}}
   this.tether();this.wallClip();if(PLAYERS===1)this.unstick(dt);else if(this.soloMark)this.soloMark.setVisible(false);
   for(const d of this.dogs)d.m.setPosition(d.x,d.y-(d.moving?Math.abs(Math.sin(now*16))*5:0)).setFlipX(d.face<0).setDepth(d.y).setAlpha(d.hidden?.55:1).setAngle(d.stun>0?Math.sin(now*40)*12:0).setTint(d.stun>0?0xffb0b0:d.swim?0xa8d8ff:0xffffff);
-  const[a,b]=this.dogs,cam=this.cameras.main,sw=this.scale.width,sh=this.scale.height,fit=Math.max(sw/MW,sh/MH,Math.min(sw/(SEPX+360),sh/(SEPY+260))),z=Math.max(fit,Math.min(2.2,sw/(Math.abs(a.x-b.x)+360),sh/(Math.abs(a.y-b.y)+260)));
+  const[a,b]=this.dogs,cam=this.cameras.main,sw=this.scale.width,sh=this.scale.height,fit=Math.max(sw/MW,sh/MH,Math.min(sw/(SEPX+360),sh/(SEPY+260))),z=Math.max(fit,Math.min(1.7,sw/(Math.abs(a.x-b.x)+360),sh/(Math.abs(a.y-b.y)+260)));
   cam.setZoom(cam.zoom+(z-cam.zoom)*.08);const m=cam.midPoint,ty=(a.y+b.y)/2-40;cam.centerOn(m.x+((a.x+b.x)/2-m.x)*.12,m.y+(ty-m.y)*.12);
   }
  // 1 jugador: the other animal trots after you, and catches up if a wall gets in the way
