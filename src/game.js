@@ -59,7 +59,7 @@ const CH=[[55,59,62],[55,59,62],[50,54,57,60],[50,54,57,60],[55,59,62],[55,59,62
 const BGM_KEYS=['bgm-plaza','bgm-comida','bgm-casita'],bgmEl={};
 function bgm(m,duck){for(let i=0;i<BGM_KEYS.length;i++){const k=BGM_KEYS[i];if(!BGM_TRACKS[k])continue;let a=bgmEl[k];
   const want=ac&&!muted&&i===m&&(state==='play'||state==='pause'||state==='secret')?(state!=='play'?.08:duck?.05:.22):0;
-  if(!a){if(!want)continue;a=bgmEl[k]=new Audio(BGM_TRACKS[k]);a.loop=true;a.volume=0;a.preservesPitch=true;a.playbackRate=.85}
+  if(!a){if(!want)continue;a=bgmEl[k]=new Audio(BGM_TRACKS[k]);a.loop=true;a.volume=0;a.preservesPitch=true;a.playbackRate=.925}
   const v=a.volume+(want-a.volume)*.04;a.volume=Math.max(0,Math.min(1,Math.abs(want-v)<.005?want:v));
   if(want>0&&a.paused)a.play().catch(()=>{});else if(want===0&&a.volume<.01&&!a.paused)a.pause()}}
 function music(on,fast){if(!on||!ac||ac.state!=='running'||muted||state!=='play'){nextT=0;if(!on)STRONG.length=0;return}if(nextT<ac.currentTime)nextT=ac.currentTime+.05;
