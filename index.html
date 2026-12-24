@@ -538,7 +538,7 @@ class Town extends Phaser.Scene{
    const m=c.x<OX[1]-50?0:c.x<OX[2]-50?1:2;if(m===0&&k==='banca')continue;const w=c.displayWidth*f[0],bot=c.y-f[2];this.obsts[m].push({x:c.x-w/2,y:bot-f[1],w,h:f[1],wall:true,furn:true})}
   for(const x of[1470,1770])this.obsts[2].push({x:x-12+OX[2],y:1132,w:24,h:16,wall:true,furn:true});
   this.npcObs=this.obsts.map?null:Object.fromEntries(Object.entries(this.obsts).map(([k,v])=>[k,v.filter(b=>!b.furn)]))}
- enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
+ enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.rope=false;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
   const cam=this.cameras.main;cam.setBounds(OX[i],0,MW,MH).centerOn(OX[i]+s.x,s.y);cam.fadeIn(500);this.list();if(i>0)this.say('¡'+LISTS[i].name+'!',4)}
  list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=NEED)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.filter(k=>k!=='comer'||(done.splash&&done.rock)).map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')}});$('list').innerHTML=h}
  concN(){return this.props?this.props.filter(q=>q.stashed&&q.kind==='concha').length:0}
@@ -631,12 +631,12 @@ class Town extends Phaser.Scene{
  // ---------- frame ----------
  update(t,ms){padStart();const chase=!!this.npcs?.some(n=>n.st==='fetch'&&n.map===this.M),synth=chase;music(synth,chase);bgm(this.M,synth);if(state!=='play'||this.leaving)return;const dt=Math.min(.05,ms/1000),now=t/1000,M=this.M,o=OX[M];this.sayT-=dt;$('say').style.opacity=this.sayT>0?1:0;
   for(const d of this.dogs){const c=this.fin?this.finInput(d):this.cine?{x:0,y:0,grab:false,bark:false,run:false,any:false}:PLAYERS===1?(d.i===ACT?input1():this.follow(d)):input(d.i);d.ox=d.x;d.oy=d.y;d.stun-=dt;d.barkCd-=dt;d.swim=M===2&&inPoly(POOL,d.x-o,d.y);
-   const sp=(c.run?340:220)*(d.item?.78:1)*(d.swim?.6:1);if(d.stun<=0){d.x=clamp(d.x+c.x*sp*dt,o+40,o+MW-40);d.y=clamp(d.y+c.y*sp*dt,110,MH-20)}d.vx=d.stun>0?0:c.x*sp;d.vy=d.stun>0?0:c.y*sp;
+   const sp=(c.run?340:220)*(d.item?.78:1)*(d.rope?.82:1)*(d.swim?.6:1);if(d.stun<=0){d.x=clamp(d.x+c.x*sp*dt,o+40,o+MW-40);d.y=clamp(d.y+c.y*sp*dt,110,MH-20)}d.vx=d.stun>0?0:c.x*sp;d.vy=d.stun>0?0:c.y*sp;
    if(c.x)d.face=Math.sign(c.x);d.moving=!!(c.x||c.y)&&d.stun<=0;d.still=d.moving?0:(d.still||0)+dt;d.press=c.grab&&!d.was;d.act=c.grab;d.was=c.grab;
    if(c.bark&&!d.barkWas){if(d.item?.bell)this.ringBell(d);else if(d.item){this.pop(d.x+d.face*40,d.y-50,'mmf','#3c2a21');sfx(d.i?180:230,.12,.08,'triangle',150)}else this.bark(d)}d.barkWas=c.bark;
    d.hidden=this.bushes.some(h=>h.map===M&&dist(d,h)<70)}
   // Action: drop what you carry, or pick up the nearest thing
-  for(const d of this.dogs){if(!d.press)continue;if(d.item){this.drop(d.item);d.press=false;continue}
+  for(const d of this.dogs){if(!d.press||d.rope)continue;if(d.item){this.drop(d.item);d.press=false;continue}
    const p=this.props.filter(p=>p.map===M&&this.free(p)&&dist(d,p)<75).sort((x,y)=>dist(d,x)-dist(d,y))[0];if(!p)continue;d.press=false;
    if(p.caged){this.pop(p.x,p.y-40,'tink','#7fcbe8');sfx(1400,.05,.05,'sine');continue}
    if(p.stashed){p.stashed=false;p.m.setScale(SC);p.restash=1;this.list()}
@@ -767,11 +767,28 @@ class Town extends Phaser.Scene{
   V.m.setPosition(V.x,V.y).setDepth(V.y);V.note.setPosition(V.x,V.y-125);
   // --- Rock the siesta: tug the loose rope again and again until the tío tumbles out
   const H=this.ham;
-  if(H.mode==='nap'){for(const d of this.dogs)if(d.press&&!d.item&&dist(d,this.ropeSpot)<75){d.press=false;H.energy=Math.min(10,H.energy+1.7);this.tweens.add({targets:this.rope,x:this.rope.x+(d.face||1)*10,duration:90,yoyo:true});sfx(260+H.energy*25,.08,.08,'triangle');this.pop(this.ropeSpot.x,this.ropeSpot.y-60,H.energy>5?'¡jala!':'tug','#a4481f')}
-   H.energy=Math.max(0,H.energy-dt*.55);H.z+=dt*(2.6+H.energy*.12);const a=Math.sin(H.z)*H.energy*1.6;H.mid.setAngle(a).setX(H.pivX??=H.mid.x);H.mid.x=H.pivX+Math.sin(H.z)*H.energy*1.4;
-   if(H.energy>3&&Math.random()<dt*.8)this.pop(H.x-20,H.y-150,['zzz… ¿eh?','mmh…','¿qué…?'][Math.floor(Math.random()*3)],'#3c2a21');else if(H.energy<1&&Math.random()<dt*.5)this.pop(H.x-20,H.y-140,'zzz','#3c2a21');
-   if(H.energy>=7&&!done.rock){H.mode='fallen';H.mid.setVisible(false);const f=this.tio.fallen=this.add.image(H.mid.x,H.y-110,'cf_hammock_swinging').setOrigin(.5,.9).setScale(1.05).setDepth(H.y+30).setAngle(-20);
-    this.tweens.add({targets:f,y:H.y+40,angle:12,duration:650,ease:'Bounce.easeOut',onComplete:()=>{this.cameras.main.shake(140,.006);this.pop(f.x,f.y-150,'¿¡Qué pasó!?','#3c2a21');f.setDepth(f.y)}});sfx(180,.4,.14,'sawtooth',70);this.tick('rock')}}
+  if(H.mode==='nap'){
+   // the loose rope: grab it in your mouth (Action), walk away to pull, come back to let it go slack; Action again lets go
+   const anc={x:H.mid.x-99+Math.sin(H.z)*(H.amp||0)*1.3,y:H.y-105},L0=110,LMAX=320,mouth=d=>({x:d.x+(d.face||1)*(d.i?30:42),y:d.y-(d.i?34:30)});
+   for(const d of this.dogs){if(!d.press)continue;
+    if(d.rope){d.press=false;d.rope=false;sfx(220,.08,.06,'sine');continue}
+    if(!d.item&&(dist(d,this.ropeSpot)<80||dist(d,anc)<90)){d.press=false;d.rope=true;d.rPrev=dist(d,anc);sfx(330,.08,.1,'sine');this.pop(d.x,d.y-80,'¡grrr!','#a4481f')}}
+   let pull=0;
+   for(const d of this.dogs){if(!d.rope)continue;let r=dist(d,anc);
+    if(r>LMAX){const k=LMAX/r;d.x=anc.x+(d.x-anc.x)*k;d.y=anc.y+(d.y-anc.y)*k;r=LMAX}
+    const vr=(r-(d.rPrev??r))/Math.max(dt,.001);d.rPrev=r;if(r>L0&&vr>0)pull+=Math.min(vr,340)*.021*dt*(PLAYERS===1?1.25:1)}
+   H.amp=Math.max(0,Math.min(14,(H.amp||0)+pull-dt*(pull>0?.15:.65)));H.z+=dt*2.3;
+   const a=Math.sin(H.z)*H.amp;H.pivX??=H.mid.x;H.mid.setAngle(a);H.mid.x=H.pivX+Math.sin(H.z)*H.amp*1.3;
+   // draw the ropes: taut lines from the hammock to each mouth; the coil stays on the grass while nobody holds it
+   const g=this.ropeG=this.ropeG||this.add.graphics().setDepth(5400);g.clear();let held=false;
+   for(const d of this.dogs){if(!d.rope)continue;held=true;const m=mouth(d),r=dist(d,anc),taut=r>L0;g.lineStyle(5,0x8a6a3a,1);
+    if(taut)g.lineBetween(anc.x,anc.y,m.x,m.y);else{const c=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(anc.x,anc.y),new Phaser.Math.Vector2((anc.x+m.x)/2,Math.max(anc.y,m.y)+(L0-r)*.6+20),new Phaser.Math.Vector2(m.x,m.y));c.draw(g,16)}
+    g.lineStyle(2,0xd8b878,1);g.lineBetween(anc.x,anc.y-1,m.x,m.y-1)}
+   this.rope.setVisible(!held);
+   if(H.amp>5&&Math.random()<dt*.7)this.pop(H.x-20,H.y-150,['zzz… ¿eh?','mmh…','¿qué…?','¡uy!'][Math.floor(Math.random()*4)],'#3c2a21');else if(H.amp<1&&Math.random()<dt*.5)this.pop(H.x-20,H.y-140,'zzz','#3c2a21');
+   if(H.amp>=12&&!done.rock&&Math.abs(Math.sin(H.z))>.85){H.mode='fallen';for(const d of this.dogs)d.rope=false;g.clear();this.rope.setVisible(true).setPosition(this.ropeSpot.x,this.ropeSpot.y+5);
+    H.mid.setVisible(false);const f=this.tio.fallen=this.add.image(H.mid.x+Math.sign(Math.sin(H.z))*40,H.y-110,'cf_hammock_swinging').setOrigin(.5,.9).setScale(1.05).setDepth(H.y+30).setAngle(Math.sign(Math.sin(H.z))*-20);
+    this.tweens.add({targets:f,y:H.y+40,x:f.x+Math.sign(Math.sin(H.z))*50,angle:12,duration:650,ease:'Bounce.easeOut',onComplete:()=>{this.cameras.main.shake(140,.006);this.pop(f.x,f.y-150,'¿¡Qué pasó!?','#3c2a21');f.setDepth(f.y)}});sfx(180,.4,.14,'sawtooth',70);this.tick('rock')}}
   else if(H.mode==='fallen'&&this.tio.fallen&&!this.tio.walker&&Math.random()<dt*.35)this.pop(this.tio.fallen.x,this.tio.fallen.y-150,'¿…dónde estoy?','#3c2a21');
   // --- ¡A comer!: once both are done, the cook brings the food and the bell appears
   const C=this.cookS;
