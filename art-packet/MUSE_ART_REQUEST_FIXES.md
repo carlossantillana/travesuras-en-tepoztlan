@@ -110,3 +110,37 @@ To let him actually get up and walk over (instead of the dust-puff), please draw
 | `tio_walk_1`, `tio_walk_2` | Standing / walking, two frames |
 
 Transparent backgrounds with padding, about 290×381 (like `npc_balancing`).
+
+---
+
+## 8. Round 7 (Dec 24): the tío's hammock siesta, as real sprites (family_1)
+
+Carlos: "no one is sleeping in the hammock and there is no hammock animation." Right now the game lays the **standing** `family_1` sprite sideways on the empty stand hammock (`hamaca`), eyes open, and swings the fabric in code. It needs proper art. Same man as `family_1` (bald, glasses, beard, light-blue shirt, khaki trousers, sandals), same flat style as `family_0..4`, transparent backgrounds with padding, PNG at 2×.
+
+The hammock is the existing **`hamaca`** (wooden stand, turquoise/cream fabric, 520×280 at 2×). Draw the tío to fit it exactly, so the game can lay him over the fabric (or send the hammock+tío combined, see the second table).
+
+### A. Tío poses (overlaid on the `hamaca` fabric by the game)
+
+| Key | What | Deliver (2×) |
+|---|---|---|
+| `tio_sleep_1`, `tio_sleep_2` | Lying in the hammock asleep: on his back, head on the left, hands on his belly, eyes closed, mouth slightly open. Frame 2: chest raised a little (breathing). Drawn at the angle and curve of the `hamaca` fabric, length about 300 px so he fits it | about 330×150 |
+| `tio_rocking` | Same pose, but he's sliding / clutching the edge as it swings hard: eyes open, alarmed, one arm out | about 330×170 |
+| `tio_tumble` | Mid-air, falling out sideways: arms and legs flailing, glasses askew, one sandal flying | about 300×300 |
+| `tio_grass` | Landed on his back on the grass, dazed, small swirl above his head | about 330×160 |
+| `tio_sitting_up` | Sitting on the grass rubbing his head, confused | about 220×260 |
+| `tio_walk_1`, `tio_walk_2` | Walking (to the table), two frames, side view facing right | like `family_1`, about 380×1040 |
+| `tio_seated` | Seated at the table, eating a taco, seen from the front (the table hides his legs) | about 380×700 |
+
+### B. Optional: hammock pieces so the swing looks right
+
+| Key | What | Deliver (2×) |
+|---|---|---|
+| `hamaca_stand` | Just the wooden stand (both posts, feet, rope ends at the top of each post), no fabric | 520×280, same framing as `hamaca` |
+| `hamaca_fabric` | Just the fabric hanging between the two rope ends, empty | same framing, so it lines up with `hamaca_stand` |
+| `hamaca_fabric_swing_l`, `hamaca_fabric_swing_r` | The fabric swung to the left / right at full swing (empty) | same framing |
+
+### How the game will use them
+
+Asleep: `tio_sleep_1/2` alternating every ~1 s over the fabric, gentle sway, "z z z" floating up. Pulling the rope: the fabric swings harder (or switches to the swing frames), the tío switches to `tio_rocking`. At full stretch: `tio_tumble` arcs onto the grass, then `tio_grass`, then `tio_sitting_up`, with "¿¡Qué pasó!?". Called by the bell: `tio_walk_1/2` to the table, then `tio_seated`.
+
+The same would help for the other family members if Mirella wants real motion instead of the code's bob, tilt and crop: a two-frame walk for each, plus for `family_3` balancing (arms windmilling), falling, and swimming (shoulders up, no water drawn).

@@ -780,7 +780,7 @@ class Town extends Phaser.Scene{
     if(d.rope){d.press=false;d.rope=false;sfx(220,.08,.06,'sine');continue}
     if(!d.item&&(dist(d,this.ropeSpot)<80||dist(d,anc)<90)){d.press=false;d.rope=true;sfx(330,.08,.1,'sine');this.pop(d.x,d.y-80,'¡grrr!','#a4481f')}}
    let ten=0;for(const d of this.dogs){if(!d.rope)continue;let r=dist(d,anc);if(r>LMAX){const k=LMAX/r;d.x=anc.x+(d.x-anc.x)*k;d.y=anc.y+(d.y-anc.y)*k;r=LMAX}d.ten=Math.max(0,Math.min(1,(r-L0)/(LMAX-L0)));ten=Math.max(ten,d.ten)}
-   H.ten=ten;H.amp+=(ten*11-H.amp)*Math.min(1,dt*3);
+   H.ten=ten;H.amp+=(Math.max(ten*11,2.4)-H.amp)*Math.min(1,dt*3);
    if(ten>.45&&!H.p1){H.p1=1;this.pop(H.x-60,H.y-170,'¡jala!','#a4481f')}if(ten>.8&&!H.p2){H.p2=1;this.pop(H.x-60,H.y-170,'¡más!','#d8433b')}if(ten<.3){H.p1=H.p2=0}
    H.full=ten>=.98?(H.full||0)+dt:0;
    const g=this.ropeG=this.ropeG||this.add.graphics().setDepth(5400);g.clear();let held=false;
@@ -788,7 +788,7 @@ class Town extends Phaser.Scene{
     if(r>L0)g.lineBetween(anc.x,anc.y,m.x,m.y);else{const c=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(anc.x,anc.y),new Phaser.Math.Vector2((anc.x+m.x)/2,Math.max(anc.y,m.y)+(L0-r)*.6+20),new Phaser.Math.Vector2(m.x,m.y));c.draw(g,16)}
     if(t>.85){g.fillStyle(0xffd34d,.9);g.fillCircle(m.x,m.y,5+Math.sin(this.time.now/60)*2)}}
    this.rope.setVisible(!held);
-   if(H.amp>4&&Math.random()<dt*.6)this.pop(T.x,T.y-70,['zzz… ¿eh?','mmh…','¿qué…?','¡uy!'][Math.floor(Math.random()*4)],'#3c2a21');else if(H.amp<1&&Math.random()<dt*.5)this.pop(T.x,T.y-60,'zzz','#3c2a21');
+   if(H.amp>4&&Math.random()<dt*.6)this.pop(T.x,T.y-70,['zzz… ¿eh?','mmh…','¿qué…?','¡uy!'][Math.floor(Math.random()*4)],'#3c2a21');else if(ten<.1){H.zz=(H.zz||0)-dt;if(H.zz<=0){H.zz=1.4;const z=this.add.text(T.x+10,T.y-40,'z',{font:'bold 26px cursive',color:'#3c2a21',stroke:'#fff6dd',strokeThickness:5}).setDepth(7000);this.tweens.add({targets:z,x:z.x+30,y:z.y-70,alpha:0,scale:1.6,duration:1800,onComplete:()=>z.destroy()})}}
    if(H.full>.3&&!done.rock){H.mode='fallen';for(const d of this.dogs)d.rope=false;g.clear();this.rope.setVisible(true);T.mode='fall';const side=Math.sign(Math.sin(H.z))||1,gx=H.x+side*95,gy=H.y+30;
     this.tweens.add({targets:T,x:gx,y:gy,duration:650,ease:'Bounce.easeOut',onUpdate:()=>T.m.setPosition(T.x,T.y).setAngle(-90+side*40*(1-Math.abs(gy-T.y)/120)),onComplete:()=>{T.m.setDepth(gy);this.cameras.main.shake(140,.006);this.pop(T.x,T.y-60,'¿¡Qué pasó!?','#3c2a21');
      this.time.delayedCall(1300,()=>{T.m.setOrigin(.5,.9).setAngle(0);T.y=gy+45;T.m.setPosition(T.x,T.y).setDepth(T.y);T.mode='confused'})}});sfx(180,.4,.14,'sawtooth',70);this.tick('rock')}}
