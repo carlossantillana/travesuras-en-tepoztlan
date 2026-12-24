@@ -1,0 +1,57 @@
+{
+  "openq": {
+    "file": "openq.png",
+    "width": 128,
+    "height": 80,
+    "game_width": 64,
+    "game_height": 40,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "quesadilla": {
+    "file": "quesadilla.png",
+    "width": 92,
+    "height": 60,
+    "game_width": 46,
+    "game_height": 30,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "quesadilla_sock": {
+    "file": "quesadilla_sock.png",
+    "width": 92,
+    "height": 60,
+    "game_width": 46,
+    "game_height": 30,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "front_wall": {
+    "file": "front_wall.png",
+    "width": 800,
+    "height": 320,
+    "game_width": 400,
+    "game_height": 160,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "money_tray": {
+    "file": "money_tray.png",
+    "width": 120,
+    "height": 48,
+    "game_width": 60,
+    "game_height": 24,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  }
+}
