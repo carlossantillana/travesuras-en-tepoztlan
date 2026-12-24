@@ -427,10 +427,10 @@ class Town extends Phaser.Scene{
   this.ropeSpot={x:1420+o,y:885};this.rope=img('cf_tio_tumbling',1420,890,.5,.9,890,.45);
   this.obsts[2].push(...[[1430,844,32,16],[1664,844,32,16]].map(([x,y,w,h])=>({x:x+o,y,w,h,wall:true,furn:true})));
   // the long table and its chairs on the terracotta patio
-  const TX=1620,TY=1170;img('cf_dining_table',TX,TY,.5,1,TY,1.12);this.obsts[2].push({x:TX-175+o,y:TY-70,w:350,h:58,wall:true,furn:true});
-  this.seats=[1455,1510,1565,1620,1675,1730,1785].map(x=>({x:x+o,y:972}));
-  this.seats.forEach(s=>this.add.image(s.x,s.y+12,'cf_chair').setOrigin(.5,.9).setScale(.5).setDepth(s.y-8));
-  this.tioSeat={x:1385+o,y:1150};
+  const TX=1620,TY=1170;img('cf_dining_table',TX,TY,.5,1,TY,.85);this.obsts[2].push({x:TX-132+o,y:TY-56,w:264,h:46,wall:true,furn:true});
+  this.seats=[1500,1548,1596,1644,1692,1740].map(x=>({x:x+o,y:1040}));this.seats.push({x:1800+o,y:1135,end:true});
+  this.seats.forEach(s=>this.add.image(s.x+(s.end?6:0),s.y+12,'cf_chair').setOrigin(.5,.9).setScale(s.end?.55:.45).setFlipX(!!s.end).setDepth(s.y-8));
+  this.tioSeat={x:1430+o,y:1140};
   this.band=[0,1].map(i=>this.person(['Alex','Alejandro'][i],'mari'+i,M,930+i*70,480,{sight:0,human:true,routine:(n,dt)=>this.walkTo(n,{x:n.hx,y:n.hy},60,dt)}));
   this.beto=this.person('Syd','beto',M,470,560,{pers:'patient',sight:0,routine:(n,dt,now)=>this.walkTo(n,{x:470+o+Math.sin(now*.7)*20,y:560},60,dt)});
   this.host=this.person('Carlos','host',M,1250,640,{pers:'patient',sight:0,routine:(n,dt,now)=>this.walkTo(n,(now%20)<10?{x:1250+o,y:640}:{x:1180+o,y:960},70,dt)});
