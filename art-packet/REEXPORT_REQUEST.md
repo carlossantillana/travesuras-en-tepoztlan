@@ -35,3 +35,18 @@ The game picks them up under the same keys:
 - Don Francisco faces the way he walks, carries his basket on the walk to the bakery, and waves when he shoos you out of the bakery.
 - The paletero faces right properly, runs when he chases you, and holds out a paleta when selling.
 - The new paleta cart replaces the old one.
+
+---
+
+## Round 2 (after `5835dce`): edges fixed, but the white parts are see-through
+
+Thank you, the edges are fixed: nothing touches the border now, Don Francisco's hat is complete and the cart's umbrella is whole. But on a dark background (`docs/progress/reexport/reexport-on-dark.jpg`, `see-through-aprons.jpg`) a different problem shows, in **both** the first and the second export:
+
+**The white and cream parts of the characters were deleted together with the background.** Don Francisco's apron and chef's hat, the paletero's apron, Susana's apron and the cream stripes of the cart's umbrella are full of holes, so in the game you see the ground through them. It looks like the background was removed by deleting near-white colours ("magic wand" / colour key), which also hits white clothing.
+
+Please re-export with **real transparency** (the figure's own mask from the source layer, or a cutout that keeps everything inside the outline), not by removing white:
+- Aprons, the chef's hat, white shirts, umbrella stripes and highlights must be **solid** (fully opaque).
+- Only the area *outside* the character's outline is transparent.
+- Check on a **dark** background before sending: there should be no dark spots inside the figure.
+
+Also still to fix: `don_basket` still has the waving hand from `don_wave` at its right edge; `paletero_right` contains the paleta hand and part of the next figure; `paletero_offer` shows only half the figure; `paletero_run` contains part of the cart and umbrella; `susana_serving` has a fragment at the right edge.
