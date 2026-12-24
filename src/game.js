@@ -349,13 +349,13 @@ class Town extends Phaser.Scene{
   for(const[tx,ty]of[[1430,850],[1730,850]])this.deco('mesa2',M,tx,ty);for(const[x,y,t]of[[1345,855,0xc0d8ff],[1815,855,0xffd0a0]])this.add.image(x+o,y,'town').setOrigin(.5,.9).setScale(SC).setDepth(y+1).setTint(t);
   // the street: coin under the bench, the coatí garden, Dory's plato
   this.deco('banca',M,620,1140);this.coin=this.prop('moneda',M,605,1138,null,{coin:true});this.coin.m.setDepth(1130);this.tweens.add({targets:this.coin.m,alpha:.55,duration:500,yoyo:true,repeat:-1});
-  img('coati_garden',1080,1000,.5,.9,1000,S*1.1);[[860,1010],[1300,1010]].forEach(([x,y])=>img('agave_pot',x,y,.5,.9,y));
+  img('coati_garden',1080,1035,.5,.9,1035,S*1.1);[[860,1010],[1300,1010]].forEach(([x,y])=>img('agave_pot',x,y,.5,.9,y));
   this.plato={map:M,x:360+o,y:1000};this.deco('bowl',M,360,1012);this.stashes.push(this.plato);
   for(const[x,y]of[[180,1150],[1520,1170],[1860,1160]])this.bush(M,x,y);
   [[790,1150],[1640,1010]].forEach(([x,y])=>img('lamp_post',x,y,.5,.9,y));[[1890,690],[1020,450]].forEach(([x,y],i)=>img(i?'pot_bougainvillea_2':'crates',x,y,.5,.9,y,S*(i?1.5:1.6)));img('trash_can',1200,1160,.5,.9,1160,S*2);
   img('tree',1165,705,.5,.9,705,S*1.3);img('crates',470,1150,.5,.9,1150,S*1.6);[[1250,445],[1935,455]].forEach(([x,y])=>img('pot_bougainvillea_'+(x>1500?3:1),x,y,.5,.9,y,S*1.5));img('stool',1235,700,.5,.9,700,S*1.6);img('banca',1430,1150,.5,.9,1150);
   for(let i=0;i<7;i++){const p=img('front_wall',i*320,1400,0,1,9000);if(i===6)p.setCrop(0,0,80/S,160)}
-  this.coatis=[0,1,2].map(i=>this.person('Los coatís','coati',M,1000+i*70,1040+(i%2)*20,{human:false,sight:0,speed:225,routine:(n,dt,now)=>{if(!n.following)this.walkTo(n,{x:1080+o+Math.cos(now*.7+i*2)*130,y:1045+Math.sin(now*.9+i*2)*25},110,dt)}}));}
+  this.coatis=[0,1,2].map(i=>this.person('Los coatís','coati',M,1000+i*70,1075+(i%2)*20,{human:false,sight:0,speed:225,routine:(n,dt,now)=>{if(!n.following)this.walkTo(n,{x:1080+o+Math.cos(now*.7+i*2)*130,y:1082+Math.sin(now*.9+i*2)*18},110,dt)}}));}
  inBakery(d){const x=d.x-OX[1];return x>20&&x<945&&d.y>400&&d.y<880}
  inCover(d){const o=OX[1],R=[[240,590,180,85],[690,425,140,60],[420,645,200,70]];return R.some(([x,y,w,h])=>d.x>x+o&&d.x<x+w+o&&d.y>y&&d.y<y+h)}
  bakerSees(n,d){if(!this.inBakery(d)||this.inCover(d)||d.hidden)return false;const dx=d.x-n.x,dy=d.y-n.y,k=Math.hypot(dx,dy);if(k>340)return false;if(k<70)return true;const f=n.fv||{x:n.m.flipX?-1:1,y:0};return (dx*f.x+dy*f.y)/k>.45}
@@ -476,7 +476,7 @@ class Town extends Phaser.Scene{
  // furniture footprints: [width fraction, depth, gap above the base]; animals can't walk through these, people still walk their routes
  solidify(){const R={banca:[.9,28,4],pot_bougainvillea:[.6,22,2],crates:[.85,30,4],tree:[.16,18,2],frutas:[.8,30,4],stool:[.7,16,2],kiosco:[.85,70,6],lamp_post:[.45,12,2],
    planter_box:[.9,30,4],trash_can:[.7,22,2],bread_shelves:[.85,30,4],oven:[.8,34,4],flourshelf:[.8,24,4],table:[.85,34,4],menu_board:[.45,18,2],mesa2:[.9,40,4],
-   bakery_front_post:[.4,20,2],coati_garden:[.86,88,8],agave_pot:[.6,20,2],car:[.9,44,4],grill:[.8,26,4],umbrella:[.1,10,2],lounger:[.9,24,4],cf_grill:[.5,18,2],wicker_chair:[.8,22,2],puesto:[.9,14,16]};
+   bakery_front_post:[.4,12,2],coati_garden:[.82,62,10],agave_pot:[.6,20,2],car:[.9,44,4],grill:[.8,26,4],umbrella:[.1,10,2],lounger:[.9,24,4],cf_grill:[.5,18,2],wicker_chair:[.8,22,2],puesto:[.9,14,16]};
   const skip=new Set([...this.npcs.map(n=>n.m),...this.props.map(q=>q.m),...this.dogs.map(d=>d.m)]);
   for(const c of this.children.list){if(c.type!=='Image'||skip.has(c)||!c.visible||c.depth<100||c.depth>=5000)continue;const k=c.texture.key.replace(/_\d$/,''),f=R[k];if(!f)continue;
    const m=c.x<OX[1]-50?0:c.x<OX[2]-50?1:2;if(m===0&&k==='banca')continue;const w=c.displayWidth*f[0],bot=c.y-f[2];this.obsts[m].push({x:c.x-w/2,y:bot-f[1],w,h:f[1],wall:true,furn:true})}
