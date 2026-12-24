@@ -159,3 +159,18 @@ Carlos: "the person around the pool is just holding a jacket in their arms, they
 | `primo_seated` | Seated at the table, front view (the table hides his legs), still a bit wet |
 
 How the game will use them: `primo_walk` while he strolls; `primo_balance_1/2` alternating during the ~2 s window when a bark works (with the yellow ring and "!"); a bark then plays `primo_fall_1/2` alternating (arms flailing) as he arcs into the pool, `primo_swim` with ripples to the edge, `primo_climb`, then back to walking.
+
+---
+
+## 9. Likeness sprites: four were sliced wrong (Dec 24)
+
+The likeness set is in the game (Susana: all six; Don Francisco: front/back/left/right/basket; the paletero: front/back/left, right = left mirrored; the paleta cart). Characters now face the way they walk, Susana gets angry when she chases you and shows the serving pose when she hands over a quesadilla, and Don Francisco carries his basket on the walk. Four images were cut from the sheet at the wrong place, so they show part of the neighbouring drawing and miss part of their own. Please re-export them individually (whole figure, padding, nothing from the neighbours):
+
+| Key | What's wrong now |
+|---|---|
+| `paletero_right` | Mostly the offering arm/paleta from the next drawing; the right-facing figure is cut off |
+| `paletero_offer` | The figure is cut in half (the arm holding the paleta ended up in `paletero_right`) |
+| `paletero_run` | Cut in half (the left part is missing) |
+| `don_wave` | His waving hand was cut off (it ended up at the edge of `don_basket`) |
+
+When they arrive: the paletero runs when he chases you and offers the paleta when selling; Don Francisco waves when he shoos you out of the bakery.
