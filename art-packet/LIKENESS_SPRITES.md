@@ -1,0 +1,2 @@
+# Canonical likeness sprites (Mirella approved Dec 24, 2026)
+These are the versions Mirella likes. Use as canonical for Susana, Don Francisco panadero, paletero (+cart), replacing current/flat versions. Transparent PNG base64 in `likeness-assets.js` (`LIKENESS_ASSETS`): susana_front/back/left/right/serving/angry, don_front/back/left/right/basket/wave, paletero_front/back/left/right/offer/run, paleta_cart. Same person in every state.
