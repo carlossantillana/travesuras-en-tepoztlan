@@ -573,7 +573,14 @@ class Town extends Phaser.Scene{
   if(n.human&&!n.busy&&(n.st==='routine'||n.st==='lured')){n.look=1.6;n.lookAt={x:d.x,y:d.y};
    if(n.pers==='curious'&&n.lureDur>0){n.st='lured';n.lure={x:d.x,y:d.y};n.lureT=n.lureDur}}}
  drop(p){if(p.by?.dog){p.by.item=null;p.by=null;p.y+=6}sfx(200,.08,.08,'sine');if(p.kind==='flour')this.flourCloud(p.x,p.y)}
- flourCloud(x,y){const c=this.add.ellipse(x,y,200,110,0xffffff,.75).setDepth(2000);this.clouds.push({x,y,t:6,m:c})}
+ sneeze(b){b.stun=3.4;b.immune=0;b.sneezing=true;b.st='routine';b.lure=null;const m=b.m,f=m.flipX?-1:1;
+  for(let k=0;k<3;k++){const t0=k*1100;
+   this.time.delayedCall(t0,()=>{this.pop(b.x,b.y-150,k<2?'¿ah… ahh…?':'ahhh…','#3c2a21');this.tweens.add({targets:m,angle:-14*f,scaleY:SC*1.06,duration:500,ease:'Sine.easeOut'})});
+   this.time.delayedCall(t0+560,()=>{this.tweens.add({targets:m,angle:20*f,scaleY:SC*.94,duration:90,yoyo:true,hold:120,onComplete:()=>m.setAngle(0).setScale(SC)});
+    this.pop(b.x+f*40,b.y-140,'¡ACHÚ!','#3c2a21');sfx(400,.15,.12,'sawtooth',150);this.fx.explode(18,b.x+f*38,b.y-98);this.cameras.main.shake(90,.003)})}
+  this.time.delayedCall(3300,()=>{b.sneezing=false;m.setAngle(0).setScale(SC)})}
+ flourCloud(x,y){const c=this.add.ellipse(x,y,200,110,0xffffff,.75).setDepth(2000);this.clouds.push({x,y,t:8,m:c});const b=this.baker;
+  if(b&&b.map===this.M&&!done.sneeze&&b.stun<=0&&dist(b,{x,y})<650){b.st='lured';b.lure={x,y:y+10};b.lureT=7;b.busy=false;b.huh=1;this.pop(b.x,b.y-150,'¿Qué fue eso?','#3c2a21')}}
  stash(p){if(p.by?.dog)p.by.item=null;p.by=null;const z=this.stashes.find(z=>dist(p,z)<80);p.stashed=z;const k=this.props.filter(q=>q.stashed===z).length-1;p.x=z.x-36+(k%5)*18;p.y=z.y-Math.floor(k/5)*8;p.m.setScale(.8*SC);sfx(660,.12,.1,'triangle');sfx(990,.3,.06,'sine');
   if(p.kind==='concha'){const n=this.concN();if(n>=3)this.tick('conchas');else this.say(`¡Una concha! ${n}/3 in your plato.`)}this.list()}
  snatch(n,p,h){h.item=null;p.by=n;n.carry=p;n.st='return';n.tgt=null;const k=dist(h,n)||1;h.x+=(h.x-n.x)/k*70;h.y+=(h.y-n.y)/k*70;h.stun=.8;
@@ -601,7 +608,7 @@ class Town extends Phaser.Scene{
    if(!p.locked)p.m.setPosition(p.x,p.y-(p.by?.dog?18:p.by?48:4)).setDepth(p.stashed?p.stashed.y+30:p.y+2)}
   // townspeople
   for(const n of this.npcs){if(n.map!==M)continue;n.rcd=(n.rcd||0)-dt;if(n.rcd<=0)n.annoy=0;n.immune-=dt;n.tripCd-=dt;n.huh-=dt;n.lureT-=dt;n.chanclaCd-=dt;n.search-=dt;
-   if(n.stun>0){n.stun-=dt;n.m.setAngle(n.tripped?(n.m.flipX?-85:85):Math.sin(now*30)*10);if(n.stun<=0){n.tripped=false;n.m.setAngle(0)}n.m.setPosition(n.x,n.y).setDepth(n.y);n.mark.setText(n.tripped?'@_@':'?!').setFontSize(26).setPosition(n.x,n.y-(n.human?132:70)*SC);continue}
+   if(n.stun>0){n.stun-=dt;if(n.sneezing){n.m.setPosition(n.x,n.y).setDepth(n.y);n.mark.setText('');continue}n.m.setAngle(n.tripped?(n.m.flipX?-85:85):Math.sin(now*30)*10);if(n.stun<=0){n.tripped=false;n.m.setAngle(0)}n.m.setPosition(n.x,n.y).setDepth(n.y);n.mark.setText(n.tripped?'@_@':'?!').setFontSize(26).setPosition(n.x,n.y-(n.human?132:70)*SC);continue}
    n.m.setAngle(0).setAlpha(1);n.note='';
    if(n===this.chucho&&n.angry>0){n.angry-=dt;const d=n.at;this.walkTo(n,d,280,dt);n.m.setAngle(Math.sin(now*14)*7);
     if(dist(n,this.fountain)<75){n.angry=0;n.stun=3;n.tripped=true;this.pop(this.fountain.x,this.fountain.y-90,'¡SPLASH!','#4a8fd0');this.pop(n.x,n.y-140,'¡Ay, mis zapatos!','#3c2a21');sfx(300,.5,.12,'sawtooth',80);this.tick('chucho')}
@@ -698,10 +705,11 @@ class Town extends Phaser.Scene{
  upd1(dt,now,o){this.bakeryCust(dt,now);this.barbaCust(dt,now);
   const cn=this.coin;if(cn&&!cn.locked&&!cn.by&&dist(cn,this.tray)<80){cn.locked=true;cn.m.setVisible(false);const im=this.add.image(this.tray.x,this.tray.y-4,'moneda').setScale(SC).setDepth(670);this.trayCoins.push(im);sfx(1300,.06,.06,'sine');this.bq.push('animal')}
   // flour sacks fall and leave a cloud; Don Francisco can't walk through flour without sneezing
-  for(const c of this.clouds){c.t-=dt;c.m.setAlpha(Math.max(0,c.t/6)*.75);if(c.t>0&&!done.sneeze&&this.baker.stun<=0&&Math.abs(this.baker.x-c.x)<100&&Math.abs(this.baker.y-c.y)<60){const b=this.baker;b.stun=3;b.immune=0;for(let k=0;k<3;k++)this.time.delayedCall(k*700,()=>{this.pop(b.x,b.y-140,'¡ACHÚ!','#3c2a21');sfx(400,.15,.12,'sawtooth',150)});this.tick('sneeze')}}
+  for(const c of this.clouds){c.t-=dt;c.m.setAlpha(Math.max(0,c.t/6)*.75);if(c.t>0&&!done.sneeze&&this.baker.stun<=0&&Math.abs(this.baker.x-c.x)<110&&Math.abs(this.baker.y-c.y)<70){this.sneeze(this.baker);this.tick('sneeze')}}
   this.clouds=this.clouds.filter(c=>{if(c.t<=0){c.m.destroy();return false}return true});
   // coatís follow any food and eat it if they catch it
-  for(const c of this.coatis){if(c.stun>0)continue;const f=this.props.filter(q=>q.map===1&&q.food&&!q.locked&&!q.stashed&&q.m.visible&&!(q.by&&!q.by.dog)&&!(q.by?.dog&&q.by.hidden)&&dist(q,c)<230).sort((a,b)=>dist(a,c)-dist(b,c))[0];
+  for(const c of this.coatis){if(c.stun>0)continue;const f=this.props.filter(q=>q.map===1&&(q.food||q.kind==='concha')&&!q.caged&&!q.locked&&!q.stashed&&q.m.visible&&!(q.by&&!q.by.dog)&&!(q.by?.dog&&q.by.hidden)&&dist(q,c)<(c.following?420:280)).sort((a,b)=>dist(a,c)-dist(b,c))[0];
+   const held=f&&f.by?.dog&&(f.by.still||0)<1.5;if(f&&held&&dist(c,f)<50){c.following=true;continue}
    if(f){c.following=true;this.walkTo(c,f,MODE==='easy'?170:205,dt);if(dist(c,f)<30){if(f.by?.dog){f.by.item=null;f.by.stun=.4}f.by=null;f.locked=true;f.m.setVisible(false);this.pop(c.x,c.y-50,'¡ñam!','#8a5a3a');sfx(500,.08,.08,'square')}}else c.following=false}
   if(!done.coatis&&this.coatis.filter(c=>this.inBakery(c)).length>=2){this.baker.stun=3;this.pop(this.baker.x,this.baker.y-150,'¡Coatís en la panadería!','#d8433b');sfx(700,.4,.1,'sawtooth',300);this.tick('coatis')}}
  // ---------- La Casita ----------
