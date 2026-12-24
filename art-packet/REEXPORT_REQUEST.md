@@ -50,3 +50,21 @@ Please re-export with **real transparency** (the figure's own mask from the sour
 - Check on a **dark** background before sending: there should be no dark spots inside the figure.
 
 Also still to fix: `don_basket` still has the waving hand from `don_wave` at its right edge; `paletero_right` contains the paleta hand and part of the next figure; `paletero_offer` shows only half the figure; `paletero_run` contains part of the cart and umbrella; `susana_serving` has a fragment at the right edge.
+
+---
+
+## Round 3 (after `ae6577a`): Susana and the cart are fixed; Don Francisco and the paletero still have see-through aprons
+
+**In the game now:** all six Susana sprites and the paleta cart from round 2 (solid aprons, whole umbrella). Thank you!
+
+**Still see-through** (`docs/progress/reexport/round2-on-dark.jpg`, dark background):
+- **Don Francisco** (all six): big holes in the apron, and **most of the chef's hat is missing** (only scraps of its outline are left).
+- **The paletero** (front, left, right, offer, run): the **whole lower half of the apron** is transparent.
+
+The edge flood-fill leaks into the apron and the hat wherever their outline has a gap, so those white areas count as "outside". Claude tried filling the holes automatically (`auto-fill-attempt.jpg`), but the missing areas are too big to restore without redrawing, so those sprites are not in the game.
+
+**How to fix:** export from the original layer's own transparency (alpha) instead of removing the background afterwards. If the source has a white background baked in, mask each figure by hand, or close the outline gaps before flood-filling, so the apron, the chef's hat and the shirt stay solid. Then check each PNG on a **dark** background: no dark spots anywhere inside the figure.
+
+**Also still to fix in these sets:** `don_basket` and `don_wave` still carry the waving hand / neighbour bits at the edge; `paletero_right`, `paletero_offer` and `paletero_run` still contain pieces of the next drawing (paleta hand, cart, umbrella); `paletero_offer` is half a figure.
+
+**And the pool poses in `reexport2-assets.js`:** `primo_walk_1`, `primo_walk_2`, `primo_swim` and `primo_climb` are empty images, and `primo_balance_1/2` and `primo_fall_1/2` each hold a whole row of figures. One figure per key, please.
