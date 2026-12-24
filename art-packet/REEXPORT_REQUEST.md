@@ -68,3 +68,15 @@ The edge flood-fill leaks into the apron and the hat wherever their outline has 
 **Also still to fix in these sets:** `don_basket` and `don_wave` still carry the waving hand / neighbour bits at the edge; `paletero_right`, `paletero_offer` and `paletero_run` still contain pieces of the next drawing (paleta hand, cart, umbrella); `paletero_offer` is half a figure.
 
 **And the pool poses in `reexport2-assets.js`:** `primo_walk_1`, `primo_walk_2`, `primo_swim` and `primo_climb` are empty images, and `primo_balance_1/2` and `primo_fall_1/2` each hold a whole row of figures. One figure per key, please.
+
+---
+
+## Round 3 delivered (`2fae01e`): in the game now
+
+- **Don Francisco** (front/back/side, basket walk, hands-on-hips when fetching, wave when shooing) and **the paletero** (front/back/side, offer, run): solid aprons and hat. The side views are mirrored for the other direction.
+- **Alex's hammock** with the rope and grab loop: asleep, swaying, rocking hard, tipping out. The loop on the grass is where the animals grab it now.
+- **Pool Carlos v2**: walk, balance, fall, swim, climb, all at one size.
+- **Table**: the baked-in bell was erased from the game copy of `cf_dining_table` (BELL_FIX); only the portable bell remains.
+- Paleta cart: Carlos prefers the **old** cart (`paletero`), so that stays.
+
+**One more piece, please:** an **empty hammock** in the new style (same curved wooden stand and rope/loop as `alex_hammock_rope_sheet`, nobody in it), same size, one figure, 16px padding. After Alex falls out, the game still shows the older post-style `hamaca`.
