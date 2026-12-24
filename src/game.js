@@ -344,7 +344,7 @@ class Town extends Phaser.Scene{
   this.bk={phase:'none',t:0};this.bcusts=[0xffffff,0xffd0a0].map(t=>({m:this.add.image(OX[1]+1000,1450,'town').setOrigin(.5,.9).setScale(SC).setTint(t).setDepth(900),x:OX[1]+1000,y:1450,phase:'off'}));this.bcN=0;this.bcT=2;this.bcust=null;
   this.obsts[1]=[{x:0,y:300,w:2000,h:62},{x:946,y:300,w:28,h:500},{x:0,y:1230,w:2000,h:170},{x:1395,y:592,w:340,h:34},{x:1745,y:626,w:115,h:30},{x:438,y:626,w:184,h:44}].map(b=>({x:b.x+o,y:b.y,w:b.w,h:b.h,wall:true}));
   [[730,455],[760,455],[790,455]].forEach(([x,y])=>this.prop('flour',M,x,y,'pan',{pri:1,onShelf:true}));this.clouds=[];
-  this.baker=this.person('Don Francisco','baker',M,330,600,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});Object.assign(this.baker,{dirs:{front:'lk_don_front',back:'lk_don_back',left:'lk_don_left',right:'lk_don_right'},lkScale:.40});
+  this.baker=this.person('Don Francisco','baker',M,330,600,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});
   // the barbacoa stand, its menu and the picnic terrace
   img('olla',1800,655,.5,.9,655);this.steam2=this.add.particles(0,0,'spark',{x:{min:1765+o,max:1835+o},y:575,speedY:{min:-50,max:-20},scale:{start:.6,end:0},alpha:.5,tint:0xffffff,lifespan:1000,frequency:100}).setDepth(660);
   this.deco('barbastand',M,1565,640);this.add.rectangle(1562+o,621,150,26,0xf6e3b4).setStrokeStyle(3,0x7a3e24).setDepth(641);this.add.text(1562+o,621,'BARBACOA',{font:'bold 36px Georgia',color:'#7a3e24'}).setOrigin(.5).setScale(.5).setDepth(642);this.tray={x:1440+o,y:600};this.plate={x:1690+o,y:600};this.add.image(this.tray.x,this.tray.y+8,'money_tray').setOrigin(.5,.9).setScale(SC*1.7).setDepth(650);this.add.ellipse(this.plate.x,this.plate.y,62,20,0xfff6dd).setDepth(650);
@@ -525,7 +525,7 @@ class Town extends Phaser.Scene{
   at(4700,()=>{cook.look=2.5;cook.lookAt={x:c.x,y:c.y};cook.m.setFlipX(c.x<cook.x);this.pop(cook.x,cook.y-150,'¿¡Eh!? ¿Cómo llegó eso ahí?','#3c2a21');this.recipe.state='done';this.tick('recipe');
    this.tweens.add({targets:[this.servedQ,this.sockBit],alpha:0,delay:1200,duration:600,onComplete:()=>{this.servedQ?.destroy();this.sockBit?.destroy();this.servedQ=null;this.sockBit=null;this.sockOut=false;c.phase='leave'}});
    const s=this.sock;s.locked=false;s.x=s.hx;s.y=s.hy;s.m.setVisible(true).setAlpha(0);this.tweens.add({targets:s.m,alpha:1,delay:1800,duration:600})})}
- breadWalk(){const o=OX[0];this.walker={m:this.add.image(o+925,405,'lk_don_basket').setOrigin(.5,.9).setScale(.40).setDepth(405),b:this.add.image(o+925,405,'canasta').setScale(SC).setDepth(406).setVisible(false),x:o+925,y:405,path:[{x:o+925,y:560},{x:o+1300,y:645},{x:o+1600,y:700},{x:o+2060,y:700}],i:0,drop:0};
+ breadWalk(){const o=OX[0];this.walker={m:this.add.image(o+925,405,'baker').setOrigin(.5,.9).setScale(SC).setDepth(405),b:this.add.image(o+925,405,'canasta').setScale(SC).setDepth(406),x:o+925,y:405,path:[{x:o+925,y:560},{x:o+1300,y:645},{x:o+1600,y:700},{x:o+2060,y:700}],i:0,drop:0};
   this.say('Mmm… ¡huele a pan dulce!',6)}
  // ---------- actions ----------
  woof(i){if(!ac||muted)return;const t0=ac.currentTime,base=i?420:560;

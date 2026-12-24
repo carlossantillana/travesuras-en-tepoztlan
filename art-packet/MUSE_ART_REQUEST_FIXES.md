@@ -173,6 +173,8 @@ The likeness set is in the game (Susana: all six; Don Francisco: front/back/left
 | `paletero_run` | Cut in half (the left part is missing) |
 | `don_wave` | His waving hand was cut off (it ended up at the edge of `don_basket`) |
 | `paleta_cart` | The right half of the umbrella is cut off at the edge of the slice. The game is using the old cart until this comes back |
+| `don_front`, `don_back`, `don_left`, `don_right`, `don_basket` (all Don Francisco) | **His chef's hat is cut off at the top** in every slice. The game is back on the old baker until these come back whole |
+| `susana_*`, `paletero_*` (minor) | These are in the game and look fine, but they also touch the top and bottom edges of their slices (tip of the hair/hat, bottom of the floor shadow). When re-exporting, leave a little padding on every side |
 
 When they arrive: the paletero runs when he chases you and offers the paleta when selling; Don Francisco waves when he shoos you out of the bakery.
 
