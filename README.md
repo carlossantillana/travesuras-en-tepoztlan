@@ -32,3 +32,5 @@ docs/all_scenes.mp4  short clip of all four maps
 
 ## Editing
 Edit `src/`, then run `./build.sh`. After visual changes, run `node tools/export_visuals.js` (needs Playwright) to refresh `docs/`.
+
+## Vibecoded with love.
