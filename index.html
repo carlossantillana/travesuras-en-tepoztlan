@@ -114,8 +114,8 @@ const CH=[[55,59,62],[55,59,62],[50,54,57,60],[50,54,57,60],[55,59,62],[55,59,62
 // background music (Muse): one looping track per map, crossfaded; ducked while the game's own tune plays (chases, the band)
 const BGM_KEYS=['bgm-plaza','bgm-comida','bgm-casita'],bgmEl={};
 function bgm(m,duck){for(let i=0;i<BGM_KEYS.length;i++){const k=BGM_KEYS[i];if(!BGM_TRACKS[k])continue;let a=bgmEl[k];
-  const want=ac&&!muted&&i===m&&(state==='play'||state==='pause'||state==='secret')?(state!=='play'?.18:duck?.1:.5):0;
-  if(!a){if(!want)continue;a=bgmEl[k]=new Audio(BGM_TRACKS[k]);a.loop=true;a.volume=0}
+  const want=ac&&!muted&&i===m&&(state==='play'||state==='pause'||state==='secret')?(state!=='play'?.08:duck?.05:.22):0;
+  if(!a){if(!want)continue;a=bgmEl[k]=new Audio(BGM_TRACKS[k]);a.loop=true;a.volume=0;a.preservesPitch=true;a.playbackRate=.85}
   const v=a.volume+(want-a.volume)*.04;a.volume=Math.max(0,Math.min(1,Math.abs(want-v)<.005?want:v));
   if(want>0&&a.paused)a.play().catch(()=>{});else if(want===0&&a.volume<.01&&!a.paused)a.pause()}}
 function music(on,fast){if(!on||!ac||ac.state!=='running'||muted||state!=='play'){nextT=0;if(!on)STRONG.length=0;return}if(nextT<ac.currentTime)nextT=ac.currentTime+.05;
@@ -260,7 +260,7 @@ class Town extends Phaser.Scene{
  deco(k,map,x,y){return this.spr(k,x+OX[map],y)}
  bush(map,x,y){this.deco('bush',map,x,y+30);this.bushes.push({map,x:x+OX[map],y})}
  walkTo(n,p,sp,dt){if(MODE==='easy'&&!n.dog)sp*=.82;
-  const obs=n.dog?null:(this.obsts||{})[n.map]||null,inside=(b,x,y,m)=>x>b.x-m&&x<b.x+b.w+m&&y>b.y-m&&y<b.y+b.h+m;
+  const obs=n.dog?null:(this.npcObs||this.obsts||{})[n.map]||null,inside=(b,x,y,m)=>x>b.x-m&&x<b.x+b.w+m&&y>b.y-m&&y<b.y+b.h+m;
   if(obs){if(n.detour&&(Math.hypot(n.detour.x-n.x,n.detour.y-n.y)<10||!obs.some(b=>inside(b,n.x+(p.x-n.x)*.2,n.y+(p.y-n.y)*.2,22))))n.detour=null;
    if(!n.detour){const k=Math.hypot(p.x-n.x,p.y-n.y)||1,lx=n.x+(p.x-n.x)/k*Math.min(k,40),ly=n.y+(p.y-n.y)/k*Math.min(k,40),b=obs.find(b=>inside(b,lx,ly,20)&&!inside(b,n.x,n.y,18));
     if(b){const m=30,cross=c=>{for(let k=1;k<10;k++){const x=n.x+(c.x-n.x)*k/10,y=n.y+(c.y-n.y)*k/10;if(inside(b,x,y,4))return true}return false},cs=[[b.x-m,b.y-m],[b.x+b.w+m,b.y-m],[b.x-m,b.y+b.h+m],[b.x+b.w+m,b.y+b.h+m]].map(([x,y])=>({x,y})).filter(c=>Math.hypot(c.x-n.x,c.y-n.y)>12&&!cross(c));n.detour=cs.sort((c1,c2)=>(Math.hypot(c1.x-n.x,c1.y-n.y)+Math.hypot(p.x-c1.x,p.y-c1.y))-(Math.hypot(c2.x-n.x,c2.y-n.y)+Math.hypot(p.x-c2.x,p.y-c2.y)))[0]||null}}
@@ -388,7 +388,7 @@ class Town extends Phaser.Scene{
   this.baker=this.person('Don Francisco','baker',M,330,600,{pers:'grumpy',team:'pan',sight:250,speed:205,check:6,lureDur:2.5,cdBase:3.5,routine:(n,dt,now)=>this.bakerRoutine(n,dt,now)});
   // the barbacoa stand, its menu and the picnic terrace
   img('olla',1800,655,.5,.9,655);this.steam2=this.add.particles(0,0,'spark',{x:{min:1765+o,max:1835+o},y:575,speedY:{min:-50,max:-20},scale:{start:.6,end:0},alpha:.5,tint:0xffffff,lifespan:1000,frequency:100}).setDepth(660);
-  this.deco('barbastand',M,1565,640);this.tray={x:1440+o,y:600};this.plate={x:1690+o,y:600};this.add.image(this.tray.x,this.tray.y+6,'money_tray').setOrigin(.5,.9).setScale(SC*1.1).setDepth(650);this.add.ellipse(this.plate.x,this.plate.y,62,20,0xfff6dd).setDepth(650);
+  this.deco('barbastand',M,1565,640);this.tray={x:1440+o,y:600};this.plate={x:1690+o,y:600};this.add.image(this.tray.x,this.tray.y+8,'money_tray').setOrigin(.5,.9).setScale(SC*1.7).setDepth(650);this.add.ellipse(this.plate.x,this.plate.y,62,20,0xfff6dd).setDepth(650);
   img('menu_board',1300,655,.5,.9,655,S*1.4);this.add.text(1300+o,558,'Taco    $25\nConsomé $30\nKilo   $480',{font:'bold 18px monospace',color:'#fff6dd',align:'left',lineSpacing:6}).setOrigin(.5).setScale(.5).setDepth(656);
   this.bq=[];this.bv={phase:'idle',t:0,who:null};this.trayCoins=[];
   this.barba=this.person('El barbacoyero','barbacoyero',M,1560,545,{pers:'annoyed',sight:0,routine:(n,dt,now)=>this.barbaRoutine(n,dt,now)});
@@ -498,12 +498,21 @@ class Town extends Phaser.Scene{
  create(){G=this;this.hiRes();this.makeArt();
   this.npcs=[];this.props=[];this.bushes=[];this.stashes=[];this.sayT=0;this.M=0;this.leaving=false;
   this.dogs=[0,1].map(i=>({i,dog:true,x:0,y:0,vx:0,vy:0,face:1,m:this.spr('dog'+i,0,0),act:false,was:false,barkWas:false,press:false,moving:false,item:null,stun:0,hidden:false,barkCd:0}));this.dogs[0].m.setScale(SC*1.25);this.dogs[1].m.setScale(SC*.5*1.25);
-  this.build0();this.build1();this.build2();
+  this.build0();this.build1();this.build2();this.solidify();
   this.backs=BACK.map((e,i)=>e&&this.add.text(OX[i]+e.x+70,e.y-70,'← '+LISTS[i-1].name,{font:'bold 22px cursive',color:'#fff6dd',backgroundColor:'#5f8a45',padding:{x:10,y:6}}).setOrigin(.5).setDepth(7000));
   this.exits=EXIT.map((e,i)=>e&&i>0&&this.add.text(OX[i]+e.x,e.y,'→ '+LISTS[i+1].name,{font:'bold 26px cursive',color:'#fff6dd',backgroundColor:'#a4481f',padding:{x:12,y:8}}).setOrigin(.5).setDepth(7000).setVisible(false));
   this.fx=this.add.particles(0,0,'spark',{speed:{min:60,max:200},scale:{start:.8,end:0},lifespan:600,emitting:false}).setDepth(7000);
   let start=0;while(start<LISTS.length-1&&LISTS[start].tasks.filter(k=>done[k]).length>=NEED)start++;this.enter(start);
   this.say('Saturday in Tepoztlán. Everyone is busy. Perfect.')}
+ // furniture footprints: [width fraction, depth, gap above the base]; animals can't walk through these, people still walk their routes
+ solidify(){const R={banca:[.9,28,4],pot_bougainvillea:[.6,22,2],crates:[.85,30,4],tree:[.16,18,2],frutas:[.8,30,4],stool:[.7,16,2],kiosco:[.85,70,6],lamp_post:[.45,12,2],
+   planter_box:[.9,30,4],trash_can:[.7,22,2],bread_shelves:[.85,30,4],oven:[.8,34,4],flourshelf:[.8,24,4],table:[.85,34,4],menu_board:[.45,18,2],mesa2:[.9,40,4],
+   bakery_front_post:[.4,20,2],coati_garden:[.86,88,8],agave_pot:[.6,20,2],car:[.9,44,4],grill:[.8,26,4],umbrella:[.1,10,2],lounger:[.9,24,4],wicker_chair:[.8,22,2],puesto:[.9,14,16]};
+  const skip=new Set([...this.npcs.map(n=>n.m),...this.props.map(q=>q.m),...this.dogs.map(d=>d.m)]);
+  for(const c of this.children.list){if(c.type!=='Image'||skip.has(c)||!c.visible||c.depth<100||c.depth>=5000)continue;const k=c.texture.key.replace(/_\d$/,''),f=R[k];if(!f)continue;
+   const m=c.x<OX[1]-50?0:c.x<OX[2]-50?1:2;if(m===0&&k==='banca')continue;const w=c.displayWidth*f[0],bot=c.y-f[2];this.obsts[m].push({x:c.x-w/2,y:bot-f[1],w,h:f[1],wall:true,furn:true})}
+  for(const x of[1470,1770])this.obsts[2].push({x:x-12+OX[2],y:1132,w:24,h:16,wall:true,furn:true});
+  this.npcObs=this.obsts.map?null:Object.fromEntries(Object.entries(this.obsts).map(([k,v])=>[k,v.filter(b=>!b.furn)]))}
  enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
   const cam=this.cameras.main;cam.setBounds(OX[i],0,MW,MH).centerOn(OX[i]+s.x,s.y);cam.fadeIn(500);this.list();if(i>0)this.say('¡'+LISTS[i].name+'!',4)}
  list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=NEED)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')}});$('list').innerHTML=h}
@@ -560,7 +569,7 @@ class Town extends Phaser.Scene{
    g.gain.setValueAtTime(.0001,t+d0);g.gain.linearRampToValueAtTime(.35,t+d0+.06);g.gain.setValueAtTime(.3,t+d0+len*.6);g.gain.exponentialRampToValueAtTime(.001,t+d0+len);
    for(const x of[o,o2,l]){x.start(t+d0);x.stop(t+d0+len+.02)}}}
  bark(d){if(d.i)this.meow();else this.woof(0);this.pop(d.x+d.face*30,d.y-95,d.i?'¡Miau!':'¡Guau!',d.i?'#6b6e77':'#a4481f');const ring=this.add.circle(d.x+d.face*50,d.y-25,14).setStrokeStyle(5,0xfff6dd).setDepth(6000);this.tweens.add({targets:ring,scale:8,alpha:0,duration:450,onComplete:()=>ring.destroy()});
-  if(this.M===2&&dist(d,{x:965+OX[2],y:480})<260){const ok=offBeat()<.12;this.pop(d.x,d.y-70,'♪',ok?'#3fbf74':'#d8433b');if(ok){this.groove++;this.grooved[d.i]++}else this.groove=Math.max(0,this.groove-2);
+  if(this.M===2&&dist(d,{x:965+OX[2],y:480})<260){const ok=offBeat()<.12;this.pop(d.x,d.y-70,'♪',ok?'#3fbf74':'#d8433b');if(ok){this.groove++;this.grooved[d.i]++;if(PLAYERS===1){const f=this.dogs[1-d.i];this.grooved[f.i]++;this.pop(f.x,f.y-70,'♪','#3fbf74')}}else this.groove=Math.max(0,this.groove-2);
    if(this.groove>=8&&this.grooved.every(g=>g>=3)&&!done.march){this.tick('march');this.band.forEach(m=>m.setTint(0xfff1a8));this.pop(905+OX[2],300,'Alex y Alejandro: ¡Ándale, una marcha!','#3c2a21')}}
   if(this.M===0&&this.pc&&this.pc.phase==='leave'&&this.pc.has&&dist(d,this.pc)<190&&!this.pc.fumble){const c=this.pc,p=this.paleta;c.has.destroy();c.has=null;c.fumble=true;c.phase='fumbled';c.t=1.2;
    p.team=null;p.locked=false;p.by=null;p.x=c.x+30;p.y=c.y+10;p.m.setVisible(true).setAlpha(1).setScale(SC).setAngle(80);this.pop(c.x,c.y-130,'¡Ay, mi paleta!','#d8433b');sfx(500,.15,.1,'triangle',200)}

@@ -55,3 +55,16 @@ The edge kit is in the game and looks great. Three of the new images are **cut o
 | `money_tray` | **New.** The payment tray on El barbacoyero's counter, where you drop the coin. Right now it's a plain brown oval. Carlos: "needs to look more like a money tray": a small shallow wooden or tin tray, maybe with a little coin dish or a hand-written "Pague aquí" card, seen from the front at 3/4 like the rest of the counter. Empty (the game draws the coins in it) | 60×24 | 120×48 |
 
 Rule for everything: leave at least 4 px (at 2×) of transparent space around the drawing, except for pieces that are meant to tile (the side walls tile top to bottom, `front_wall` left to right).
+
+---
+
+## 4. Round 3 (Dec 24): Syd is a woman
+
+Carlos: **Syd is female and should wear a rust / orange dress.** In the game she's the one grilling at the asador in La Casita (the hose task: "Put out Syd's asador"). Right now she uses the `beto` sprite, a man in an apron, so she needs her own sprite.
+
+| Key | What | Game size | Deliver |
+|---|---|---|---|
+| `syd` | Syd standing at her grill: a woman in a **rust / burnt-orange dress** (an apron over it is fine), holding grill tongs, facing right in the same 3/4 view and proportions as the other townsfolk (Vicky, Don Francisco, Susana). Friendly, same dot-eye detail level. Padding on all sides | 56×96 | 112×192 |
+| `syd_wet` (optional) | The same pose, startled and dripping after the hose hits the grill | 56×96 | 112×192 |
+
+Claude will swap `beto` for `syd` in La Casita once it's in the repo.
