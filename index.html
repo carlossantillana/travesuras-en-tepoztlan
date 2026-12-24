@@ -46,12 +46,11 @@ button.focus{outline:4px solid #f2c14e;outline-offset:3px;transform:scale(1.07)}
 <button id="again2">Play again</button><p class="tip">Press A or Start to play again</p></div>
 <div id="levels" hidden><h2>🛸 Secret level select</h2><div id="lvlist"></div><p class="tip">↑↓ choose · A / Enter go · B / Esc close</p></div>
 <div id="menu"><div style="height:46px"></div><h1 id="head">Travesuras en Tepoztlán</h1>
-<p id="msg">Saturday in Tepoztlán. The mercado is full, the Chinelos are dancing, and Dory and Felix have a list of travesuras. Most of it takes both of you.</p>
+<p id="msg">Saturday in Tepoztlán. The mercado is full, the Chinelos are dancing, and Dory and Felix have a list of travesuras.</p>
 <table><tr><th></th><th>Move</th><th>Action (grab, drop, tug)</th><th>Bark / meow</th><th>Zoomies</th></tr>
-<tr><td>Dory</td><td>W A S D</td><td>E</td><td>Q</td><td>Left Shift</td></tr>
-<tr><td>Felix</td><td>Arrows</td><td>.</td><td>/</td><td>Right Shift</td></tr>
+<tr><td>Keyboard</td><td>W A S D or arrows</td><td>E</td><td>Q</td><td>Shift</td></tr>
 <tr><td>Controller</td><td>Left stick or D-pad</td><td>A</td><td>B or X</td><td>RT or RB</td></tr></table>
-<p>Action grabs and drops (and holds things open). Stash your loot in <b>tu plato</b>. Esc or Start pauses, M mutes. Playing alone? Choose 1 jugador and switch animals with Tab or Y.</p>
+<p>Action grabs and drops (and holds things open). Esc or Start pauses, M mutes. Playing alone? Choose 1 jugador and switch animals with Tab or Y.</p>
 <div id="players"><button data-p="1">1 jugador</button><button data-p="2">2 jugadores</button><small>1 jugador: you control one animal and the other follows. Switch with Tab (Y on a controller).</small></div>
 <div id="diff"><button data-d="easy">Fácil</button><button data-d="normal">Normal</button><small>Fácil: slower townsfolk, no flying chanclas</small></div>
 <p class="tip">Controllers wake up when you press any button on them. In menus: ↑↓ to move, ←→ to change, A to choose.</p>
@@ -293,7 +292,7 @@ class Town extends Phaser.Scene{
  free(p){return!p.by&&!p.locked&&p.m.visible}
  dogHeld(p){return!!p.by?.dog}
  misplaced(p){return!p.stashed&&!p.locked&&p.m.visible&&(this.dogHeld(p)||(!p.by&&dist(p,{x:p.hx,y:p.hy})>45))}
- sees(n,p){if(n.busy||n.sight<=0)return false;if(p.by?.dog&&p.by.hidden)return false;return dist(n,p)<n.sight*(p.pri>=3?1.3:1)}
+ sees(n,p){const mine=n===this.vendor&&p===this.paleta&&p.by?.dog;if((n.busy&&!mine)||n.sight<=0)return false;if(mine&&!p.by.hidden)return dist(n,p)<420;if(p.by?.dog&&p.by.hidden)return false;return dist(n,p)<n.sight*(p.pri>=3?1.3:1)}
  pop(x,y,t,col='#d8433b'){const m=this.add.text(x,y,t,{font:'bold 26px cursive',color:col,stroke:'#fff6dd',strokeThickness:6}).setOrigin(.5).setDepth(8000);this.tweens.add({targets:m,y:y-60,alpha:0,duration:1100,onComplete:()=>m.destroy()})}
  knock(d){if(d.item){const p=d.item;d.item=null;p.by=null;p.x=d.x;p.y=d.y+8}}
  say(t,s=4){$('say').textContent=t;this.sayT=s}
@@ -739,7 +738,7 @@ class Town extends Phaser.Scene{
   // paleta customers come and go; Vicky serves each one the same way
   this.palCust(dt,now);
   this.bubble.setY(470+Math.sin(now*2)*6).setVisible(!done.delivery);
-  const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&dist(pl.by,this.kidB)<90){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
+  const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&Math.abs(pl.by.x-this.kidB.x)<150&&pl.by.y-this.kidB.y>-120&&pl.by.y-this.kidB.y<240){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
   // El globero gets hungry: a quesadilla left near him becomes his lunch
   const S=this.sale,gl=this.globero,stand={x:1030+o,y:600},atCart=gl.st==='routine'&&gl.stun<=0&&dist(gl,{x:940+o,y:590})<25;if(atCart||S.phase==='wait'||S.phase==='leave'||S.phase==='leave2'||S.phase==='float')S.t-=dt;
   if(S.phase==='wait'&&S.t<=0&&gl.st==='routine'&&gl.stun<=0){S.kid=this.saleKids[S.n++%2];S.kid.setPosition(o+2050,700).setDepth(900);S.phase='walk'}

@@ -233,7 +233,7 @@ class Town extends Phaser.Scene{
  free(p){return!p.by&&!p.locked&&p.m.visible}
  dogHeld(p){return!!p.by?.dog}
  misplaced(p){return!p.stashed&&!p.locked&&p.m.visible&&(this.dogHeld(p)||(!p.by&&dist(p,{x:p.hx,y:p.hy})>45))}
- sees(n,p){if(n.busy||n.sight<=0)return false;if(p.by?.dog&&p.by.hidden)return false;return dist(n,p)<n.sight*(p.pri>=3?1.3:1)}
+ sees(n,p){const mine=n===this.vendor&&p===this.paleta&&p.by?.dog;if((n.busy&&!mine)||n.sight<=0)return false;if(mine&&!p.by.hidden)return dist(n,p)<420;if(p.by?.dog&&p.by.hidden)return false;return dist(n,p)<n.sight*(p.pri>=3?1.3:1)}
  pop(x,y,t,col='#d8433b'){const m=this.add.text(x,y,t,{font:'bold 26px cursive',color:col,stroke:'#fff6dd',strokeThickness:6}).setOrigin(.5).setDepth(8000);this.tweens.add({targets:m,y:y-60,alpha:0,duration:1100,onComplete:()=>m.destroy()})}
  knock(d){if(d.item){const p=d.item;d.item=null;p.by=null;p.x=d.x;p.y=d.y+8}}
  say(t,s=4){$('say').textContent=t;this.sayT=s}
@@ -679,7 +679,7 @@ class Town extends Phaser.Scene{
   // paleta customers come and go; Vicky serves each one the same way
   this.palCust(dt,now);
   this.bubble.setY(470+Math.sin(now*2)*6).setVisible(!done.delivery);
-  const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&dist(pl.by,this.kidB)<90){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
+  const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&Math.abs(pl.by.x-this.kidB.x)<150&&pl.by.y-this.kidB.y>-120&&pl.by.y-this.kidB.y<240){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
   // El globero gets hungry: a quesadilla left near him becomes his lunch
   const S=this.sale,gl=this.globero,stand={x:1030+o,y:600},atCart=gl.st==='routine'&&gl.stun<=0&&dist(gl,{x:940+o,y:590})<25;if(atCart||S.phase==='wait'||S.phase==='leave'||S.phase==='leave2'||S.phase==='float')S.t-=dt;
   if(S.phase==='wait'&&S.t<=0&&gl.st==='routine'&&gl.stun<=0){S.kid=this.saleKids[S.n++%2];S.kid.setPosition(o+2050,700).setDepth(900);S.phase='walk'}
