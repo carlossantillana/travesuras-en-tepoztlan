@@ -25,8 +25,8 @@ let PLAYERS=2,ACT=0;try{PLAYERS=+localStorage.getItem('tt-players')||2}catch(e){
 function input1(){const a=input(0),b=input(1);const p=pads();let r={x:a.x||b.x,y:a.y||b.y,grab:a.grab||b.grab,bark:a.bark||b.bark,run:a.run||b.run};
  for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1)||bt(2);r.run=r.run||bt(7)||bt(5)}
  const m=Math.hypot(r.x,r.y);if(m>1){r.x/=m;r.y/=m}r.any=!!(r.x||r.y||r.grab||r.bark);return r}
-const done={},down={};try{Object.assign(done,JSON.parse(localStorage.getItem('tt-done')||'{}'))}catch(e){}
-const saveDone=()=>{try{localStorage.setItem('tt-done',JSON.stringify(done))}catch(e){}};
+const done={},down={};try{localStorage.removeItem('tt-done')}catch(e){}  // no saved progress: every load starts fresh
+const saveDone=()=>{};
 // if anything ever goes wrong, say so on screen (and how to recover) instead of silently freezing
 addEventListener('error',e=>{const m=(e.message||'error')+' @'+(e.lineno||'?');try{localStorage.setItem('tt-lasterr',m)}catch(x){}const d=$('oops')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'oops'}));d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;background:#fff6dd;border:3px solid #d8433b;border-radius:12px;padding:8px 14px;font:14px Georgia;color:#3c2a21;max-width:80%';d.textContent='Oops, the game hit an error: '+m+'. Press R to restart (your progress is saved).'});
 addEventListener('keydown',e=>{if(e.code==='KeyR'&&$('oops')){location.reload()}});let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
