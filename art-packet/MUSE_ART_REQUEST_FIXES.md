@@ -147,15 +147,15 @@ The same would help for the other family members if Mirella wants real motion in
 
 ### C. The young man at the pool (family_3), so the splash reads
 
-Carlos: "the person around the pool is just holding a jacket in their arms, they don't look like they are off balance." `family_3` is a standing pose holding a jacket and shoes; the game can only tilt it. Same man (glasses, short black hair, green T-shirt, jeans, white sneakers), same flat style, transparent with padding, about 380×1060 at 2× unless noted:
+Carlos: "the person around the pool is just holding a jacket in their arms, they don't look like they are off balance." `family_3` is a standing pose holding a jacket and shoes; the game can only tilt it. Same man (glasses, short black hair, green T-shirt, jeans, white sneakers; **no jacket, nothing in his hands** in any pose), same flat style, transparent with padding, about 380×1060 at 2× unless noted:
 
 | Key | What |
 |---|---|
-| `primo_walk_1`, `primo_walk_2` | Strolling along the pool edge, relaxed, hands free (jacket and shoes tucked under one arm is fine), side view facing right |
+| `primo_walk_1`, `primo_walk_2` | Strolling along the pool edge, relaxed, arms swinging, side view facing right. **Not holding a jacket or shoes** (Carlos): nothing in his hands at all, sneakers on his feet |
 | `primo_balance_1`, `primo_balance_2` | **Clearly off balance at the edge**: arms windmilling, leaning back over the water, one foot slipping off the edge, eyes wide, sweat drops. Two frames with the arms in different positions so the game can alternate them fast |
-| `primo_fall` | Falling backwards into the pool: arms up, sneakers in the air, jacket flying |
+| `primo_fall_1`, `primo_fall_2` | Falling backwards into the pool with **arms flailing** (Carlos): arms whirling above his head, legs kicking up, mouth open, glasses flying off. Two frames with the arms in clearly different positions so the game can alternate them fast during the fall for a flailing animation. No jacket or shoes in his hands |
 | `primo_swim` | In the water from the shoulders up, hair wet and flat, glasses crooked, spitting water. **No water drawn** (the game shows the pool's own water and ripples around him) | 
 | `primo_climb` | Climbing out, dripping, grumpy |
 | `primo_seated` | Seated at the table, front view (the table hides his legs), still a bit wet |
 
-How the game will use them: `primo_walk` while he strolls; `primo_balance_1/2` alternating during the ~2 s window when a bark works (with the yellow ring and "!"); a bark then plays `primo_fall` into the pool, `primo_swim` with ripples to the edge, `primo_climb`, then back to walking.
+How the game will use them: `primo_walk` while he strolls; `primo_balance_1/2` alternating during the ~2 s window when a bark works (with the yellow ring and "!"); a bark then plays `primo_fall_1/2` alternating (arms flailing) as he arcs into the pool, `primo_swim` with ripples to the edge, `primo_climb`, then back to walking.
