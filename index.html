@@ -85,7 +85,8 @@ let PLAYERS=2,ACT=0;try{PLAYERS=+localStorage.getItem('tt-players')||2}catch(e){
 function input1(){const a=input(0),b=input(1);const p=pads();let r={x:a.x||b.x,y:a.y||b.y,grab:a.grab||b.grab,bark:a.bark||b.bark,run:a.run||b.run};
  for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1)||bt(2);r.run=r.run||bt(7)||bt(5)}
  const m=Math.hypot(r.x,r.y);if(m>1){r.x/=m;r.y/=m}r.any=!!(r.x||r.y||r.grab||r.bark);return r}
-const done={},down={};let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
+const done={},down={};try{Object.assign(done,JSON.parse(localStorage.getItem('tt-done')||'{}'))}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('tt-done',JSON.stringify(done))}catch(e){}};let G,state='menu',ac=null,wasStart=false,muted=false,beat=0,nextT=0;
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
@@ -102,7 +103,7 @@ addEventListener('keyup',e=>down[e.code]=false);
 addEventListener('keydown',e=>{if(e.code==='Tab'&&state==='play'){e.preventDefault();if(PLAYERS===1&&!e.repeat&&G)G.swap()}});
 function restart(){state='over';$('go').onclick()}
 function menu(h,m,b){$('again').hidden=b!=='Resume';state=b==='Resume'?'pause':'over';$('head').textContent=h;$('msg').textContent=m;$('go').textContent=b;$('menu').style.display='block'}
-$('go').onclick=()=>{if(G?.dogs)for(const d of G.dogs)d.was=true;audio();if(!G)return;if(state==='over'){for(const k in done)delete done[k];G.scene.restart()}for(const k in down)down[k]=false;$('menu').style.display='none';$('list').style.display='block';$('go').blur();state='play';G.list()};
+$('go').onclick=()=>{if(G?.dogs)for(const d of G.dogs)d.was=true;audio();if(!G)return;if(state==='over'){for(const k in done)delete done[k];saveDone();G.scene.restart()}for(const k in down)down[k]=false;$('menu').style.display='none';$('list').style.display='block';$('go').blur();state='play';G.list()};
 $('again').onclick=restart;
 // the opening cutscene (Muse's first cut): plays before a new game; Skip button, any key, a click or A/Start skips it
 let introEnd=null,introWas=true;
@@ -503,7 +504,8 @@ class Town extends Phaser.Scene{
   const DECK=[[875,630],[725,652],[619,686],[561,731],[536,776],[564,840],[630,890],[745,937],[910,969],[1068,964],[1177,938],[1264,892],[1310,833],[1296,793],[1249,758],[1119,715],[1061,680]],WATER={2:[719,698],3:[663,733],4:[638,769],7:[818,885],8:[930,896],11:[1174,857],12:[1212,813],13:[1196,781]};
   this.vicky={x:DECK[4][0]+o,y:DECK[4][1],i:4,dir:1,mode:'walk',t:0,bal:[3,8,12],deck:DECK.map(([x,y])=>({x:x+o,y})),water:Object.fromEntries(Object.entries(WATER).map(([k,[x,y]])=>[k,{x:x+o,y}])),ladder:{water:{x:820+o,y:679},deck:{x:725+o,y:652},i:1},
    m:img('cf_npc_balancing',DECK[4][0],DECK[4][1],.5,.9,DECK[4][1],.55),note:this.add.text(0,0,'',{font:'bold 18px cursive',color:'#3c2a21',stroke:'#fff6dd',strokeThickness:5}).setOrigin(.5).setDepth(7000)};
-  this.tio={m:null,fallen:null};this.family=[];}
+  this.tio={m:null,fallen:null};this.family=[];
+  if(done.rock){const H=this.ham;H.mode='fallen';H.mid.setVisible(false);this.tio.fallen=this.add.image(H.mid.x+40,H.y+40,'cf_hammock_swinging').setOrigin(.5,.9).setScale(1.05).setDepth(H.y+40).setAngle(12)}}
  // the pool, drawn from Muse's tiles: terracotta deck, water, mosaic band and coping bent along the kidney outline
  poolArt(){const o=OX[2],K=2,pad=120,xs=POOL.filter((v,i)=>!(i%2)),ys=POOL.filter((v,i)=>i%2),x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)+pad-x0,h=Math.max(...ys)+pad-y0;
   const t=this.freshCanvas('pool2',w*K,h*K),c=t.getContext(),im=k=>this.textures.get(k).getSourceImage();
@@ -529,9 +531,9 @@ class Town extends Phaser.Scene{
   this.dogs=[0,1].map(i=>({i,dog:true,x:0,y:0,vx:0,vy:0,face:1,m:this.spr('dog'+i,0,0),act:false,was:false,barkWas:false,press:false,moving:false,item:null,stun:0,hidden:false,barkCd:0}));this.dogs[0].m.setScale(SC*1.25);this.dogs[1].m.setScale(SC*.5*1.25);
   this.build0();this.build1();this.build2();this.solidify();
   this.backs=BACK.map((e,i)=>e&&this.add.text(OX[i]+e.x+70,e.y-70,'← '+LISTS[i-1].name,{font:'bold 22px cursive',color:'#fff6dd',backgroundColor:'#5f8a45',padding:{x:10,y:6}}).setOrigin(.5).setDepth(7000));
-  this.exits=EXIT.map((e,i)=>e&&i>0&&this.add.text(OX[i]+e.x,e.y,'→ '+LISTS[i+1].name,{font:'bold 26px cursive',color:'#fff6dd',backgroundColor:'#a4481f',padding:{x:12,y:8}}).setOrigin(.5).setDepth(7000).setVisible(false));
+  this.exits=EXIT.map((e,i)=>e&&this.add.text(OX[i]+e.x-(i===0?110:0),e.y-(i===0?40:0),'→ '+LISTS[i+1].name,{font:'bold 26px cursive',color:'#fff6dd',backgroundColor:'#a4481f',padding:{x:12,y:8}}).setOrigin(.5).setDepth(7000).setVisible(false));
   this.fx=this.add.particles(0,0,'spark',{speed:{min:60,max:200},scale:{start:.8,end:0},lifespan:600,emitting:false}).setDepth(7000);
-  let start=0;while(start<LISTS.length-1&&LISTS[start].tasks.filter(k=>done[k]).length>=NEED)start++;this.enter(start);
+  let start=0;while(start<LISTS.length-1&&LISTS[start].tasks.filter(k=>done[k]).length>=LISTS[start].tasks.length)start++;this.enter(start);
   this.say('Saturday in Tepoztlán. Everyone is busy. Perfect.')}
  // furniture footprints: [width fraction, depth, gap above the base]; animals can't walk through these, people still walk their routes
  solidify(){const R={banca:[.9,28,4],pot_bougainvillea:[.6,22,2],crates:[.85,30,4],tree:[.16,18,2],frutas:[.8,30,4],stool:[.7,16,2],kiosco:[.85,70,6],lamp_post:[.45,12,2],
@@ -544,10 +546,10 @@ class Town extends Phaser.Scene{
   this.npcObs=this.obsts.map?null:Object.fromEntries(Object.entries(this.obsts).map(([k,v])=>[k,v.filter(b=>!b.furn)]))}
  enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.rope=false;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
   const cam=this.cameras.main;cam.setBounds(OX[i],0,MW,MH).centerOn(OX[i]+s.x,s.y);cam.fadeIn(500);this.list();if(i>0)this.say('¡'+LISTS[i].name+'!',4)}
- list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=NEED)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.filter(k=>k!=='comer'||(done.splash&&done.rock)).map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')}});$('list').innerHTML=h}
+ list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=L.tasks.length)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.filter(k=>k!=='comer'||(done.splash&&done.rock)).map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')}});$('list').innerHTML=h}
  concN(){return this.props?this.props.filter(q=>q.stashed&&q.kind==='concha').length:0}
- tick(k){if(done[k]||!TASKS[k])return;done[k]=true;sfx(523,.15,.1,'square');sfx(784,.4,.08,'sine');this.say('¡Listo! '+TASKS[k],5);this.list();
-  const L=LISTS[this.M];if(L.tasks.includes(k)&&L.tasks.filter(q=>done[q]).length===NEED){if(this.M===0)this.time.delayedCall(1200,()=>this.breadWalk());if(this.M===1)this.time.delayedCall(900,()=>{if(this.M===1)this.bellsOfOne()})}}
+ tick(k){if(done[k]||!TASKS[k])return;done[k]=true;saveDone();sfx(523,.15,.1,'square');sfx(784,.4,.08,'sine');this.say('¡Listo! '+TASKS[k],5);this.list();
+  const L=LISTS[this.M];if(L.tasks.includes(k)&&L.tasks.filter(q=>done[q]).length===L.tasks.length){if(this.M===0)this.time.delayedCall(1200,()=>this.breadWalk());if(this.M===1)this.time.delayedCall(900,()=>{if(this.M===1)this.bellsOfOne()})}}
  susana(n,dt,now){const Q=this.qs,o=OX[0],prep={x:1515+o,y:478},comal={x:1290+o,y:478},c=this.cust;n.busy=false;
   const flip=()=>{if(!this.flipping&&Math.random()<dt*1.5){this.flipping=true;this.tweens.add({targets:this.onComal,scaleY:-SC*1.1,y:410,duration:250,yoyo:true,onComplete:()=>{this.flipping=false;this.onComal.setScale(SC*1.1).setY(450)}})}};
   if(Q.phase==='idle'){if(this.walkTo(n,comal,90,dt)){n.busy=true;n.m.setFlipX(true);n.note='';flip()}if(c&&c.phase==='waiting'){Q.phase='prep';Q.t=3}}
@@ -679,7 +681,7 @@ class Town extends Phaser.Scene{
   // exits: forward once 3 tasks are done here, and always back to the previous place
   this.grace=(this.grace||0)-dt;const bk=this.fin?null:BACK[M];
   if(bk&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+bk.x),d.y-bk.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);const back=EXIT[M-1];this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M-1,{x:back.x-170,y:back.y})})}
-  const ex=EXIT[M],open=LISTS[M].tasks.filter(k=>done[k]).length>=NEED;if(ex){this.exits[M]&&this.exits[M].setVisible(open).setScale(open?1+Math.sin(now*4)*.05:1);
+  const ex=EXIT[M],open=LISTS[M].tasks.filter(k=>done[k]).length>=LISTS[M].tasks.length;if(ex){this.exits[M]&&this.exits[M].setVisible(open).setScale(open?1+Math.sin(now*4)*.05:1);
    if(open&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+ex.x),d.y-ex.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M+1)})}}
   this.tether();this.wallClip();if(PLAYERS===1)this.unstick(dt);else if(this.soloMark)this.soloMark.setVisible(false);
   for(const d of this.dogs)d.m.setPosition(d.x,d.y-(d.moving?Math.abs(Math.sin(now*16))*5:0)).setFlipX(d.face<0).setDepth(d.y).setAlpha(d.hidden?.55:1).setAngle(d.stun>0?Math.sin(now*40)*12:0).setTint(d.stun>0?0xffb0b0:d.swim?0xa8d8ff:0xffffff);
@@ -803,7 +805,7 @@ class Town extends Phaser.Scene{
     this.pop(C.x,C.y-140,'¡A comer! ¡Toquen la campana!','#3c2a21');this.say('El cocinero: "¡A comer! Toquen la campana para que vengan todos."',6);sfx(784,.2,.08,'triangle');this.list()}else{C.x+=dx/k*150*dt;C.y+=dy/k*150*dt;this.cookM.setFlipX(dx<0)}this.cookM.setPosition(C.x,C.y).setDepth(C.y)}
   if(this.bell&&!this.bell.by&&!this.bell.locked){this.bell.m.setScale(.3);if(!this.bellT||this.bellT<now){this.bellT=now+1.6;this.tweens.add({targets:this.bell.m,angle:{from:-12,to:12},duration:120,yoyo:true,repeat:1})}}
   // family walking to their seats
-  for(const n of this.family){if(!n.dine||n.seated)continue;if(n.arrived||dist(n,n.dine)<20){n.x=n.dine.x;n.y=n.dine.y;n.seated=true;n.st='seated';if(n===this.tio.walker){n.m.setVisible(false);this.tio.eat=this.add.image(n.dine.x,n.dine.y,'cf_npc_eating').setOrigin(.5,.9).setScale(.55).setDepth(n.dine.y)}}}
+  for(const n of this.family){if(!n.dine||n.seated)continue;if(n.arrived||dist(n,n.dine)<20){n.x=n.dine.x;n.y=n.dine.y;n.seated=true;n.st='seated'}}
   if(!done.comer&&this.bell){const all=this.familyAll();if(all.length&&all.every(n=>n.seated||n.mode==='seated')){this.bell.locked=true;this.bell.by&&(this.bell.by.item=null);this.bell.by=null;this.bell.m.setVisible(false);this.tick('comer');this.finale()}}}
  // La Plaza de Comida is done: the church bell rings one o'clock, Dory and Felix look at each other and think of La Casita, and the camera shows the way
  bellsOfOne(){const o=OX[1],[a,b]=this.dogs;this.cine=true;
@@ -827,7 +829,10 @@ class Town extends Phaser.Scene{
   const o=OX[2],free=()=>this.seats.find(s=>!s.taken),bubble=(x,y)=>{const b=this.add.image(x,y,'cf_thought_bubble_taco').setOrigin(.5,1).setScale(.35).setDepth(7500);this.tweens.add({targets:b,y:y-20,alpha:0,delay:1800,duration:700,onComplete:()=>b.destroy()})};
   const R=240,V=this.vicky;
   if(!V.called&&(V.mode==='walk'||V.mode==='balance')&&dist(V,d)<R){V.called=true;const s=free();s.taken=true;V.seat=s;V.mode='dine';V.m.setAngle(0);bubble(V.x,V.y-110)}
-  if(this.ham.mode==='fallen'&&this.tio.fallen&&!this.tio.walker&&dist(this.tio.fallen,d)<R){const f=this.tio.fallen;f.setVisible(false);const n=this.tio.walker=this.person('El tío','abuelo',2,f.x-o,f.y,{sight:0,pers:'patient'});n.dine=this.tioSeat;n.routine=(n,dt)=>{if(!n.seated&&this.walkTo(n,n.dine,120,dt))n.arrived=true};this.family.push(n);bubble(f.x,f.y-110)}
+  if(this.ham.mode==='fallen'&&this.tio.fallen&&!this.tio.walker&&dist(this.tio.fallen,d)<R){const f=this.tio.fallen,T=this.tioSeat;bubble(f.x,f.y-110);
+   // the same tío all the way (no other sprite): he gets up in a puff of dust and shows up at the table eating
+   const n=this.tio.walker={name:'El tío',x:T.x,y:T.y,seated:false,dine:T};this.time.delayedCall(900,()=>{this.fx.explode(16,f.x,f.y-40);this.tweens.add({targets:f,alpha:0,duration:350,onComplete:()=>f.setVisible(false)});
+    this.time.delayedCall(700,()=>{this.fx.explode(12,T.x,T.y-50);const e=this.tio.eat=this.add.image(T.x,T.y,'cf_npc_eating').setOrigin(.5,.9).setScale(.55).setDepth(T.y).setAlpha(0);this.tweens.add({targets:e,alpha:1,duration:350});n.seated=true;this.pop(T.x,T.y-120,'¡Ya voy, ya voy!','#3c2a21')})})}
   for(const n of[...this.band,this.beto,this.host,...this.mimis]){if(n.dine||dist(n,d)>R)continue;const s=free();if(!s)break;s.taken=true;n.dine={x:s.x,y:s.y};n.routine=(n,dt)=>{if(!n.seated&&this.walkTo(n,n.dine,140,dt))n.arrived=true};this.family.push(n);bubble(n.x,n.y-(n.human?120:80))}
   this.list()}
  // the ending: everybody eats, then remembers the wedding and rushes out; Dory and Felix follow
@@ -836,7 +841,7 @@ class Town extends Phaser.Scene{
   all.forEach((n,i)=>say(['¡Qué rico!','¡Mmm!','¡Está buenísimo!','¡Provecho!'][i%4],400+i*350,n.x,n.y-130,'#3fbf74'));say('¡Buen provecho!',300,this.cookS.x,this.cookS.y-140);
   this.time.delayedCall(4200,()=>{this.say('¡Ya casi son las dos! ¡Nos tenemos que ir a la boda!',6);this.pop(this.host.x,this.host.y-150,'¡Ya casi son las dos!','#d8433b');sfx(700,.3,.1,'square',900);
    this.cameras.main.shake(200,.004)});
-  this.time.delayedCall(6000,()=>{for(const n of all){n.seated=false;if(n===this.vicky){n.mode='leave';continue}if(n===this.tio.walker){this.tio.eat?.destroy();n.m.setVisible(true)}n.dine=null;n.st='routine';n.routine=(n,dt)=>this.walkTo(n,this.exitPt,260,dt)}
+  this.time.delayedCall(6000,()=>{for(const n of all){n.seated=false;if(n===this.vicky){n.mode='leave';continue}if(n===this.tio.walker){const e=this.tio.eat;if(e){this.fx.explode(12,e.x,e.y-50);this.tweens.add({targets:e,alpha:0,duration:400})}continue}n.dine=null;n.st='routine';n.routine=(n,dt)=>this.walkTo(n,this.exitPt,260,dt)}
    const ck=this.cookS;ck.phase='leave';this.tweens.add({targets:ck,x:this.exitPt.x,y:this.exitPt.y,duration:3200,onUpdate:()=>this.cookM.setPosition(ck.x,ck.y).setFlipX(true).setDepth(ck.y)})});
   this.time.delayedCall(7000,()=>{for(const d of this.dogs)this.pop(d.x,d.y-90,'¡je, je!','#a4481f');this.finWalk=true});
   this.time.delayedCall(9800,()=>{this.cameras.main.fadeOut(1500);this.time.delayedCall(1600,()=>showEnd())})}
@@ -867,7 +872,7 @@ function menuNav(){const l=pads(),any=n=>l.some(p=>p.buttons[n]?.pressed),ax=l.r
  const show=state!=='play'&&l.length>0;document.querySelectorAll('#players button').forEach(b=>b.classList.toggle('focus',show&&mf===0&&+b.dataset.p===PLAYERS));document.querySelectorAll('#diff button').forEach(b=>b.classList.toggle('focus',show&&mf===1&&b.dataset.d===MODE));btns.forEach((b,i)=>b.classList.toggle('focus',show&&mf===2&&i===mb))}
 // secret level select: press both sticks in (L3+R3), or the ` key
 let lvSel=0,lvWas=false,lvPrev={};
-function drawLevels(){$('lvlist').innerHTML=LISTS.map((L,i)=>`<button data-i="${i}" class="${i===lvSel?'focus':''}">${i+1}. ${L.name}${L.tasks.filter(k=>done[k]).length>=NEED?' ✓':''}</button>`).join('');document.querySelectorAll('#lvlist button').forEach(b=>b.onclick=()=>goLevel(+b.dataset.i))}
+function drawLevels(){$('lvlist').innerHTML=LISTS.map((L,i)=>`<button data-i="${i}" class="${i===lvSel?'focus':''}">${i+1}. ${L.name}${L.tasks.filter(k=>done[k]).length>=L.tasks.length?' ✓':''}</button>`).join('');document.querySelectorAll('#lvlist button').forEach(b=>b.onclick=()=>goLevel(+b.dataset.i))}
 function openLevels(){if(state!=='play'||!G)return;state='secret';lvSel=G.M;drawLevels();$('levels').hidden=false}
 function closeLevels(){$('levels').hidden=true;state='play'}
 function goLevel(i){closeLevels();for(const d of G.dogs)if(d.item){d.item.by=null;d.item=null}G.leaving=false;G.enter(i)}

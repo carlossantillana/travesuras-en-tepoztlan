@@ -94,3 +94,19 @@ The pool splash fix is in. Vicky only has the arms-out balancing sprite in his s
 | `vicky_walk_1`, `vicky_walk_2` | Vicky in the same swimsuit (turquoise trunks, chanclas), relaxed arms, two walking frames, same size and view as `npc_balancing`. Transparent background with padding | about 290×381 like `npc_balancing` |
 
 Note: the game uses `npc_swimming` with its own water patch removed (so the real pool water shows around him, per your fix). If you redo it, just him from the shoulders up at the waterline, no water, works best.
+
+---
+
+## 7. Round 6 (Dec 24): the tío in every state (character consistency)
+
+Fixed in the game: the tío no longer turns into the old "abuelo" sprite when he goes to the table. He stays Muse's tío the whole time (sleeping → tumbling → a puff of dust → seated eating). Everyone else already keeps one sprite in every state; see `docs/progress/character-consistency/contact-sheet.png`.
+
+To let him actually get up and walk over (instead of the dust-puff), please draw him in the same flat style, same sombrero / white shirt / blue shorts as `npc_eating`:
+
+| Key | What |
+|---|---|
+| `tio_tumble` | Falling out of the hammock, flat style like the siesta reference sheet (the current `hammock_swinging` reads more detailed than the rest) |
+| `tio_confused` | Sitting on the grass, dazed, hat askew, swirl above his head |
+| `tio_walk_1`, `tio_walk_2` | Standing / walking, two frames |
+
+Transparent backgrounds with padding, about 290×381 (like `npc_balancing`).
