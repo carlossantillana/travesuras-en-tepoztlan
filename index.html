@@ -731,7 +731,7 @@ class Town extends Phaser.Scene{
  // ---------- La Plaza ----------
  upd0(dt,now,o){
   // a new recipe: sneak something odd into the open quesadilla, then let la quesadillera serve it
-  const R=this.recipe,cook=this.cook,onTable=p=>p.x>1225+o&&p.x<1575+o&&p.y>370&&p.y<545;this.custUpdate(dt,now);
+  const R=this.recipe,cook=this.cook,onTable=p=>p.x>1181+o&&p.x<1619+o&&p.y>348&&p.y<567;this.custUpdate(dt,now);
   if(R.state==='open'||R.state==='done'){const w=this.props.find(p=>p.map===0&&(p.weird||p.kind==='paleta')&&!p.by&&!p.locked&&onTable(p));
    if(w){if(this.qs.tortilla&&R.state==='open'&&!(cook.st==='routine'&&!cook.busy&&cook.stun<=0&&dist(cook,this.openQ)<260)){w.locked=true;w.m.setVisible(false);R.state='loaded';R.item=w;sfx(400,.1,.08,'triangle');const pal=w.kind==='paleta';this.sockIn=this.add.image(this.openQ.x+10,this.openQ.y-8,pal?'paleta':'calcetin').setScale(pal?.55:.45).setAngle(70).setDepth(498)}
     else if(cook.st==='routine'&&cook.stun<=0){w.by=cook;cook.carry=w;cook.st='return';cook.tgt=null;this.pop(cook.x,cook.y-140,'¡Eso no va ahí! A su lugar…','#3c2a21')}}}
@@ -755,7 +755,7 @@ class Town extends Phaser.Scene{
 }
  // ---------- Panaticos ----------
  upd1(dt,now,o){this.bakeryCust(dt,now);this.barbaCust(dt,now);
-  const cn=this.coin;if(cn&&!cn.locked&&!cn.by&&dist(cn,this.tray)<80){cn.locked=true;cn.m.setVisible(false);const im=this.add.image(this.tray.x,this.tray.y-4,'moneda').setScale(SC).setDepth(670);this.trayCoins.push(im);sfx(1300,.06,.06,'sine');this.bq.push('animal')}
+  const cn=this.coin;if(cn&&!cn.locked&&!cn.by&&dist(cn,this.tray)<100){cn.locked=true;cn.m.setVisible(false);const im=this.add.image(this.tray.x,this.tray.y-4,'moneda').setScale(SC).setDepth(670);this.trayCoins.push(im);sfx(1300,.06,.06,'sine');this.bq.push('animal')}
   // flour sacks fall and leave a cloud; Don Francisco can't walk through flour without sneezing
   for(const c of this.clouds){c.t-=dt;c.m.setAlpha(Math.max(0,c.t/6)*.75);if(c.t>0&&!done.sneeze&&this.baker.stun<=0&&Math.abs(this.baker.x-c.x)<110&&Math.abs(this.baker.y-c.y)<70){this.sneeze(this.baker);this.tick('sneeze')}}
   this.clouds=this.clouds.filter(c=>{if(c.t<=0){c.m.destroy();return false}return true});
