@@ -23,7 +23,7 @@ let MODE='normal';try{MODE=localStorage.getItem('tt-mode')||'normal'}catch(e){}
 let PLAYERS=2,ACT=0;try{PLAYERS=+localStorage.getItem('tt-players')||2}catch(e){}
 // 1 jugador: both keyboard sets and any controller drive the active animal
 function input1(){const a=input(0),b=input(1);const p=pads();let r={x:a.x||b.x,y:a.y||b.y,grab:a.grab||b.grab,bark:a.bark||b.bark,run:a.run||b.run};
- for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1)||bt(2);r.run=r.run||bt(7)||bt(5)}
+ for(const q of p.slice(1)){const bt=n=>!!q.buttons[n]?.pressed;if(Math.hypot(q.axes[0],q.axes[1])>.25&&!r.x&&!r.y){r.x=q.axes[0];r.y=q.axes[1]}else if(!r.x&&!r.y&&(bt(12)||bt(13)||bt(14)||bt(15))){r.x=bt(15)-bt(14);r.y=bt(13)-bt(12)}r.grab=r.grab||bt(0);r.bark=r.bark||bt(1);r.run=r.run||bt(7)||bt(5)}
  const m=Math.hypot(r.x,r.y);if(m>1){r.x/=m;r.y/=m}r.any=!!(r.x||r.y||r.grab||r.bark);return r}
 const done={},down={};try{localStorage.removeItem('tt-done')}catch(e){}  // no saved progress: every load starts fresh
 const saveDone=()=>{};
@@ -33,13 +33,14 @@ addEventListener('keydown',e=>{if(e.code==='KeyR'&&$('oops')){location.reload()}
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
-const pads=()=>{try{return[...navigator.getGamepads()].filter(Boolean)}catch(e){return[]}};
+const NIN=/nintendo|pro controller|joy-con|057e/i,padFix=p=>{if(p.mapping==='standard'||!NIN.test(p.id))return p;const b=[...p.buttons];[b[0],b[1]]=[b[1],b[0]];return{id:p.id,axes:p.axes,buttons:b,mapping:p.mapping}};
+const pads=()=>{try{return[...navigator.getGamepads()].filter(Boolean).map(padFix)}catch(e){return[]}};
 const POOL0=[970,675,955,638,907,606,777,570,725,546,715,513,725,498,829,447,812,431,757,418,700,422,645,447,625,492,599,505,464,513,360,541,303,582,278,623,305,682,368,727,475,766,618,790,750,787,846,767,927,728];
 const POOL=POOL0.map((v,i)=>v+(i%2?150:300));
 function inPoly(P,x,y){let c=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const xi=P[i],yi=P[i+1],xj=P[j],yj=P[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 const bakTop=x=>120+x*.3,bakBot=x=>1000-x*.658;
 function input(i){const k=KEYS[i].map(c=>!!down[c]);let x=k[3]-k[2],y=k[1]-k[0],grab=k[4],bark=k[5],run=k[6];const p=pads()[i];
- if(p){const b=n=>!!p.buttons[n]?.pressed;if(Math.hypot(p.axes[0],p.axes[1])>.25){x=p.axes[0];y=p.axes[1]}else if(b(12)||b(13)||b(14)||b(15)){x=b(15)-b(14);y=b(13)-b(12)}grab=grab||b(0);bark=bark||b(1)||b(2);run=run||b(7)||b(5)}
+ if(p){const b=n=>!!p.buttons[n]?.pressed;if(Math.hypot(p.axes[0],p.axes[1])>.25){x=p.axes[0];y=p.axes[1]}else if(b(12)||b(13)||b(14)||b(15)){x=b(15)-b(14);y=b(13)-b(12)}grab=grab||b(0);bark=bark||b(1);run=run||b(7)||b(5)}
  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,grab,bark,run,any:!!(x||y||grab||bark)}}
 addEventListener('keydown',e=>{if(state==='play'&&(e.code.startsWith('Arrow')||e.code==='Slash'))e.preventDefault();if(e.code==='KeyM')muted=!muted;if(e.code==='Escape'&&state==='play'&&$('levels').hidden)return menu('Paused','The town catches its breath.','Resume');down[e.code]=true});
 addEventListener('keyup',e=>down[e.code]=false);
