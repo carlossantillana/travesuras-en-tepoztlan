@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyR'&&$('oops')){location.reload()}
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
-const NIN=/nintendo|pro controller|joy-con|057e/i,padFix=p=>{if(p.mapping==='standard'||!NIN.test(p.id))return p;const r=p.buttons,b=[...r];b[0]=r[2];b[1]=r[3];b[2]=r[0];b[3]=r[1];return{id:p.id,axes:p.axes,buttons:b,mapping:p.mapping}};
+const NIN=/nintendo|pro controller|joy-con|057e/i,padFix=p=>{if(p.mapping==='standard'||!NIN.test(p.id))return p;const r=p.buttons,b=[...r];b[0]=r[1];b[1]=r[2];b[2]=r[0];b[3]=r[3];return{id:p.id,axes:p.axes,buttons:b,mapping:p.mapping}};
 const pads=()=>{try{return[...navigator.getGamepads()].filter(Boolean).map(padFix)}catch(e){return[]}};
 const POOL0=[970,675,955,638,907,606,777,570,725,546,715,513,725,498,829,447,812,431,757,418,700,422,645,447,625,492,599,505,464,513,360,541,303,582,278,623,305,682,368,727,475,766,618,790,750,787,846,767,927,728];
 const POOL=POOL0.map((v,i)=>v+(i%2?150:300));
@@ -500,7 +500,7 @@ class Town extends Phaser.Scene{
   else if(Q.phase==='prep'){if(this.walkTo(n,prep,90,dt)){if(!Q.tortilla){Q.tortilla=true;this.openQ.setTexture('openq').setVisible(true)}n.note='¡Con quesito!';if(Math.random()<dt*10)this.cheese.emitParticleAt(this.openQ.x+Math.random()*30-15,this.openQ.y-30,2);if((Q.t-=dt)<=0){Q.phase='comal';Q.t=4.5}}}
   else if(Q.phase==='comal'){if(this.walkTo(n,comal,90,dt)){n.busy=true;n.m.setFlipX(true);n.note='calentando el comal…';flip();if((Q.t-=dt)<=0){Q.phase='fold';Q.t=1.2}}}
   else if(Q.phase==='fold'){if(this.walkTo(n,prep,90,dt)){n.note='doblando…';if(Q.tortilla){Q.tortilla=false;this.openQ.setVisible(false);this.sockIn?.destroy();this.sockIn=null;
-     const bad=this.recipe.state==='loaded';this.servedQ=this.add.image(1450+o,515,bad?'quesadilla_sock':'quesadilla').setScale(SC*1.15).setDepth(490);if(bad){this.recipe.state='served';this.sockBit=this.add.image(1466+o,505,'calcetin').setScale(.32).setAngle(55).setDepth(489).setVisible(false)}}
+     const bad=this.recipe.state==='loaded';const pal=bad&&this.recipe.item?.kind==='paleta';this.servedQ=this.add.image(1450+o,515,bad&&!pal?'quesadilla_sock':'quesadilla').setScale(SC*1.15).setDepth(490);if(bad){this.recipe.state='served';this.sockBit=this.add.image(1466+o,505,pal?'paleta':'calcetin').setScale(pal?.4:.32).setAngle(55).setDepth(489).setVisible(pal)}}
     if((Q.t-=dt)<=0){Q.phase='wait';this.pop(n.x,n.y-140,'¡Su orden!','#3c2a21')}}}
   else if(Q.phase==='wait'){this.walkTo(n,prep,90,dt);if(!this.servedQ){Q.phase='idle'}}}
  // customers keep coming to la quesadillera's stand whether or not anyone is up to mischief
@@ -518,12 +518,12 @@ class Town extends Phaser.Scene{
   at(0,()=>this.pop(c.x,c.y-130,'Mmm…','#3c2a21'));
   at(900,()=>{this.tweens.add({targets:this.servedQ,scale:SC*.9,duration:120,yoyo:true});this.pop(c.x,c.y-130,'ñam','#3c2a21');sfx(500,.06,.08,'square')});
   at(1800,()=>this.pop(c.x,c.y-130,'¿…?','#3c2a21'));
-  at(2600,()=>{this.sockOut=true;const sb=this.sockBit;this.servedQ?.setTexture('quesadilla');sb.setVisible(true).setPosition(c.x+36,c.y-70).setScale(.6).setAngle(0);this.tweens.add({targets:sb,x:c.x+40,y:c.y-150,duration:500});this.tweens.add({targets:c.m,angle:{from:-10,to:10},duration:80,yoyo:true,repeat:5});
-   this.pop(c.x,c.y-170,'¡Guácala! ¿¡UN CALCETÍN!?','#d8433b');sfx(300,.5,.14,'sawtooth',90)});
+  at(2600,()=>{this.sockOut=true;const sb=this.sockBit;const pal=this.recipe.item?.kind==='paleta';this.servedQ?.setTexture('quesadilla');sb.setVisible(true).setPosition(c.x+36,c.y-70).setScale(pal?.7:.6).setAngle(0);this.tweens.add({targets:sb,x:c.x+40,y:c.y-150,duration:500});this.tweens.add({targets:c.m,angle:{from:-10,to:10},duration:80,yoyo:true,repeat:5});
+   this.pop(c.x,c.y-170,pal?'¡Guácala! ¿¡UNA PALETA!? ¿En una quesadilla?':'¡Guácala! ¿¡UN CALCETÍN!?','#d8433b');sfx(300,.5,.14,'sawtooth',90)});
   at(3800,()=>{c.m.setFlipX(cook.x<c.x);this.pop(c.x,c.y-130,'¡¡SUSANA!!','#d8433b')});
   at(4700,()=>{cook.look=2.5;cook.lookAt={x:c.x,y:c.y};cook.m.setFlipX(c.x<cook.x);this.pop(cook.x,cook.y-150,'¿¡Eh!? ¿Cómo llegó eso ahí?','#3c2a21');this.recipe.state='done';this.tick('recipe');
    this.tweens.add({targets:[this.servedQ,this.sockBit],alpha:0,delay:1200,duration:600,onComplete:()=>{this.servedQ?.destroy();this.sockBit?.destroy();this.servedQ=null;this.sockBit=null;this.sockOut=false;c.phase='leave'}});
-   const s=this.sock;s.locked=false;s.x=s.hx;s.y=s.hy;s.m.setVisible(true).setAlpha(0);this.tweens.add({targets:s.m,alpha:1,delay:1800,duration:600})})}
+   const s=this.recipe.item;this.recipe.item=null;if(s===this.sock){s.locked=false;s.x=s.hx;s.y=s.hy;s.m.setVisible(true).setAlpha(0);this.tweens.add({targets:s.m,alpha:1,delay:1800,duration:600})}})}
  breadWalk(){const o=OX[0];this.walker={m:this.add.image(o+925,405,'lk_don_basket').setOrigin(.5,.9).setScale(.40).setDepth(405),b:this.add.image(o+925,405,'canasta').setScale(SC).setDepth(406).setVisible(false),x:o+925,y:405,path:[{x:o+925,y:560},{x:o+1300,y:645},{x:o+1600,y:700},{x:o+2060,y:700}],i:0,drop:0};
   this.say('Mmm… ¡huele a pan dulce!',6)}
  // ---------- actions ----------
@@ -672,8 +672,8 @@ class Town extends Phaser.Scene{
  upd0(dt,now,o){
   // a new recipe: sneak something odd into the open quesadilla, then let la quesadillera serve it
   const R=this.recipe,cook=this.cook,onTable=p=>p.x>1225+o&&p.x<1575+o&&p.y>370&&p.y<545;this.custUpdate(dt,now);
-  if(R.state==='open'||R.state==='done'){const w=this.props.find(p=>p.map===0&&p.weird&&!p.by&&!p.locked&&onTable(p));
-   if(w){if(this.qs.tortilla&&R.state==='open'&&!(cook.st==='routine'&&!cook.busy&&cook.stun<=0&&dist(cook,this.openQ)<260)){w.locked=true;w.m.setVisible(false);R.state='loaded';sfx(400,.1,.08,'triangle');this.sockIn=this.add.image(this.openQ.x+10,this.openQ.y-8,'calcetin').setScale(.45).setAngle(70).setDepth(498)}
+  if(R.state==='open'||R.state==='done'){const w=this.props.find(p=>p.map===0&&(p.weird||p.kind==='paleta')&&!p.by&&!p.locked&&onTable(p));
+   if(w){if(this.qs.tortilla&&R.state==='open'&&!(cook.st==='routine'&&!cook.busy&&cook.stun<=0&&dist(cook,this.openQ)<260)){w.locked=true;w.m.setVisible(false);R.state='loaded';R.item=w;sfx(400,.1,.08,'triangle');const pal=w.kind==='paleta';this.sockIn=this.add.image(this.openQ.x+10,this.openQ.y-8,pal?'paleta':'calcetin').setScale(pal?.55:.45).setAngle(70).setDepth(498)}
     else if(cook.st==='routine'&&cook.stun<=0){w.by=cook;cook.carry=w;cook.st='return';cook.tgt=null;this.pop(cook.x,cook.y-140,'¡Eso no va ahí! A su lugar…','#3c2a21')}}}
   const wk=this.walker;if(wk&&wk.i<wk.path.length){const w=wk.path[wk.i],k=Math.hypot(w.x-wk.x,w.y-wk.y),st=Math.min(k,110*dt);wk.x+=(w.x-wk.x)/(k||1)*st;wk.y+=(w.y-wk.y)/(k||1)*st;if(k<4)wk.i++;
    wk.m.setPosition(wk.x,wk.y-Math.abs(Math.sin(now*8))*4).setFlipX(w.x<wk.x);wk.b.setPosition(wk.x+(w.x<wk.x?-26:26),wk.y-50);
@@ -687,7 +687,7 @@ class Town extends Phaser.Scene{
   if(S.phase==='wait'&&S.t<=0&&gl.st==='routine'&&gl.stun<=0){S.kid=this.saleKids[S.n++%2];S.kid.setPosition(o+2050,700).setDepth(900);S.phase='walk'}
   if(S.phase==='walk'){const k=S.kid,d=Math.hypot(stand.x-k.x,stand.y-k.y);if(d>4){const s=Math.min(d,140*dt);k.x+=(stand.x-k.x)/d*s;k.y+=(stand.y-k.y)/d*s;k.setFlipX(stand.x<k.x).setDepth(k.y)}else{S.phase='pay';S.t=1.6;this.pop(k.x,k.y-90,'¡Uno rojo, porfa!','#3c2a21')}}
   else if(S.phase==='hand'&&!atCart){S.globo?.destroy();S.globo=null;S.phase='pay';S.t=1}
-  else if(S.phase==='pay'&&S.t<=0&&atCart){S.phase='hand';S.t=.75;S.globo=this.add.image((gl.x+S.kid.x)/2,gl.y-70,'globo0').setScale(SC*1.6).setDepth(gl.y+5);gl.note='¡Aquí tienes!'}
+  else if(S.phase==='pay'&&S.t<=0&&atCart){S.phase='hand';S.t=2.2;S.globo=this.add.image((gl.x+S.kid.x)/2,gl.y-70,'globo0').setScale(SC*1.6).setDepth(gl.y+5);gl.note='¡Aquí tienes!'}
   else if(S.phase==='hand'&&S.t<=0){S.phase='leave';S.t=4}
   else if(S.phase==='leave'){const k=S.kid;k.x+=150*dt;k.setFlipX(false);S.globo.setPosition(k.x+10,k.y-80);if(S.t<=0){S.globo.destroy();S.globo=null;k.setPosition(o+2050,700);S.phase='wait';S.t=7}}
   else if(S.phase==='float'&&(S.t+=dt)>3.6){S.globo?.destroy();S.globo=null;S.phase='leave2'}
