@@ -235,9 +235,9 @@ class Town extends Phaser.Scene{
  dogHeld(p){return!!p.by?.dog}
  misplaced(p){return!p.stashed&&!p.locked&&p.m.visible&&(this.dogHeld(p)||(!p.by&&dist(p,{x:p.hx,y:p.hy})>45))}
  sees(n,p){const mine=n===this.vendor&&p===this.paleta&&p.by?.dog;if((n.busy&&!mine)||n.sight<=0)return false;if(mine&&!p.by.hidden)return dist(n,p)<420;if(p.by?.dog&&p.by.hidden)return false;return dist(n,p)<n.sight*(p.pri>=3?1.3:1)}
- pop(x,y,t,col='#d8433b'){const m=this.add.text(x,y,t,{font:'bold 26px cursive',color:col,stroke:'#fff6dd',strokeThickness:6}).setOrigin(.5).setDepth(8000);this.tweens.add({targets:m,y:y-60,alpha:0,duration:1100,onComplete:()=>m.destroy()})}
+ pop(x,y,t,col='#d8433b'){const m=this.add.text(x,y,t,{font:'bold 26px cursive',color:col,stroke:'#fff6dd',strokeThickness:6}).setOrigin(.5).setDepth(8000);this.tweens.add({targets:m,y:y-60,duration:1600});this.tweens.add({targets:m,alpha:0,delay:500,duration:1100,onComplete:()=>m.destroy()})}
  knock(d){if(d.item){const p=d.item;d.item=null;p.by=null;p.x=d.x;p.y=d.y+8}}
- say(t,s=4){$('say').textContent=t;this.sayT=s}
+ say(t,s=4){$('say').textContent=t;this.sayT=s+.5}
  // ---------- ground art for each map ----------
  drawMap(i){const g=this.add.graphics();let s=7+i;const R=(a,b)=>{s=s*16807%2147483647;return a+s/2147483647*(b-a)};const cob=(x0,y0,w,h)=>{for(let y=y0;y<y0+h;y+=22)for(let x=x0;x<x0+w;x+=28)g.fillStyle([0xb7a899,0xa99a8c,0xc4b6a6][Math.floor(R(0,3))]).fillRoundedRect(x+(y%44?12:0),y,25,19,7)};
   const grass=(c1,c2,c3)=>{g.fillStyle(c1).fillRect(0,0,MW,MH);for(let k=0;k<220;k++)g.fillStyle(k%2?c2:c3).fillEllipse(R(0,MW),R(0,MH),R(30,130),R(14,50))};
