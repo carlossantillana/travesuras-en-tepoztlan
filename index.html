@@ -548,7 +548,7 @@ class Town extends Phaser.Scene{
    const m=c.x<OX[1]-50?0:c.x<OX[2]-50?1:2;if(m===0&&k==='banca')continue;const w=c.displayWidth*f[0],bot=c.y-f[2];this.obsts[m].push({x:c.x-w/2,y:bot-f[1],w,h:f[1],wall:true,furn:true})}
   for(const x of[1470,1770])this.obsts[2].push({x:x-12+OX[2],y:1132,w:24,h:16,wall:true,furn:true});
   this.npcObs=this.obsts.map?null:Object.fromEntries(Object.entries(this.obsts).map(([k,v])=>[k,v.filter(b=>!b.furn)]))}
- enter(i,at){this.M=i;this.grace=1.5;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90;d.y=s.y;d.item=null;d.rope=false;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
+ enter(i,at){this.M=i;this.grace=1.5;this.exitArm=false;const s=at||SPAWN[i];this.dogs.forEach((d,k)=>{d.x=OX[i]+s.x+k*90*(s.dir||1);d.y=s.y;d.item=null;d.rope=false;d.stun=0;const Wl=(this.obsts||{})[i]||[],bad=()=>Wl.some(b=>b.wall&&d.x>b.x-12&&d.x<b.x+b.w+12&&d.y>b.y-6&&d.y<b.y+b.h+30);for(let n=0;n<40&&bad();n++)d.y+=12;d.ox=d.x;d.oy=d.y});
   const cam=this.cameras.main;cam.setBounds(OX[i],0,MW,MH).centerOn(OX[i]+s.x,s.y);cam.fadeIn(500);this.list();if(i>0)this.say('¡'+LISTS[i].name+'!',4)}
  list(){let h='';LISTS.forEach((L,i)=>{if(i!==this.M&&L.tasks.filter(k=>done[k]).length>=L.tasks.length)h+=`<b>✓ ${L.name}</b><br>`;else if(i===this.M){const n=L.tasks.filter(k=>done[k]).length;h+=`<b>${L.name}</b>`+L.tasks.filter(k=>k!=='comer'||(done.splash&&done.rock)).map(k=>done[k]?`<s>${TASKS[k]}</s><br>`:`${TASKS[k]}${k==='conchas'?` (${this.concN()}/3)`:''}<br>`).join('')}});$('list').innerHTML=h}
  concN(){return this.props?this.props.filter(q=>q.stashed&&q.kind==='concha').length:0}
@@ -686,9 +686,10 @@ class Town extends Phaser.Scene{
   this['upd'+M](dt,now,o);
   // exits: forward once 3 tasks are done here, and always back to the previous place
   this.grace=(this.grace||0)-dt;const bk=this.fin?null:BACK[M];
-  if(bk&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+bk.x),d.y-bk.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);const back=EXIT[M-1];this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M-1,{x:back.x-170,y:back.y})})}
+  if(!this.exitArm){const far=q=>!q||this.dogs.every(d=>Math.hypot(d.x-(o+q.x),d.y-q.y)>170);if(far(bk)&&far(EXIT[M]))this.exitArm=true}
+  if(bk&&this.exitArm&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+bk.x),d.y-bk.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);const back=EXIT[M-1];this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M-1,{x:back.x-280,y:back.y,dir:-1})})}
   const ex=EXIT[M],open=LISTS[M].tasks.filter(k=>done[k]).length>=LISTS[M].tasks.length;if(ex){this.exits[M]&&this.exits[M].setVisible(open).setScale(open?1+Math.sin(now*4)*.05:1);
-   if(open&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+ex.x),d.y-ex.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M+1)})}}
+   if(open&&this.exitArm&&this.grace<=0&&!this.leaving&&this.dogs.some(d=>Math.hypot(d.x-(o+ex.x),d.y-ex.y)<110)){this.leaving=true;this.cameras.main.fadeOut(500);this.time.delayedCall(550,()=>{this.leaving=false;this.enter(M+1)})}}
   this.tether();this.wallClip();if(PLAYERS===1)this.unstick(dt);else if(this.soloMark)this.soloMark.setVisible(false);
   for(const d of this.dogs)d.m.setPosition(d.x,d.y-(d.moving?Math.abs(Math.sin(now*16))*5:0)).setFlipX(d.face<0).setDepth(d.y).setAlpha(d.hidden?.55:1).setAngle(d.stun>0?Math.sin(now*40)*12:0).setTint(d.stun>0?0xffb0b0:d.swim?0xa8d8ff:0xffffff);
   const[a,b]=this.dogs,cam=this.cameras.main,sw=this.scale.width,sh=this.scale.height,fit=Math.max(sw/MW,sh/MH,Math.min(sw/(SEPX+360),sh/(SEPY+260))),z=Math.max(fit,Math.min(1.7,sw/(Math.abs(a.x-b.x)+360),sh/(Math.abs(a.y-b.y)+260)));
