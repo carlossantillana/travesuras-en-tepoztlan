@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyR'&&$('oops')){location.reload()}
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 function tone(f,t,len,v,type,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const sfx=(f,len,v,type,slide)=>ac&&!muted&&tone(f,ac.currentTime,len,v,type,slide);
-const NIN=/nintendo|pro controller|joy-con|057e/i,padFix=p=>{if(p.mapping==='standard'||!NIN.test(p.id))return p;const b=[...p.buttons];[b[0],b[1]]=[b[1],b[0]];return{id:p.id,axes:p.axes,buttons:b,mapping:p.mapping}};
+const NIN=/nintendo|pro controller|joy-con|057e/i,padFix=p=>{if(p.mapping==='standard'||!NIN.test(p.id))return p;const b=[...p.buttons];[b[0],b[1]]=[b[1],b[0]];[b[2],b[3]]=[b[3],b[2]];return{id:p.id,axes:p.axes,buttons:b,mapping:p.mapping}};
 const pads=()=>{try{return[...navigator.getGamepads()].filter(Boolean).map(padFix)}catch(e){return[]}};
 const POOL0=[970,675,955,638,907,606,777,570,725,546,715,513,725,498,829,447,812,431,757,418,700,422,645,447,625,492,599,505,464,513,360,541,303,582,278,623,305,682,368,727,475,766,618,790,750,787,846,767,927,728];
 const POOL=POOL0.map((v,i)=>v+(i%2?150:300));
