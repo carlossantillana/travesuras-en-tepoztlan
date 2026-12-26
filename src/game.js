@@ -227,9 +227,9 @@ class Town extends Phaser.Scene{
    if(!n.detour){const k=Math.hypot(p.x-n.x,p.y-n.y)||1,lx=n.x+(p.x-n.x)/k*Math.min(k,40),ly=n.y+(p.y-n.y)/k*Math.min(k,40),b=obs.find(b=>inside(b,lx,ly,20)&&!inside(b,n.x,n.y,18));
     if(b){const m=30,cross=c=>{for(let k=1;k<10;k++){const x=n.x+(c.x-n.x)*k/10,y=n.y+(c.y-n.y)*k/10;if(inside(b,x,y,4))return true}return false},cs=[[b.x-m,b.y-m],[b.x+b.w+m,b.y-m],[b.x-m,b.y+b.h+m],[b.x+b.w+m,b.y+b.h+m]].map(([x,y])=>({x,y})).filter(c=>Math.hypot(c.x-n.x,c.y-n.y)>12&&!cross(c));n.detour=cs.sort((c1,c2)=>(Math.hypot(c1.x-n.x,c1.y-n.y)+Math.hypot(p.x-c1.x,p.y-c1.y))-(Math.hypot(c2.x-n.x,c2.y-n.y)+Math.hypot(p.x-c2.x,p.y-c2.y)))[0]||null}}
    if(n.detour){const t=n.detour,dd=Math.hypot(t.x-n.x,t.y-n.y),ss=Math.min(dd,sp*dt);if(Math.abs(t.x-n.x)>3)n.m.setFlipX(t.x<n.x);n.x+=(t.x-n.x)/(dd||1)*ss;n.y+=(t.y-n.y)/(dd||1)*ss;return false}}
-  const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<4)return true;const s=Math.min(d,sp*dt);if(Math.abs(p.x-n.x)>3&&n.m)n.m.setFlipX(p.x<n.x);
+  const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<4)return true;if(!p.dog&&!p.kind&&d<70&&this.dogs?.some(g=>Math.hypot(g.x-p.x,g.y-p.y)<45)){n.blockT=0;return true}const s=Math.min(d,sp*dt);if(Math.abs(p.x-n.x)>3&&n.m)n.m.setFlipX(p.x<n.x);
   let ux=(p.x-n.x)/d,uy=(p.y-n.y)/d;const blocked=(x,y)=>!n.dine&&this.dogs?.some(g=>g!==p&&!(p&&p.by===g)&&Math.hypot(g.x-x,g.y-y)<38&&Math.hypot(g.x-n.x,g.y-n.y)>=Math.hypot(g.x-x,g.y-y));
-  if(blocked(n.x+ux*s,n.y+uy*s)){n.blockT=(n.blockT||0)+dt;if(n.blockT<1.2)return false;const side=[[-uy,ux],[uy,-ux]].find(([a,b])=>!blocked(n.x+a*s,n.y+b*s));if(!side)return false;[ux,uy]=side}else n.blockT=0;
+  if(blocked(n.x+ux*s,n.y+uy*s)){n.blockT=(n.blockT||0)+dt;if(n.blockT>3&&!p.dog&&!p.kind){n.blockT=0;return true}if(n.blockT<1.2)return false;const side=[[-uy,ux],[uy,-ux]].find(([a,b])=>!blocked(n.x+a*s,n.y+b*s));if(!side)return false;[ux,uy]=side}else n.blockT=0;
   n.x+=ux*s;n.y+=uy*s;return false}
  free(p){return!p.by&&!p.locked&&p.m.visible}
  dogHeld(p){return!!p.by?.dog}
@@ -681,7 +681,7 @@ class Town extends Phaser.Scene{
   // paleta customers come and go; Vicky serves each one the same way
   this.palCust(dt,now);
   this.bubble.setY(520+Math.sin(now*2)*6).setVisible(!done.delivery);
-  const pl=this.paleta;if(pl&&!done.delivery&&pl.by?.dog&&dist(pl.by,this.kidB)<100){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8).setDepth(this.kidB.y);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
+  const pl=!done.delivery&&this.props.find(q=>q.kind==='paleta'&&q.by?.dog&&dist(q.by,this.kidB)<100);if(pl){const d=pl.by;d.item=null;pl.by=null;pl.locked=true;pl.m.setVisible(false);this.kidB.setTint(0xfff1a8).setDepth(this.kidB.y);this.tweens.add({targets:this.kidB,y:this.kidB.y-30,duration:180,yoyo:true,repeat:3});this.pop(this.kidB.x,this.kidB.y-110,'¡¡UNA PALETA!! ¡Gracias!','#3fbf74');sfx(880,.15,.1,'triangle');sfx(1175,.3,.08,'sine');this.tick('delivery')}
   // El globero gets hungry: a quesadilla left near him becomes his lunch
   const S=this.sale,gl=this.globero,stand={x:1030+o,y:600},atCart=gl.st==='routine'&&gl.stun<=0&&dist(gl,{x:940+o,y:590})<25;if(atCart||S.phase==='wait'||S.phase==='leave'||S.phase==='leave2'||S.phase==='float')S.t-=dt;
   if(S.phase==='wait'&&S.t<=0&&gl.st==='routine'&&gl.stun<=0){S.kid=this.saleKids[S.n++%2];S.kid.setPosition(o+2050,700).setDepth(900);S.phase='walk'}
